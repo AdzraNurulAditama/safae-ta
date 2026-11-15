@@ -80,7 +80,7 @@ public function login(Request $request)
             return redirect()->route('onboarding.index');
         }
 
-        return redirect()->route('genre.index');
+        return redirect()->route('user.dashboard');
     }
 
     return back()->withErrors([

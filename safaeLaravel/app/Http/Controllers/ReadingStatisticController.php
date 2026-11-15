@@ -2,93 +2,204 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Book;
 use App\Models\ReadingHistory;
 use App\Models\BookResume;
-use App\Models\ReadingSession;
+use App\Models\ReadingProgress;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 
 class ReadingStatisticController extends Controller
 {
-    public function index(Request $request)
+    public function index()
     {
         $userId = Auth::id();
         $now = Carbon::now();
 
-        // 1. KARTU METRIK UTAMA
-        $histories = ReadingHistory::with('book')->where('user_id', $userId)->get();
-        $totalDibaca = $histories->count();
-        $totalSelesai = $histories->where('status', 'Selesai Dibaca')->count();
-        
-        $totalMinutes = ReadingSession::where('user_id', $userId)->sum('duration_minutes');
+        /*
+        |--------------------------------------------------------------------------
+        | 1. RINGKASAN STATISTIK
+        |--------------------------------------------------------------------------
+        */
+
+        $histories = ReadingHistory::with('book')
+            ->where('user_id', $userId)
+            ->get();
+
+        // Jumlah buku yang pernah dibaca
+        $totalDibaca = $histories
+            ->pluck('book_id')
+            ->unique()
+            ->count();
+
+        // Jumlah buku yang sudah selesai dibaca
+        $totalSelesai = $histories
+            ->where('status', 'Selesai Dibaca')
+            ->pluck('book_id')
+            ->unique()
+            ->count();
+
+        // Total durasi membaca dari reading_progress (dalam detik)
+        $totalSeconds = ReadingProgress::where('user_id', $userId)
+            ->sum('duration');
+
+        // Konversi detik ke jam dan menit
+        $totalMinutes = floor($totalSeconds / 60);
+
         $jam = floor($totalMinutes / 60);
         $menit = $totalMinutes % 60;
-        $waktuMembacaFormatted = "{$jam}j {$menit}m";
 
-        $totalResume = BookResume::where('user_id', $userId)->count();
+        $waktuMembacaFormatted = $jam . ' jam ' . $menit . ' menit';
 
-        // 2. KALENDER MEMBACA (INFO BULAN & TAHUN)
-        $namaBulanTahun = $now->isoFormat('MMMM YYYY'); // Contoh: Oktober 2026
-        $currentMonth = $now->month;
-        $currentYear = $now->year;
-        
-        $datesRead = ReadingSession::where('user_id', $userId)
-            ->whereYear('read_date', $currentYear)
-            ->whereMonth('read_date', $currentMonth)
-            ->pluck('read_date')
-            ->map(fn($d) => Carbon::parse($d)->format('Y-m-d'))
+        // Jumlah resume yang dibuat
+        $totalResume = BookResume::where('user_id', $userId)
+            ->count();
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | 2. KALENDER MEMBACA
+        |--------------------------------------------------------------------------
+        */
+
+        $namaBulanTahun = $now->isoFormat('MMMM YYYY');
+
+        // Mengambil tanggal terakhir membaca dari ReadingHistory
+        $datesRead = $histories
+            ->filter(fn ($history) => !empty($history->last_read_at))
+            ->filter(function ($history) use ($now) {
+                $tanggal = Carbon::parse($history->last_read_at);
+
+                return $tanggal->year === $now->year
+                    && $tanggal->month === $now->month;
+            })
+            ->map(fn ($history) =>
+                Carbon::parse($history->last_read_at)->format('Y-m-d')
+            )
+            ->unique()
+            ->values()
             ->toArray();
 
+        // Tanggal pembuatan resume
         $datesResume = BookResume::where('user_id', $userId)
-            ->whereYear('created_at', $currentYear)
-            ->whereMonth('created_at', $currentMonth)
-            ->pluck('created_at')
-            ->map(fn($d) => Carbon::parse($d)->format('Y-m-d'))
+            ->whereYear('created_at', $now->year)
+            ->whereMonth('created_at', $now->month)
+            ->selectRaw('DATE(created_at) as resume_date')
+            ->distinct()
+            ->pluck('resume_date')
             ->toArray();
 
-        // 3. KONSISTENSI MEMBACA (7 HARI TERAKHIR)
-        $last7DaysData = [];
+
+        /*
+        |--------------------------------------------------------------------------
+        | 3. KONSISTENSI MEMBACA MINGGUAN
+        |--------------------------------------------------------------------------
+        */
+
+        $startOfWeek = $now->copy()->startOfWeek(Carbon::MONDAY);
+        $endOfWeek = $now->copy()->endOfWeek(Carbon::SUNDAY);
+
+        // Mengambil aktivitas membaca berdasarkan last_read_at
+        $weeklyHistories = ReadingHistory::where('user_id', $userId)
+            ->whereNotNull('last_read_at')
+            ->whereBetween('last_read_at', [
+                $startOfWeek->copy()->startOfDay(),
+                $endOfWeek->copy()->endOfDay()
+            ])
+            ->get();
+
         $last7DaysLabels = [];
+        $last7DaysData = [];
         $activeDaysThisWeek = 0;
 
-        for ($i = 6; $i >= 0; $i--) {
-            $date = Carbon::now()->subDays($i);
-            $dayLabel = $date->isoFormat('dd');
-            $dateStr = $date->format('Y-m-d');
+        for ($i = 0; $i < 7; $i++) {
 
-            $sessionCount = ReadingSession::where('user_id', $userId)
-                ->whereDate('read_date', $dateStr)
+            $date = $startOfWeek->copy()->addDays($i);
+            $dateStr = $date->toDateString();
+
+            // Menghitung buku yang terakhir dibaca pada tanggal tersebut
+            $bookCount = $weeklyHistories
+                ->filter(fn ($history) =>
+                    Carbon::parse($history->last_read_at)
+                        ->toDateString() === $dateStr
+                )
                 ->count();
 
-            $last7DaysLabels[] = $dayLabel;
-            $last7DaysData[] = $sessionCount;
+            $last7DaysLabels[] = $date->isoFormat('dd');
+            $last7DaysData[] = $bookCount;
 
-            if ($sessionCount > 0) {
+            if ($bookCount > 0) {
                 $activeDaysThisWeek++;
             }
         }
 
-        // 4. INDIKATOR LITERASI
-        $pemahamanSkor = 82;
-        $konsistensiSkor = "{$activeDaysThisWeek}/5";
-        $kualitasResumeSkor = number_format(min(4.2, 3.0 + ($totalResume * 0.2)), 1);
+        // Target hari membaca mingguan sementara
+        $targetHariMingguan = 5;
 
-        // 5. AKTIVITAS TERBARU
+        $persenKonsistensi = min(
+            100,
+            round(
+                ($activeDaysThisWeek / max($targetHariMingguan, 1)) * 100
+            )
+        );
+
+        $konsistensiSkor = "{$activeDaysThisWeek}/{$targetHariMingguan}";
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | 4. PERKEMBANGAN LITERASI
+        |--------------------------------------------------------------------------
+        */
+
+        // Skor belum dihitung karena belum ada metode penilaian refleksi resume
+        $pemahamanSkor = null;
+        $kualitasResumeSkor = null;
+
+        $literasiInfo =
+            'Berdasarkan penilaian refleksi resume dan statistik sesi membaca mingguan.';
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | 5. AKTIVITAS TERBARU
+        |--------------------------------------------------------------------------
+        */
+
         $recentActivities = ReadingHistory::with('book')
             ->where('user_id', $userId)
-            ->orderBy('last_read_at', 'desc')
-            ->take(3)
+            ->orderByDesc('last_read_at')
+            ->take(5)
             ->get();
 
-        // 6. TARGET BULAN INI (DENGAN DEFAULTS ATAU INPUT SEMENTARA SESSION)
-        $targetBuku = session('target_buku_' . $userId, 5); // Default 5 buku
-        $progressTarget = min($totalSelesai, $targetBuku);
-        $sisaHari = $now->daysInMonth - $now->day;
-        $persenTarget = round(($progressTarget / max($targetBuku, 1)) * 100);
 
-        $userBooks = Book::whereIn('id', $histories->pluck('book_id'))->get();
+        /*
+        |--------------------------------------------------------------------------
+        | 6. TARGET MEMBACA BULANAN
+        |--------------------------------------------------------------------------
+        */
+
+        // Target buku yang diatur pengguna
+        $targetBuku = (int) session(
+            'target_buku_' . $userId,
+            5
+        );
+
+        // Jumlah buku selesai dibandingkan target
+        $progressTarget = min($totalSelesai, $targetBuku);
+
+        $persenTarget = round(
+            ($progressTarget / max($targetBuku, 1)) * 100
+        );
+
+        $sisaHari = $now->daysInMonth - $now->day;
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | 7. TAMPILAN STATISTIK
+        |--------------------------------------------------------------------------
+        */
 
         return view('readingstats.index', compact(
             'totalDibaca',
@@ -101,47 +212,40 @@ class ReadingStatisticController extends Controller
             'last7DaysLabels',
             'last7DaysData',
             'activeDaysThisWeek',
-            'pemahamanSkor',
+            'targetHariMingguan',
+            'persenKonsistensi',
             'konsistensiSkor',
+            'pemahamanSkor',
             'kualitasResumeSkor',
+            'literasiInfo',
             'recentActivities',
             'targetBuku',
             'progressTarget',
             'persenTarget',
-            'sisaHari',
-            'userBooks'
+            'sisaHari'
         ));
     }
 
-    public function storeActivity(Request $request)
-    {
-        $request->validate([
-            'book_id' => 'required|exists:books,id',
-            'duration_minutes' => 'required|numeric|min:1',
-            'pages_read' => 'nullable|numeric|min:0',
-            'read_date' => 'required|date',
-        ]);
 
-        ReadingSession::create([
-            'user_id' => Auth::id(),
-            'book_id' => $request->book_id,
-            'duration_minutes' => $request->duration_minutes,
-            'pages_read' => $request->pages_read ?? 0,
-            'read_date' => $request->read_date,
-        ]);
+    /*
+    |--------------------------------------------------------------------------
+    | 8. UPDATE TARGET MEMBACA BULANAN
+    |--------------------------------------------------------------------------
+    */
 
-        return redirect()->back()->with('success', '🎉 Aktivitas membaca berhasil dicatat!');
-    }
-
-    // UPDATE TARGET BULANAN
     public function updateTarget(Request $request)
     {
-        $request->validate([
-            'target_buku' => 'required|numeric|min:1|max:100',
+        $validated = $request->validate([
+            'target_buku' => 'required|integer|min:1|max:100',
         ]);
 
-        session(['target_buku_' . Auth::id() => $request->target_buku]);
+        session([
+            'target_buku_' . Auth::id() => $validated['target_buku']
+        ]);
 
-        return redirect()->back()->with('success', '🎯 Target bulanan berhasil diperbarui!');
+        return redirect()->back()->with(
+            'success',
+            'Target membaca bulanan berhasil diperbarui!'
+        );
     }
 }

@@ -725,7 +725,63 @@
                 finishModal.show();
             @endif
         });
+       </script>
+@endif
+
+{{-- TIMER DURASI MEMBACA --}}
+@if(auth()->check() && !($isChapterLocked ?? false))
+
+    <script>
+        const bookId = @json($buku->id);
+        const saveUrl = @json(route('reading-progress.duration'));
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+
+        let unsavedSeconds = 0;
+
+        function saveDuration() {
+            if (unsavedSeconds <= 0) return;
+
+            const durationToSave = Math.min(unsavedSeconds, 60);
+
+            fetch(saveUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken
+                },
+                body: JSON.stringify({
+                    book_id: bookId,
+                    duration: durationToSave
+                })
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Gagal menyimpan durasi: ' + response.status);
+                }
+
+                return response.json();
+            })
+            .then(data => {
+                unsavedSeconds -= durationToSave;
+                console.log('Durasi berhasil disimpan:', durationToSave);
+            })
+            .catch(error => {
+                console.error(error);
+            });
+        }
+
+        setInterval(() => {
+            unsavedSeconds++;
+
+            if (unsavedSeconds >= 15) {
+                saveDuration();
+            }
+        }, 1000);
+
+        window.addEventListener('beforeunload', saveDuration);
     </script>
+
 @endif
 
 @endsection

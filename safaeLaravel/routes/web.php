@@ -187,9 +187,16 @@ Route::middleware('auth')->group(function () {
     Route::get('/promotions/{id}', [PromotionController::class, 'show'])->name('promotions.show');
 
     /* STATISTIK MEMBACA */
-    Route::get('/statistik-membaca', [ReadingStatisticController::class, 'index'])->name('reading.statistics');
-    Route::post('/statistik-membaca/store', [ReadingStatisticController::class, 'storeActivity'])->name('reading.statistics.store');
-    Route::post('/statistik-membaca/target', [ReadingStatisticController::class, 'updateTarget'])->name('reading.statistics.target');
+Route::get('/statistik-membaca', [ReadingStatisticController::class, 'index'])
+    ->name('reading.statistics');
+
+// Pencatatan durasi membaca otomatis
+Route::post('/reading-progress/duration', [FullBacaanController::class, 'saveReadingDuration'])
+    ->name('reading-progress.duration');
+
+// Pengaturan target membaca
+Route::post('/statistik-membaca/target', [ReadingStatisticController::class, 'updateTarget'])
+    ->name('reading.statistics.target');
 
 }); // <-- PENUTUP GRUP MIDDLEWARE AUTH YANG BENAR (MENCAKUP SEMUA ROUTE DI ATAS)
 

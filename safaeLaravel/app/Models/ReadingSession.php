@@ -17,6 +17,12 @@ class ReadingSession extends Model
         'read_date',
     ];
 
+    protected $casts = [
+        'read_date' => 'date',
+        'duration_minutes' => 'integer',
+        'pages_read' => 'integer',
+    ];
+
     public function user()
     {
         return $this->belongsTo(User::class);

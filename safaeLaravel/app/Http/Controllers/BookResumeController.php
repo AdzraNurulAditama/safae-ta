@@ -7,6 +7,7 @@ use App\Models\BookResume;
 use App\Models\ReadingHistory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class BookResumeController extends Controller
 {
@@ -61,24 +62,37 @@ class BookResumeController extends Controller
         return view('bookresume.create', compact('book'));
     }
 
-    public function store(Request $request, Book $book)
-    {
-        $request->validate([
-            'title' => 'required|string|max:255',
-            'content' => 'required|string',
-            'is_spoiler' => 'nullable|boolean',
-        ]);
+    
+public function store(Request $request, Book $book)
+{
+    $validated = $request->validate([
+        'title' => 'required|string|max:255',
+        'content' => 'required|string',
+        'has_spoiler' => 'nullable|boolean',
+    ]);
 
+    $user = Auth::user();
+
+    DB::transaction(function () use ($validated, $request, $book, $user) {
+
+        // Simpan resume pengguna
         BookResume::create([
-            'user_id' => Auth::id(),
+            'user_id' => $user->id,
             'book_id' => $book->id,
-            'title' => $request->title,
-            'content' => $request->content,
-            'is_spoiler' => $request->has('is_spoiler'),
+            'title' => $validated['title'],
+            'content' => $validated['content'],
+            'is_spoiler' => $request->boolean('has_spoiler'),
         ]);
 
-        return redirect()->route('resume.my')->with('success', 'Resume berhasil dibuat!');
-    }
+        // Tambahkan 5 poin setelah resume berhasil disimpan
+        $user->increment('points', 5);
+    });
+
+    return redirect()
+        ->route('resume.my')
+        ->with('success', 'Resume berhasil dibuat! Kamu mendapatkan 5 poin reward.');
+}
+
 
     public function edit($id)
 {

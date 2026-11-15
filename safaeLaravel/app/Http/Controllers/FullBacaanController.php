@@ -9,6 +9,8 @@ use App\Models\PenukaranPoint;
 use App\Models\ReadingHistory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\ReadingProgress;
+use Illuminate\Support\Facades\DB;
 
 class FullBacaanController extends Controller
 {
@@ -179,4 +181,36 @@ class FullBacaanController extends Controller
         return redirect()->route('ulasan.index', $id)
             ->with('success', 'Ulasan berhasil ditambahkan!');
     }
+
+    public function saveReadingDuration(Request $request)
+{
+    $request->validate([
+        'book_id' => 'required|exists:books,id',
+        'duration' => 'required|integer|min:1|max:60',
+    ]);
+
+    $userId = Auth::id();
+
+    DB::transaction(function () use ($request, $userId) {
+        $progress = ReadingProgress::where('user_id', $userId)
+            ->where('book_id', $request->book_id)
+            ->lockForUpdate()
+            ->first();
+
+        if ($progress) {
+            $progress->increment('duration', $request->duration);
+        } else {
+            ReadingProgress::create([
+                'user_id' => $userId,
+                'book_id' => $request->book_id,
+                'duration' => $request->duration,
+            ]);
+        }
+    });
+
+    return response()->json([
+        'success' => true,
+        'message' => 'Durasi membaca berhasil disimpan.',
+    ]);
+}
 }

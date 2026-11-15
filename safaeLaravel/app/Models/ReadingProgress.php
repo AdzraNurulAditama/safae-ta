@@ -11,16 +11,18 @@ class ReadingProgress extends Model
     protected $fillable = [
         'user_id',
         'book_id',
-        'duration'
+        'duration',
     ];
 
-    // relasi ke user
+    protected $casts = [
+        'duration' => 'integer',
+    ];
+
     public function user()
     {
         return $this->belongsTo(User::class);
     }
 
-    // relasi ke book
     public function book()
     {
         return $this->belongsTo(Book::class);
