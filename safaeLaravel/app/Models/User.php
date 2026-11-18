@@ -79,4 +79,12 @@ class User extends Authenticatable
 {
     return $this->hasMany(UserGenre::class);
 }
+public function readingHistories()
+{
+    return $this->hasMany(ReadingHistory::class);
+}
+public function bookmarks()
+{
+    return $this->hasMany(Bookmark::class, 'user_id');
+}
 }

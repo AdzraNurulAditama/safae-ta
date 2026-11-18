@@ -46,6 +46,9 @@ use App\Http\Controllers\WriterController;
 use App\Http\Controllers\ReadingStatisticController; 
 use App\Http\Controllers\PremiumLibraryController;
 use App\Http\Controllers\GenreOnboardingController;
+use App\Http\Controllers\AdminReadingStatsController;
+use App\Http\Controllers\AdminBookmarkController;
+use App\Http\Controllers\AdminResumeController;
 
 // Middleware
 use App\Http\Middleware\AdminOnly;
@@ -284,7 +287,21 @@ Route::middleware(['auth', AdminOnly::class])
         Route::get('/promotions/{id}/edit', [AdminPromotionController::class, 'edit'])->name('promotions.edit');
         Route::post('/promotions/{id}/update', [AdminPromotionController::class, 'update'])->name('promotions.update');
         Route::delete('/promotions/{id}', [AdminPromotionController::class, 'destroy'])->name('promotions.destroy');
+
+        /* STATISTIK MEMBACA ADMIN */
+        Route::get('/reading-stats', [AdminReadingStatsController::class, 'index'])
+    ->name('readingstats.index');
+
+    /* BOOKMARKS ADMIN */
+    Route::get('/bookmarks', [AdminBookmarkController::class, 'index'])->name('bookmarks.index');
+
+    /* RESUME ADMIN */
+    Route::get('/resumes', [AdminResumeController::class, 'index'])
+    ->name('resumes.index');
     });
+    
+
+    
 
 /*
 |--------------------------------------------------------------------------

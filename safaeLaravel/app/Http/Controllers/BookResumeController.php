@@ -81,7 +81,7 @@ public function store(Request $request, Book $book)
             'book_id' => $book->id,
             'title' => $validated['title'],
             'content' => $validated['content'],
-            'is_spoiler' => $request->boolean('has_spoiler'),
+            'has_spoiler' => $request->boolean('has_spoiler'),
         ]);
 
         // Tambahkan 5 poin setelah resume berhasil disimpan
@@ -105,14 +105,14 @@ public function store(Request $request, Book $book)
         $request->validate([
             'title' => 'required|string|max:255',
             'content' => 'required|string',
-            'is_spoiler' => 'nullable|boolean',
+            'has_spoiler' => $request->boolean('has_spoiler'),
         ]);
 
         $resume = BookResume::where('user_id', Auth::id())->findOrFail($id);
         $resume->update([
             'title' => $request->title,
             'content' => $request->content,
-            'is_spoiler' => $request->has('is_spoiler'),
+           'has_spoiler' => $request->boolean('has_spoiler'),
         ]);
 
         return redirect()->route('resume.my')->with('success', 'Resume berhasil diperbarui!');

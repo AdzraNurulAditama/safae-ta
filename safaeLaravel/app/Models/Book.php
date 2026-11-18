@@ -74,5 +74,12 @@ class Book extends Model
 {
     return $this->hasMany(FavoriteBook::class, 'book_id');
 }
-
+public function readingProgress()
+{
+    return $this->hasMany(ReadingProgress::class);
+}
+public function bookmarks()
+{
+    return $this->hasMany(Bookmark::class, 'book_id');
+}
 }

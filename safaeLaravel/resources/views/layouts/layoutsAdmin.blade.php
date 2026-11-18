@@ -280,6 +280,13 @@
             </a>
         </li>
 
+        {{-- KELOLA STATISTIK BACA --}}
+        <li class="{{ request()->is('admin/readingstats*') ? 'active' : '' }}">
+            <a href="{{ route('admin.readingstats.index') }}">
+                <i class="fas fa-fw fa-chart-line"></i> Kelola Statistik Membaca
+            </a>
+        </li>
+
         {{-- GENRE & BUKU --}}
         <li class="{{ request()->is('admin/genre') || request()->is('admin/books*') ? 'active' : '' }}">
             <a href="{{ url('/admin/genre') }}">
@@ -343,6 +350,12 @@
                 <i class="fa-solid fa-clock-rotate-left"></i> Kelola Riwayat Baca
              </a>
         </li>
+        
+        {{-- KELOLA RESUME --}}
+        <li class="{{ request()->is('admin/resumes*') ? 'active' : '' }}">
+            <a href="{{ route('admin.resumes.index') }}">
+                <i class="fa-solid fa-file-lines"></i> Kelola Resume
+            </a>
 
         {{-- ULASAN --}}
         <li class="{{ request()->is('admin/reviews*') ? 'active' : '' }}">
@@ -350,6 +363,12 @@
                 <i class="fa-solid fa-star"></i> Kelola Ulasan
             </a>
         </li>
+        
+        {{-- KELOLA BOOKMARK --}}
+        <li class="{{ request()->is('admin/bookmarks*') ? 'active' : '' }}">
+            <a href="{{ route('admin.bookmarks.index') }}">
+                <i class="fa-solid fa-bookmark"></i> Kelola Bookmark
+            </a>
 
 
         {{-- kelola notifikasi --}}
