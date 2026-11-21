@@ -404,10 +404,11 @@
 
             <!-- TOMBOL BACA UTAMA -->
             <div class="d-flex align-items-center justify-content-center justify-content-md-start">
-                <a href="{{ route('book.show', ['id' => $book->id, 'page' => 1]) }}" class="btn-read-main">
-                    Mulai membaca
-                </a>
-            </div>
+            <a href="{{ route('book.daftar-bab', $book->id) }}" class="btn-read-main">
+                <i class="fa-solid fa-book-open"></i>
+                Mulai membaca
+            </a>
+        </div>
         </div>
 
     </div>

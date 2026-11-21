@@ -49,6 +49,9 @@ use App\Http\Controllers\GenreOnboardingController;
 use App\Http\Controllers\AdminReadingStatsController;
 use App\Http\Controllers\AdminBookmarkController;
 use App\Http\Controllers\AdminResumeController;
+use App\Http\Controllers\DaftarBabController;
+use App\Http\Controllers\DaftarBabBiasaController;
+use App\Http\Controllers\BookRevisionController;
 
 // Middleware
 use App\Http\Middleware\AdminOnly;
@@ -92,6 +95,7 @@ Route::middleware('auth')->group(function () {
 
     /* GENRE & PREVIEW BUKU */
     Route::get('/genre', [GenreUserController::class, 'index'])->name('genre.index');
+    Route::get('/daftar-karya/{id}/daftar-bab', [DaftarBabBiasaController::class, 'index'])->name('book.daftar-bab');
     Route::get('/buku/preview/{id}', [GenreUserController::class, 'preview'])->name('book.preview');
 
     /* BACA BUKU & FEEDBACK */
@@ -127,6 +131,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/buku-premium', [PremiumLibraryController::class, 'index'])->name('premium.books');
     Route::get('/ajukan-premium', [PremiumController::class, 'index'])->name('premium.index');
     Route::post('/ajukan-premium/{book}', [PremiumController::class, 'store'])->name('premium.store');
+
+    Route::get('/buku-premium/{id}/daftar-bab', [DaftarBabController::class, 'index'])->name('premium.daftar-bab');
 
     // TUKAR 50 POIN UNTUK MEMBUKA SATU BAB PREMIUM
     Route::post('/premium/chapter/{chapter}/unlock', [PremiumAccessController::class, 'unlockChapter'])->name('premium.chapter.unlock');
@@ -179,6 +185,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/buku/{book}/chapter/{chapter}/edit', [WriterController::class, 'editor'])->name('chapter.edit');
         Route::post('/buku/{book}/chapter/simpan/{chapter?}', [WriterController::class, 'saveChapter'])->name('chapter.store');
         Route::delete('/buku/{book}/chapter/{chapter}', [WriterController::class, 'destroyChapter'])->name('chapters.destroy');
+
+        Route::post('/buku/{book}/kirim-ulang', [WriterController::class, 'resubmitBook'])->name('books.resubmit');
+
+        Route::post('/buku/{book}/bab/{chapter}/kirim-ulang', [WriterController::class, 'resubmitChapter'])->name('chapters.resubmit');
     });
 
     /* NOTIFIKASI USER */
@@ -248,9 +258,12 @@ Route::middleware(['auth', AdminOnly::class])
         Route::delete('/forum/{id}', [AdminForumController::class, 'destroy'])->name('forum.destroy');
 
         /* VALIDASI BUKU */
-        Route::get('/validasi', [BookSubmissionController::class, 'indexAdmin'])->name('validasi');
-        Route::post('/validasi/{id}/approve', [BookSubmissionController::class, 'approve']);
-        Route::post('/validasi/{id}/reject', [BookSubmissionController::class, 'reject']);
+        Route::get('/validasi', [BookRevisionController::class, 'indexAdmin'])->name('validasi');
+        Route::get('/validasi/{id}', [BookRevisionController::class, 'show'])->name('validasi.detail');
+        Route::post('/validasi/{id}/revisi-buku', [BookRevisionController::class, 'storeBookRevision'])->name('validasi.revisi-buku');
+        Route::post('/validasi/{id}/bab/{chapterId}/revisi', [BookRevisionController::class, 'storeChapterRevision'])->name('validasi.revisi-bab');
+        Route::post('/validasi/{id}/approve', [BookRevisionController::class, 'approve'])->name('validasi.approve');
+        Route::post('/validasi/{id}/reject', [BookRevisionController::class, 'reject'])->name('validasi.reject');
 
         // KELOLA KOMENTAR ADMIN
         Route::get('/komentar', [AdminKomentarController::class, 'index'])->name('komentar.index');

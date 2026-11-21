@@ -9,17 +9,20 @@ use Illuminate\Support\Facades\Auth;
 
 class BukuFavoritController extends Controller
 {
-    public function index()
-    {
-        $books = Book::where('status', 'approved')->get();
+   public function index()
+{
+    $books = Book::whereIn('status', ['approved', 'published'])->get();
 
-        $favorites = FavoriteBook::with('book')->where('user_id', Auth::id())->latest()->get();
+    $favorites = FavoriteBook::with('book')
+        ->where('user_id', Auth::id())
+        ->latest()
+        ->get();
 
-        return view('books.bukuFavorit', [
-            'books'     => $books,
-            'favorites' => $favorites
-        ]);
-    }
+    return view('books.bukuFavorit', [
+        'books'     => $books,
+        'favorites' => $favorites
+    ]);
+}
 
     public function tambah(Request $request)
     {

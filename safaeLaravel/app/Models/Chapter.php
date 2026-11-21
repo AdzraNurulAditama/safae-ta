@@ -18,10 +18,16 @@ class Chapter extends Model
         'content',
         'image',
         'status',
+        'is_premium',
     ];
 
     public function book()
 {
     return $this->belongsTo(Book::class, 'book_id', 'id');
+}
+
+public function revisions()
+{
+    return $this->hasMany(ChapterRevision::class);
 }
 }

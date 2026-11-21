@@ -9,66 +9,38 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --premium-blue: #dcecff;
-    --premium-blue-dark: #789bd1;
-    --premium-purple: #e9e2ff;
-    --premium-purple-dark: #9b88d5;
-    --premium-pink: #ffe4ed;
-    --premium-pink-dark: #d98eaa;
-    --premium-mint: #ddf4e9;
     --premium-text: #45445b;
     --premium-muted: #88879b;
-    --premium-white: #ffffff;
+    --premium-purple: #9b88d5;
+    --premium-pink: #d98eaa;
 }
 
 .premium-page {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 35px 30px 60px;
+    box-sizing: border-box;
     font-family: 'Plus Jakarta Sans', sans-serif;
-    max-width: 1250px;
-    margin: 0 auto;
-    padding: 35px 25px 60px;
     color: var(--premium-text);
 }
 
-/* =========================
-   HERO SECTION
-========================= */
+/* HERO */
 
 .premium-hero {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 330px;
-    padding: 55px 65px;
-    margin-bottom: 55px;
-    border-radius: 32px;
+    min-height: 300px;
+    padding: 50px 60px;
+    margin-bottom: 50px;
+    border-radius: 28px;
     overflow: hidden;
     background:
         radial-gradient(circle at 90% 10%, rgba(255,255,255,.8), transparent 28%),
-        linear-gradient(120deg, #e4efff 0%, #eee8ff 52%, #ffeaf1 100%);
-    box-shadow: 0 12px 35px rgba(143, 151, 199, .12);
-}
-
-.premium-hero::before {
-    content: "";
-    position: absolute;
-    width: 250px;
-    height: 250px;
-    border-radius: 50%;
-    background: rgba(255,255,255,.35);
-    right: 140px;
-    top: -145px;
-}
-
-.premium-hero::after {
-    content: "";
-    position: absolute;
-    width: 170px;
-    height: 170px;
-    border-radius: 50%;
-    background: rgba(255,255,255,.25);
-    right: 300px;
-    bottom: -115px;
+        linear-gradient(120deg, #e4efff, #eee8ff 52%, #ffeaf1);
+    box-shadow: 0 12px 35px rgba(143,151,199,.12);
 }
 
 .premium-hero-content {
@@ -82,27 +54,25 @@
     align-items: center;
     gap: 9px;
     padding: 10px 17px;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
     border-radius: 30px;
     background: rgba(255,255,255,.75);
     color: #8875bf;
     font-size: 12px;
     font-weight: 800;
-    letter-spacing: 1.3px;
+    letter-spacing: 1px;
 }
 
 .premium-eyebrow i {
     color: #d9a84d;
-    font-size: 15px;
 }
 
 .premium-hero h1 {
-    margin: 0 0 18px;
+    margin: 0 0 16px;
     color: #48445f;
-    font-size: clamp(34px, 4vw, 48px);
+    font-size: clamp(32px, 4vw, 46px);
     font-weight: 800;
     line-height: 1.2;
-    letter-spacing: -1.5px;
 }
 
 .premium-hero h1 span {
@@ -113,27 +83,27 @@
     max-width: 650px;
     margin: 0;
     color: #77758d;
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.9;
 }
 
 .premium-hero-benefits {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 28px;
+    gap: 10px;
+    margin-top: 25px;
 }
 
 .premium-hero-benefits span {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 11px 15px;
+    padding: 10px 14px;
     border: 1px solid rgba(255,255,255,.8);
     border-radius: 30px;
     background: rgba(255,255,255,.7);
     color: #696780;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
 }
 
@@ -142,39 +112,34 @@
 }
 
 .premium-hero-icon {
-    position: relative;
-    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    width: 180px;
-    height: 180px;
-    margin-left: 35px;
+    width: 155px;
+    height: 155px;
+    margin-left: 30px;
     border: 1px solid rgba(255,255,255,.8);
-    border-radius: 45px;
+    border-radius: 40px;
     background: rgba(255,255,255,.48);
     transform: rotate(8deg);
 }
 
 .premium-hero-icon i {
     color: #c3a4df;
-    font-size: 95px;
-    filter: drop-shadow(0 8px 8px rgba(140, 120, 180, .15));
+    font-size: 80px;
 }
 
-/* =========================
-   ALERT
-========================= */
+/* ALERT */
 
 .premium-alert {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 17px 22px;
-    margin-bottom: 25px;
-    border-radius: 15px;
-    font-size: 14px;
+    padding: 15px 20px;
+    margin-bottom: 22px;
+    border-radius: 14px;
+    font-size: 13px;
     font-weight: 600;
 }
 
@@ -190,11 +155,10 @@
     border: 1px solid #f5d5df;
 }
 
-/* =========================
-   SECTION HEADING
-========================= */
+/* SECTION HEADING */
 
 .premium-section {
+    width: 100%;
     margin-top: 15px;
 }
 
@@ -203,14 +167,14 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: 20px;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
 .premium-label {
     display: inline-block;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     color: #a18acb;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 800;
     letter-spacing: 2px;
 }
@@ -218,53 +182,52 @@
 .premium-section-heading h2 {
     display: flex;
     align-items: center;
-    gap: 13px;
-    margin: 0 0 12px;
+    gap: 12px;
+    margin: 0 0 10px;
     color: #48465f;
-    font-size: 30px;
+    font-size: 28px;
     font-weight: 800;
 }
 
 .premium-section-heading h2 i {
     color: #ad96d8;
-    font-size: 25px;
 }
 
 .premium-section-heading p {
     margin: 0;
     color: var(--premium-muted);
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.7;
 }
 
 .premium-total {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 13px 20px;
+    gap: 9px;
+    padding: 12px 18px;
     border: 1px solid #e5dcf7;
-    border-radius: 14px;
+    border-radius: 13px;
     background: #f4f0ff;
     color: #8978b9;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 800;
     white-space: nowrap;
 }
 
-/* =========================
-   SEARCH & FILTER
-========================= */
+/* SEARCH */
 
 .premium-filter {
     display: flex;
     align-items: center;
-    gap: 13px;
-    padding: 20px;
-    margin-bottom: 35px;
+    gap: 12px;
+    width: 100%;
+    padding: 18px;
+    margin-bottom: 30px;
     border: 1px solid #eee9f7;
-    border-radius: 20px;
+    border-radius: 18px;
     background: #fff;
-    box-shadow: 0 7px 22px rgba(143, 135, 180, .07);
+    box-shadow: 0 7px 22px rgba(143,135,180,.07);
+    box-sizing: border-box;
 }
 
 .premium-search {
@@ -272,17 +235,16 @@
     align-items: center;
     flex: 1;
     min-width: 200px;
-    gap: 12px;
-    padding: 0 17px;
-    height: 52px;
+    gap: 10px;
+    height: 48px;
+    padding: 0 15px;
     border: 1px solid #e9e5f2;
-    border-radius: 13px;
+    border-radius: 12px;
     background: #faf9fd;
 }
 
 .premium-search i {
     color: #a194c6;
-    font-size: 16px;
 }
 
 .premium-search input {
@@ -293,97 +255,91 @@
     background: transparent;
     color: var(--premium-text);
     font-family: inherit;
-    font-size: 13px;
-}
-
-.premium-search input::placeholder {
-    color: #aaa7b9;
+    font-size: 12px;
 }
 
 .premium-select {
     width: 210px;
-    height: 52px;
-    padding: 0 15px;
+    height: 48px;
+    padding: 0 13px;
     border: 1px solid #e9e5f2;
-    border-radius: 13px;
+    border-radius: 12px;
     outline: none;
     background: #faf9fd;
     color: #77738e;
     font-family: inherit;
-    font-size: 13px;
-    cursor: pointer;
+    font-size: 12px;
 }
 
 .premium-filter-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
-    height: 52px;
-    padding: 0 24px;
+    gap: 8px;
+    height: 48px;
+    padding: 0 22px;
     border: none;
-    border-radius: 13px;
+    border-radius: 12px;
     background: linear-gradient(135deg, #a99bd9, #8f9fd7);
     color: white;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 800;
     cursor: pointer;
-    transition: .25s;
-}
-
-.premium-filter-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 7px 17px rgba(143, 135, 196, .25);
 }
 
 .premium-reset {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 48px;
-    height: 48px;
+    width: 45px;
+    height: 45px;
     flex-shrink: 0;
-    border-radius: 13px;
+    border-radius: 12px;
     background: #fff0f4;
     color: #d28ca8;
     text-decoration: none;
-    transition: .2s;
 }
 
-.premium-reset:hover {
-    background: #f9dce7;
-    color: #bd6d8c;
-}
-
-/* =========================
-   BOOK GRID
-========================= */
+/* GRID BUKU */
 
 .premium-grid {
     display: grid;
+    width: 100%;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px;
+    justify-content: start;
+    justify-items: stretch;
+    align-items: stretch;
+    gap: 25px;
 }
 
 .premium-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
     min-width: 0;
+    height: 100%;
     overflow: hidden;
     border: 1px solid #eeeaf5;
-    border-radius: 23px;
+    border-radius: 20px;
     background: #fff;
-    box-shadow: 0 8px 25px rgba(125, 122, 160, .08);
-    transition: transform .25s, box-shadow .25s;
+    box-shadow: 0 8px 25px rgba(125,122,160,.08);
+    transition: .25s;
+    box-sizing: border-box;
 }
 
 .premium-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 15px 32px rgba(125, 122, 160, .14);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 32px rgba(125,122,160,.14);
 }
+
+/* COVER */
 
 .premium-cover-wrapper {
     position: relative;
-    height: 270px;
+    width: 100%;
+    height: 250px;
+    flex-shrink: 0;
     overflow: hidden;
     background: linear-gradient(135deg, #e6edff, #f4eaff, #ffeaf1);
 }
@@ -404,47 +360,92 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 13px;
+    gap: 12px;
     width: 100%;
     height: 100%;
     color: #a294cf;
 }
 
 .premium-cover-empty i {
-    font-size: 65px;
+    font-size: 60px;
 }
 
 .premium-cover-empty span {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 3px;
 }
 
 .premium-card-badge {
     position: absolute;
-    top: 15px;
-    left: 15px;
+    top: 14px;
+    left: 14px;
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 9px 13px;
-    border: 1px solid rgba(255,255,255,.8);
+    padding: 8px 12px;
     border-radius: 30px;
-    background: rgba(255,255,255,.92);
+    background: rgba(255,255,255,.95);
     color: #a68bcb;
     font-size: 10px;
     font-weight: 800;
-    letter-spacing: .8px;
+    letter-spacing: .7px;
 }
 
-/* =========================
-   BOOK CONTENT
-========================= */
+/* FAVORIT DI POJOK COVER */
+
+.premium-favorite-form {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    z-index: 5;
+    margin: 0;
+}
+
+.premium-favorite-form form {
+    margin: 0;
+}
+
+.premium-favorite-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 50%;
+    background: rgba(255,255,255,.96);
+    color: #d98eaa;
+    font-size: 17px;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(100,80,120,.15);
+    transition: .2s;
+}
+
+.premium-favorite-btn:hover {
+    background: #ffe4ed;
+    color: #d66d91;
+    transform: scale(1.08);
+}
+
+.premium-favorite-btn.liked {
+    background: #ffe4ed;
+    color: #d66d91;
+}
+
+.premium-favorite-btn i {
+    font-size: 17px;
+}
+
+/* INFORMASI BUKU */
 
 .premium-card-content {
     display: flex;
     flex-direction: column;
-    padding: 23px;
+    flex: 1;
+    padding: 21px;
+    box-sizing: border-box;
 }
 
 .premium-genre {
@@ -453,16 +454,16 @@
     border-radius: 20px;
     background: #f0ebff;
     color: #9280c3;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
 }
 
 .premium-card-content h3 {
     display: -webkit-box;
     overflow: hidden;
-    margin: 15px 0 9px;
+    margin: 13px 0 8px;
     color: #49465f;
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 800;
     line-height: 1.5;
     -webkit-line-clamp: 2;
@@ -473,9 +474,9 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    margin: 0 0 13px;
+    margin: 0 0 12px;
     color: #9995aa;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
 }
 
@@ -484,19 +485,22 @@
 }
 
 .premium-description {
-    min-height: 63px;
-    margin: 0 0 18px;
+    min-height: 58px;
+    margin: 0 0 15px;
     color: #88869a;
-    font-size: 12px;
+    font-size: 11px;
     line-height: 1.8;
 }
+
+/* STATISTIK */
 
 .premium-card-stats {
     display: flex;
     align-items: center;
-    gap: 18px;
-    padding: 14px 0;
-    margin-bottom: 17px;
+    flex-wrap: wrap;
+    gap: 13px;
+    padding: 13px 0;
+    margin-bottom: 15px;
     border-top: 1px solid #f0edf5;
     border-bottom: 1px solid #f0edf5;
 }
@@ -504,55 +508,64 @@
 .premium-card-stats span {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     color: #9290a2;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 600;
 }
 
 .premium-card-stats i {
     color: #aa9acb;
+    font-size: 12px;
 }
+
+.premium-card-stats .stat-like i {
+    color: #e58ba8;
+}
+
+/* BAGIAN BAWAH CARD */
 
 .premium-card-footer {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 13px;
+    margin-top: auto;
 }
 
 .premium-point-info {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
     color: #918ca3;
     font-size: 11px;
 }
 
 .premium-point-info > i {
     color: #d6ac5f;
-    font-size: 17px;
+    font-size: 16px;
 }
 
 .premium-point-info strong {
     color: #a48bca;
-    font-size: 13px;
+    font-size: 12px;
 }
 
 .premium-read-btn {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 9px;
     width: 100%;
-    min-height: 47px;
-    padding: 12px 15px;
-    border-radius: 12px;
+    min-height: 45px;
+    padding: 11px 14px;
+    border-radius: 11px;
     background: linear-gradient(120deg, #a99bd9, #8fa5d9);
     color: white;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 800;
     text-decoration: none;
-    transition: .25s;
+    transition: .2s;
+    box-sizing: border-box;
 }
 
 .premium-read-btn:hover {
@@ -561,29 +574,20 @@
     transform: translateY(-2px);
 }
 
-/* =========================
-   PAGINATION
-========================= */
+/* PAGINATION */
 
 .premium-pagination {
     display: flex;
     justify-content: center;
-    margin-top: 40px;
+    margin-top: 35px;
 }
 
-.premium-pagination nav {
-    display: flex;
-    justify-content: center;
-}
-
-/* =========================
-   EMPTY STATE
-========================= */
+/* EMPTY STATE */
 
 .premium-empty {
-    padding: 65px 25px;
+    padding: 60px 25px;
     border: 1px dashed #dcd5ee;
-    border-radius: 25px;
+    border-radius: 22px;
     background: #fcfaff;
     text-align: center;
 }
@@ -592,53 +596,51 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 95px;
-    height: 95px;
-    margin: 0 auto 22px;
-    border-radius: 30px;
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 20px;
+    border-radius: 25px;
     background: #eee9ff;
     color: #a291cf;
-    font-size: 38px;
+    font-size: 35px;
 }
 
 .premium-empty h3 {
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     color: #514d69;
-    font-size: 21px;
+    font-size: 20px;
     font-weight: 800;
 }
 
 .premium-empty p {
     max-width: 480px;
-    margin: 0 auto 23px;
+    margin: 0 auto 20px;
     color: #9290a2;
-    font-size: 13px;
+    font-size: 12px;
     line-height: 1.8;
 }
 
 .premium-empty a {
     display: inline-block;
-    padding: 12px 22px;
-    border-radius: 12px;
+    padding: 11px 20px;
+    border-radius: 11px;
     background: #a99bd9;
     color: white;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 800;
     text-decoration: none;
 }
 
-/* =========================
-   PREMIUM INFORMATION
-========================= */
+/* INFORMASI PREMIUM */
 
 .premium-info {
     display: flex;
     align-items: flex-start;
-    gap: 22px;
-    padding: 28px 32px;
-    margin-top: 55px;
+    gap: 20px;
+    padding: 25px 28px;
+    margin-top: 45px;
     border: 1px solid #e9e1f7;
-    border-radius: 22px;
+    border-radius: 20px;
     background: linear-gradient(120deg, #f0edff, #fff0f4);
 }
 
@@ -647,48 +649,38 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    width: 55px;
-    height: 55px;
-    border-radius: 18px;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
     background: rgba(255,255,255,.8);
     color: #aa91ce;
-    font-size: 23px;
+    font-size: 22px;
 }
 
 .premium-info h3 {
-    margin: 2px 0 10px;
+    margin: 2px 0 9px;
     color: #59546e;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 800;
 }
 
 .premium-info p {
     margin: 0;
     color: #858196;
-    font-size: 12px;
+    font-size: 11px;
     line-height: 1.9;
 }
 
-/* =========================
-   RESPONSIVE
-========================= */
+/* RESPONSIVE */
 
-@media (max-width: 992px) {
+@media (max-width: 1100px) {
     .premium-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .premium-hero {
-        padding: 45px;
-    }
-
-    .premium-hero-icon {
-        width: 135px;
-        height: 135px;
-    }
-
-    .premium-hero-icon i {
-        font-size: 70px;
+    .premium-page {
+        padding-left: 22px;
+        padding-right: 22px;
     }
 }
 
@@ -701,35 +693,21 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 25px;
-        padding: 32px 25px;
-        border-radius: 24px;
+        padding: 30px 24px;
     }
 
     .premium-hero h1 {
-        font-size: 32px;
-    }
-
-    .premium-hero-content > p {
-        font-size: 13px;
+        font-size: 30px;
     }
 
     .premium-hero-icon {
-        width: 95px;
-        height: 95px;
+        width: 90px;
+        height: 90px;
         margin: 0;
-        border-radius: 25px;
     }
 
     .premium-hero-icon i {
-        font-size: 48px;
-    }
-
-    .premium-hero-benefits {
-        gap: 8px;
-    }
-
-    .premium-hero-benefits span {
-        font-size: 10px;
+        font-size: 45px;
     }
 
     .premium-section-heading {
@@ -737,34 +715,26 @@
         flex-direction: column;
     }
 
-    .premium-section-heading h2 {
-        font-size: 25px;
-    }
-
     .premium-filter {
         flex-direction: column;
         align-items: stretch;
-        padding: 15px;
     }
 
     .premium-search,
     .premium-select,
     .premium-filter-btn {
         width: 100%;
+        box-sizing: border-box;
     }
 
     .premium-grid {
         grid-template-columns: 1fr;
-        gap: 22px;
-    }
-
-    .premium-cover-wrapper {
-        height: 290px;
+        gap: 20px;
     }
 
     .premium-info {
-        padding: 22px;
-        gap: 15px;
+        padding: 20px;
+        gap: 13px;
     }
 }
 </style>
@@ -824,7 +794,7 @@
         </div>
     @endif
 
-    {{-- DAFTAR BUKU PREMIUM --}}
+    {{-- DAFTAR BUKU --}}
     <section class="premium-section">
 
         <div class="premium-section-heading">
@@ -849,7 +819,7 @@
             </div>
         </div>
 
-        {{-- SEARCH DAN FILTER GENRE --}}
+        {{-- SEARCH DAN FILTER --}}
         <form method="GET" action="{{ url('/buku-premium') }}" class="premium-filter">
 
             <div class="premium-search">
@@ -889,7 +859,7 @@
 
         </form>
 
-        {{-- TAMPILKAN BUKU --}}
+        {{-- CARD BUKU --}}
         @if($books->count() > 0)
 
             <div class="premium-grid">
@@ -904,7 +874,7 @@
 
                     <article class="premium-card">
 
-                        {{-- COVER BUKU --}}
+                        {{-- COVER --}}
                         <div class="premium-cover-wrapper">
 
                             @if($cover)
@@ -924,6 +894,62 @@
                                 <i class="fa-solid fa-crown"></i>
                                 PREMIUM
                             </span>
+
+                            {{-- TOMBOL FAVORIT ADA DI DALAM COVER --}}
+                            <div class="premium-favorite-form">
+
+                                @auth
+                                    @if(in_array($book->id, $favoriteBookIds ?? []))
+                                        <form action="{{ route('favorite.hapus') }}" method="POST">
+                                            @csrf
+
+                                            <input
+                                                type="hidden"
+                                                name="book_id"
+                                                value="{{ $book->id }}"
+                                            >
+
+                                            <button
+                                                type="submit"
+                                                class="premium-favorite-btn liked"
+                                                title="Hapus dari Favorit"
+                                                aria-label="Hapus dari Favorit"
+                                            >
+                                                <i class="fa-solid fa-heart"></i>
+                                            </button>
+                                        </form>
+                                    @else
+                                        <form action="{{ route('favorite.tambah') }}" method="POST">
+                                            @csrf
+
+                                            <input
+                                                type="hidden"
+                                                name="book_id"
+                                                value="{{ $book->id }}"
+                                            >
+
+                                            <button
+                                                type="submit"
+                                                class="premium-favorite-btn"
+                                                title="Tambahkan ke Favorit"
+                                                aria-label="Tambahkan ke Favorit"
+                                            >
+                                                <i class="fa-regular fa-heart"></i>
+                                            </button>
+                                        </form>
+                                    @endif
+                                @else
+                                    <a
+                                        href="{{ route('login') }}"
+                                        class="premium-favorite-btn"
+                                        title="Login untuk Favorit"
+                                        aria-label="Login untuk Favorit"
+                                    >
+                                        <i class="fa-regular fa-heart"></i>
+                                    </a>
+                                @endauth
+
+                            </div>
 
                         </div>
 
@@ -947,12 +973,19 @@
                                 {{ \Illuminate\Support\Str::limit($book->description ?? 'Jelajahi cerita menarik dari koleksi premium Safae.', 105) }}
                             </p>
 
-                            {{-- STATISTIK BUKU --}}
+                            {{-- STATISTIK --}}
                             <div class="premium-card-stats">
 
                                 <span>
                                     <i class="fa-solid fa-eye"></i>
                                     {{ number_format($book->reader_count ?? 0) }}
+                                    Dibaca
+                                </span>
+
+                                <span class="stat-like">
+                                    <i class="fa-solid fa-heart"></i>
+                                    {{ number_format($book->favorites_count ?? 0) }}
+                                    Like
                                 </span>
 
                                 <span>
@@ -962,7 +995,7 @@
 
                             </div>
 
-                            {{-- TOMBOL MULAI MEMBACA --}}
+                            {{-- TOMBOL MEMBACA --}}
                             <div class="premium-card-footer">
 
                                 <div class="premium-point-info">
@@ -973,10 +1006,7 @@
                                     </span>
                                 </div>
 
-                                <a
-                                    href="{{ route('book.show', ['id' => $book->id, 'page' => 1]) }}"
-                                    class="premium-read-btn"
-                                >
+                                <a href="{{ route('premium.daftar-bab', $book->id) }}" class="premium-read-btn">
                                     <i class="fa-solid fa-book-open"></i>
                                     Mulai Membaca
                                     <i class="fa-solid fa-arrow-right"></i>
@@ -1001,7 +1031,6 @@
 
         @else
 
-            {{-- JIKA TIDAK ADA BUKU --}}
             <div class="premium-empty">
 
                 <div class="premium-empty-icon">

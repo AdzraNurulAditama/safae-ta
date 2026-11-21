@@ -13,6 +13,6 @@ class AdminController extends Controller
         $books = Book::orderBy('created_at', 'desc')->get();
 
         // Kirim ke view 'admin.admin'
-        return view('admin.admin', compact('books'));
+        return view('admin.validasi.index', compact('books'));
     }
 }

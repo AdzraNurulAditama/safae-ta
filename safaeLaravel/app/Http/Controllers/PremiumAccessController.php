@@ -80,6 +80,7 @@ class PremiumAccessController extends Controller
 
         // Kembali ke bab yang baru dibuka
         $page = $book->chapters()
+            ->where('status', 'published')
             ->where('chapter_number', '<', $chapter->chapter_number)
             ->count() + 1;
 

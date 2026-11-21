@@ -266,6 +266,23 @@
     color: white;
 }
 
+.card-img-wrapper {
+    position: relative;
+}
+
+.premium-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #f5d889, #e8b94f);
+    color: #725018;
+    font-size: 10px;
+    font-weight: 800;
+}
+
 /* RESPONSIVE */
 
 @media (max-width: 1200px) {
@@ -388,6 +405,12 @@
 
                                 {{-- COVER BUKU --}}
                                 <div class="card-img-wrapper">
+
+                                @if($fav->book->is_premium)
+                                    <span class="premium-badge">
+                                        <i class="fa-solid fa-crown"></i> Premium
+                                    </span>
+                                @endif
 
                                     @php
                                         $rawPath = $fav->book->image_path ?? $fav->book->cover ?? $fav->book->gambar ?? $fav->book->image ?? null;

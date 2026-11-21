@@ -526,30 +526,54 @@
                                    required>
                         </div>
 
-                        {{-- STATUS PUBLIKASI --}}
-                        <div class="editor-field">
-                            <label class="editor-label" for="chapterStatus">
-                                Status Publikasi
-                            </label>
+                        
+{{-- STATUS PUBLIKASI --}}
+<div class="editor-field">
+    <label class="editor-label" for="chapterStatus">
+        Status Publikasi
+    </label>
 
-                            <select id="chapterStatus"
-                                    name="status"
-                                    class="editor-input"
-                                    required>
+    @php
+        $reviewLocked = in_array($book->review_status, [
+            'pending',
+            'revision',
+            'resubmitted',
+            'rejected'
+        ]);
 
-                                <option value="draft" {{ old('status', $chapter->status ?? 'draft') == 'draft' ? 'selected' : '' }}>
-                                    📝 Draf (Belum Ditampilkan ke Publik)
-                                </option>
+        $currentChapterStatus = old(
+            'status',
+            $chapter->status ?? 'draft'
+        );
+    @endphp
 
-                                <option value="published" {{ old('status', $chapter->status ?? 'draft') == 'published' ? 'selected' : '' }}>
-                                    🚀 Published (Tampil untuk Pembaca)
-                                </option>
-                            </select>
+    <select id="chapterStatus"
+            name="status"
+            class="editor-input"
+            required>
 
-                            <small class="editor-help">
-                                Bab draf hanya dapat dilihat penulis. Bab published dapat dibaca sesuai pengaturan akses.
-                            </small>
-                        </div>
+        <option value="draft"
+            {{ $reviewLocked ? 'selected' : ($currentChapterStatus == 'draft' ? 'selected' : '') }}>
+            📝 Draf (Belum Ditampilkan ke Publik)
+        </option>
+
+        @if(!$reviewLocked || $currentChapterStatus == 'published')
+            <option value="published"
+                {{ !$reviewLocked && $currentChapterStatus == 'published' ? 'selected' : '' }}>
+                🚀 Published (Tampil untuk Pembaca)
+            </option>
+        @endif
+    </select>
+
+    <small class="editor-help">
+        @if($reviewLocked)
+            Buku sedang dalam proses pemeriksaan atau revisi. Bab hanya dapat disimpan sebagai draf.
+        @else
+            Bab draf hanya dapat dilihat penulis. Bab published dapat dibaca sesuai pengaturan akses.
+        @endif
+    </small>
+</div>
+
 
                         {{-- AKSES BAB --}}
                         <div class="editor-field">

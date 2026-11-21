@@ -580,10 +580,19 @@
                         </a>
                     @endunless
 
-                    <a href="{{ route('genre.index') }}"
-                       class="btn-action-card">
-                        <i class="fa-solid fa-list"></i> Daftar Buku
+                    @if($buku->is_premium)
+                    <a href="{{ route('premium.daftar-bab', $buku->id) }}"
+                    class="btn-action-card">
+                        <i class="fa-solid fa-list"></i>
+                        Daftar Bab
                     </a>
+                @else
+                    <a href="{{ route('book.daftar-bab', $buku->id) }}"
+                    class="btn-action-card">
+                        <i class="fa-solid fa-list"></i>
+                        Daftar Bab
+                    </a>
+                @endif
 
                 </div>
 

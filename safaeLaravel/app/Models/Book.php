@@ -12,20 +12,21 @@ class Book extends Model
     use HasFactory;
 
     protected $fillable = [
-        'title',
-        'author',
-        'genre',
-        'year',
-        'jumlah_halaman',
-        'description',
-        'content',
-        'status',
-        'image_path',
-        'user_id',
-        'reader_count',
-        'is_premium',
-        'premium_point'
-    ];
+    'title',
+    'author',
+    'genre',
+    'year',
+    'jumlah_halaman',
+    'description',
+    'content',
+    'status',
+    'review_status',
+    'image_path',
+    'user_id',
+    'reader_count',
+    'is_premium',
+    'premium_point'
+];
 
     /**
      * Accessor URL GAMBAR (UNTUK FLUTTER)
@@ -82,4 +83,9 @@ public function bookmarks()
 {
     return $this->hasMany(Bookmark::class, 'book_id');
 }
+public function revisions()
+{
+    return $this->hasMany(BookRevision::class);
+}
+
 }

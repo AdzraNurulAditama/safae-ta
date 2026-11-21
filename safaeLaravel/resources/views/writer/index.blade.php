@@ -1059,22 +1059,28 @@
             @forelse($writerBooks as $book)
 
                 @php
+                    $reviewStatus = $book->review_status;
                     $status = strtolower($book->status ?? 'draft');
 
-                    $statusClass = match($status) {
-                        'published', 'approved' => 'published',
-                        'pending' => 'pending',
-                        'rejected' => 'rejected',
-                        default => 'draft'
-                    };
-
-                    $statusLabel = match($status) {
-                        'published' => 'Dipublikasikan',
-                        'approved' => 'Disetujui',
-                        'pending' => 'Menunggu Review',
-                        'rejected' => 'Ditolak',
-                        default => 'Draft'
-                    };
+                    if ($reviewStatus === 'revision') {
+                        $statusClass = 'rejected';
+                        $statusLabel = 'Perlu Revisi';
+                    } elseif ($reviewStatus === 'resubmitted') {
+                        $statusClass = 'pending';
+                        $statusLabel = 'Dikirim Ulang';
+                    } elseif ($reviewStatus === 'pending') {
+                        $statusClass = 'pending';
+                        $statusLabel = 'Menunggu Pemeriksaan';
+                    } elseif ($reviewStatus === 'approved') {
+                        $statusClass = 'published';
+                        $statusLabel = 'Disetujui';
+                    } elseif ($reviewStatus === 'rejected') {
+                        $statusClass = 'rejected';
+                        $statusLabel = 'Ditolak';
+                    } else {
+                        $statusClass = 'draft';
+                        $statusLabel = 'Draft';
+                    }
 
                     $coverPath = $book->image_path
                         ? preg_replace('#^(public/|storage/)+#', '', $book->image_path)
@@ -1085,7 +1091,7 @@
                     $premiumPending = $premiumRequests->contains('status', 'pending');
                     $premiumApprovedRequest = $premiumRequests->contains('status', 'approved');
 
-                    $bookApproved = in_array($book->status, ['approved', 'published'], true);
+                    $bookApproved = $book->review_status === 'approved';
                     $bookPremium = (bool) $book->is_premium;
 
                     $canApplyPremium = $bookApproved && !$bookPremium && !$premiumPending && !$premiumApprovedRequest;
@@ -1155,9 +1161,33 @@
                             <p class="writer-book-description">
 
                                 {{ $book->description ?: 'Belum ada deskripsi untuk karya ini.' }}
-
                             </p>
 
+                            @if($book->review_status === 'revision')
+                                <div class="mt-2" style="font-size:12px; color:#d66c83;">
+                                    <i class="fa-solid fa-circle-exclamation me-1"></i>
+                                    Ada catatan revisi dari editor. Silakan buka Kelola Bab.
+                                </div>
+
+                            @elseif($book->review_status === 'resubmitted')
+                                <div class="mt-2" style="font-size:12px; color:#568fc4;">
+                                    <i class="fa-solid fa-clock me-1"></i>
+                                    Perbaikan sudah dikirim. Menunggu pemeriksaan ulang.
+                                </div>
+
+                            @elseif($book->review_status === 'approved')
+                                <div class="mt-2" style="font-size:12px; color:#39976c;">
+                                    <i class="fa-solid fa-circle-check me-1"></i>
+                                    Karya sudah disetujui editor.
+                                </div>
+
+                            @elseif($book->review_status === 'rejected')
+                                <div class="mt-2" style="font-size:12px; color:#d66c83;">
+                                    <i class="fa-solid fa-circle-xmark me-1"></i>
+                                    Karya ditolak oleh editor.
+                                </div>
+                            @endif
+                            
                         </div>
 
                     </div>

@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Book;
 use Illuminate\Http\Request;
+use App\Models\FavoriteBook;
+use Illuminate\Support\Facades\Auth;
 
 class PremiumLibraryController extends Controller
 {
@@ -35,18 +37,28 @@ class PremiumLibraryController extends Controller
             $query->where('genre', $request->input('genre'));
         }
 
-        // Ambil buku premium beserta jumlah bab
-        $books = Book::query()
-            ->where('is_premium', 1)
-            ->where('status', 'approved')
+        // Ambil buku beserta jumlah bab dan like
+        $books = $query
             ->withCount([
-                'chapters' => function ($query) {
-                    $query->where('status', 'published');
-                }
+                'chapters' => function ($q) {
+                    $q->where('status', 'published');
+                },
+                'favorites'
             ])
             ->orderBy('created_at', 'desc')
             ->paginate(9);
 
-        return view('premium.bukuPrem', compact('books', 'genres'));
+        // Ambil ID buku yang sudah difavoritkan pengguna
+        $favoriteBookIds = Auth::check()
+            ? FavoriteBook::where('user_id', Auth::id())
+                ->pluck('book_id')
+                ->toArray()
+            : [];
+
+        return view('premium.bukuPrem', compact(
+            'books',
+            'genres',
+            'favoriteBookIds'
+        ));
     }
 }
