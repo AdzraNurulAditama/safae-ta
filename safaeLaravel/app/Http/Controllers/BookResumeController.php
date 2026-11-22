@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Book;
 use App\Models\BookResume;
 use App\Models\ReadingHistory;
+use App\Models\PointHistory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -63,6 +64,8 @@ class BookResumeController extends Controller
     }
 
     
+
+
 public function store(Request $request, Book $book)
 {
     $validated = $request->validate([
@@ -75,7 +78,7 @@ public function store(Request $request, Book $book)
 
     DB::transaction(function () use ($validated, $request, $book, $user) {
 
-        // Simpan resume pengguna
+        // Simpan resume
         BookResume::create([
             'user_id' => $user->id,
             'book_id' => $book->id,
@@ -84,8 +87,17 @@ public function store(Request $request, Book $book)
             'has_spoiler' => $request->boolean('has_spoiler'),
         ]);
 
-        // Tambahkan 5 poin setelah resume berhasil disimpan
+        // Tambahkan 5 poin
         $user->increment('points', 5);
+
+        // Catat riwayat poin
+        PointHistory::create([
+            'user_id' => $user->id,
+            'book_id' => $book->id,
+            'points' => 5,
+            'type' => 'resume',
+            'description' => 'Mendapatkan 5 poin dari membuat resume buku: ' . $book->title,
+        ]);
     });
 
     return redirect()

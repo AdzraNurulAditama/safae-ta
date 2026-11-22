@@ -1,5 +1,5 @@
 
-@extends('layouts.app')
+@extends('studio penulis.layout')
 
 @section('title', 'Edit Detail Buku - ' . $book->title)
 

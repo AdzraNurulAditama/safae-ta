@@ -526,34 +526,77 @@
                     </div>
 
 
-                    {{-- ISI BUKU --}}
-                    <div class="ap-detail-section">
+                    
+{{-- DAFTAR BAB BUKU --}}
+<div class="ap-detail-section">
 
-                        <div class="ap-detail-section-title">
+    <div class="ap-detail-section-title">
 
-                            <div class="ap-detail-icon">
-                                <i class="fa-solid fa-book-open"></i>
-                            </div>
+        <div class="ap-detail-icon">
+            <i class="fa-solid fa-book-open"></i>
+        </div>
 
-                            <div>
-                                <h4>Isi Buku</h4>
-                                <p>Pratinjau isi tulisan yang tersedia pada buku.</p>
-                            </div>
+        <div>
+            <h4>Daftar Bab Buku</h4>
+            <p>Periksa bab-bab yang sudah ditulis oleh penulis.</p>
+        </div>
 
+    </div>
+
+    @php
+        $chapters = $book->chapters->sortBy('chapter_number');
+    @endphp
+
+    @if($chapters->count() > 0)
+
+        <div class="ap-chapter-list">
+
+            @foreach($chapters as $chapter)
+
+                <div class="ap-chapter-item">
+
+                    <div class="ap-chapter-number">
+                        {{ $chapter->chapter_number ?? $loop->iteration }}
+                    </div>
+
+                    <div class="ap-chapter-info">
+
+                        <h5>
+                            {{ $chapter->title ?? 'Tanpa Judul' }}
+                        </h5>
+
+                        <div class="ap-chapter-description">
+                            {{ \Illuminate\Support\Str::limit(strip_tags($chapter->content ?? ''), 150) }}
                         </div>
 
-                        <div class="ap-detail-content-text">
+                        <div class="ap-chapter-tags">
 
-                            @if($book->content)
-
-                                {{ $book->content }}
-
-                            @else
-
-                                <span class="ap-detail-empty">
-                                    Isi buku belum tersedia pada bagian ini.
+                            @if($chapter->status === 'published')
+                                <span class="ap-chapter-status published">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Dipublikasikan
                                 </span>
+                            @elseif($chapter->status === 'draft')
+                                <span class="ap-chapter-status draft">
+                                    <i class="fa-solid fa-file-pen"></i>
+                                    Draft
+                                </span>
+                            @else
+                                <span class="ap-chapter-status pending">
+                                    {{ ucfirst($chapter->status ?? 'Belum ada status') }}
+                                </span>
+                            @endif
 
+                            @if($chapter->is_premium)
+                                <span class="ap-chapter-type premium">
+                                    <i class="fa-solid fa-crown"></i>
+                                    Premium
+                                </span>
+                            @else
+                                <span class="ap-chapter-type free">
+                                    <i class="fa-solid fa-unlock"></i>
+                                    Gratis
+                                </span>
                             @endif
 
                         </div>
@@ -561,6 +604,21 @@
                     </div>
 
                 </div>
+
+            @endforeach
+
+        </div>
+
+    @else
+
+        <div class="ap-detail-empty-chapter">
+            <i class="fa-solid fa-book-open"></i>
+            <p>Penulis belum menambahkan bab pada buku ini.</p>
+        </div>
+
+    @endif
+
+</div>
 
 
                 {{-- FOOTER DETAIL --}}

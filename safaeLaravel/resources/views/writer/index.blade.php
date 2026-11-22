@@ -1,5 +1,4 @@
-
-@extends('layouts.app')
+@extends('studio penulis.layout')
 
 @section('title', 'Studio Penulis - Safae')
 
@@ -211,82 +210,6 @@
         box-shadow: 0 5px 15px rgba(120,150,200,.06);
     }
 
-    /* =========================================
-       STATISTIK TOTAL
-    ========================================= */
-
-    .writer-overview {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 12px;
-        margin-bottom: 28px;
-    }
-
-    .writer-overview-card {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-
-        padding: 15px 16px;
-
-        background: rgba(255,255,255,.85);
-        border: 1px solid rgba(255,255,255,.95);
-        border-radius: 18px;
-
-        box-shadow: 0 6px 20px rgba(120,150,200,.07);
-        transition: .25s;
-    }
-
-    .writer-overview-card:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 12px 25px rgba(120,150,200,.13);
-    }
-
-    .writer-overview-icon {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-
-        width: 44px;
-        height: 44px;
-
-        border-radius: 14px;
-        font-size: 17px;
-    }
-
-    .writer-overview-icon.blue {
-        color: #6596d4;
-        background: linear-gradient(135deg, #e0f1ff, #d8e8ff);
-    }
-
-    .writer-overview-icon.purple {
-        color: #9a81d4;
-        background: linear-gradient(135deg, #eee5ff, #e8e5ff);
-    }
-
-    .writer-overview-icon.pink {
-        color: #e58baa;
-        background: linear-gradient(135deg, #ffe6f0, #fceafa);
-    }
-
-    .writer-overview-icon.green {
-        color: #58ae89;
-        background: linear-gradient(135deg, #ddf6eb, #e4f5ed);
-    }
-
-    .writer-overview-number {
-        color: #38425d;
-        font-size: 22px;
-        font-weight: 800;
-        line-height: 1.1;
-    }
-
-    .writer-overview-label {
-        margin-top: 3px;
-        color: #929db2;
-        font-size: 12px;
-    }
 
     /* =========================================
        KOLEKSI KARYA
@@ -333,419 +256,484 @@
         font-weight: 700;
     }
 
-    /* =========================================
-       CARD BUKU
-    ========================================= */
+    
+/* =========================================
+   CARD BUKU - MODERN PASTEL
+========================================= */
 
+.writer-book-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.writer-book-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    padding: 19px;
+
+    background: linear-gradient(145deg, #ffffff, #fbfcff);
+    border: 1px solid #e9edf7;
+    border-radius: 23px;
+
+    box-shadow: 0 7px 24px rgba(115, 139, 184, .09);
+    transition: all .3s ease;
+}
+
+.writer-book-card:hover {
+    transform: translateY(-5px);
+    border-color: #cbdcf5;
+    box-shadow: 0 16px 35px rgba(115, 139, 184, .16);
+}
+
+/* COVER DAN INFORMASI */
+
+.writer-book-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    min-width: 0;
+}
+
+.writer-book-cover-link {
+    flex-shrink: 0;
+    display: block;
+    position: relative;
+}
+
+.writer-book-cover,
+.writer-cover-placeholder {
+    width: 100px;
+    height: 140px;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e6eaf5;
+}
+
+.writer-book-cover {
+    object-fit: cover;
+    background: #f5f8ff;
+    box-shadow: 0 6px 15px rgba(100, 130, 180, .16);
+    transition: transform .3s ease;
+}
+
+.writer-book-card:hover .writer-book-cover {
+    transform: scale(1.025);
+}
+
+.writer-cover-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #dceeff, #eee5ff, #fceafa);
+    color: #829bd6;
+    font-size: 34px;
+}
+
+.writer-book-info {
+    flex: 1;
+    min-width: 0;
+    padding-top: 2px;
+}
+
+.writer-book-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 10px;
+}
+
+.writer-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .01em;
+}
+
+.writer-status.published {
+    color: #32936a;
+    background: #e5f8ee;
+    border-color: #c9eedb;
+}
+
+.writer-status.draft {
+    color: #ae8533;
+    background: #fff6df;
+    border-color: #f3e6bd;
+}
+
+.writer-status.pending {
+    color: #508bc1;
+    background: #e8f4ff;
+    border-color: #d0e7fa;
+}
+
+.writer-status.rejected {
+    color: #d36b83;
+    background: #ffedf1;
+    border-color: #f5d5de;
+}
+
+.writer-genre {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: #f3f1ff;
+    color: #9282c6;
+    font-size: 10.5px;
+    font-weight: 700;
+}
+
+.writer-book-title {
+    margin: 0 0 8px;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: -.02em;
+}
+
+.writer-book-title a {
+    color: #38425d;
+    text-decoration: none;
+    transition: color .2s;
+}
+
+.writer-book-title a:hover {
+    color: #719bd7;
+}
+
+.writer-book-description {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0;
+    color: #8995aa;
+    font-size: 12.5px;
+    line-height: 1.65;
+}
+
+/* =========================================
+   STATISTIK PER BUKU
+========================================= */
+
+.writer-book-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+
+.writer-stat-box {
+    min-width: 0;
+    padding: 12px 5px;
+    text-align: center;
+    border: 1px solid #edf0f8;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #f8fbff, #f5f3ff);
+    transition: .2s;
+}
+
+.writer-stat-box:hover {
+    background: #eff6ff;
+    border-color: #dce8fa;
+    transform: translateY(-2px);
+}
+
+.writer-stat-box + .writer-stat-box {
+    border-left: 1px solid #edf0f8;
+}
+
+.writer-stat-value {
+    color: #38425d;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.writer-stat-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 5px;
+    color: #8995aa;
+    font-size: 10.5px;
+    font-weight: 600;
+}
+
+/* =========================================
+   PANEL PREMIUM
+========================================= */
+
+.writer-premium-panel {
+    padding: 15px;
+    border: 1px solid #e8def8;
+    border-radius: 16px;
+    background:
+        radial-gradient(ellipse at 100% 0%, rgba(238, 218, 255, .65), transparent 55%),
+        linear-gradient(120deg, #f5f0ff, #edf6ff, #fff3f8);
+}
+
+.writer-premium-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 9px;
+    color: #9275c5;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.writer-premium-heading i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 29px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, .8);
+    color: #b18bd8;
+}
+
+.writer-premium-description {
+    margin: 0 0 12px;
+    color: #818da5;
+    font-size: 11.5px;
+    line-height: 1.65;
+}
+
+.writer-premium-button {
+    width: 100%;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 0;
+    border-radius: 11px;
+    background: linear-gradient(110deg, #a88bd8, #8eabe5, #d39bc6);
+    color: #fff;
+    font: 800 12px 'Plus Jakarta Sans', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 5px 13px rgba(157, 137, 204, .18);
+    transition: .25s;
+}
+
+.writer-premium-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 17px rgba(157, 137, 204, .27);
+    filter: brightness(1.04);
+}
+
+.writer-premium-state {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, .65);
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.writer-premium-state i {
+    margin-top: 2px;
+}
+
+.writer-premium-state.approved {
+    color: #39976c;
+}
+
+.writer-premium-state.pending {
+    color: #bd923e;
+}
+
+.writer-premium-state.unavailable {
+    color: #8995aa;
+}
+
+.writer-premium-state.rejected {
+    color: #d66c83;
+}
+
+/* =========================================
+   TOMBOL AKSI
+========================================= */
+
+.writer-book-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-top: 13px;
+    border-top: 1px solid #edf0f7;
+}
+
+.writer-action-manage {
+    flex: 1;
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 14px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #78b8e6, #929ce2, #bd9edb);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(130, 155, 210, .18);
+    transition: all .25s ease;
+}
+
+.writer-action-manage:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(130, 155, 210, .27);
+    filter: brightness(1.04);
+}
+
+.writer-action-icon {
+    min-width: 42px;
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 13px;
+    border: 1px solid #e5eaf4;
+    border-radius: 12px;
+    background: #fff;
+    color: #8191aa;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.writer-action-icon:hover {
+    border-color: #b8d9f4;
+    color: #659bd0;
+    background: #eff7ff;
+    transform: translateY(-2px);
+}
+
+.writer-action-icon.delete {
+    min-width: 42px;
+    width: 42px;
+    padding: 0;
+    color: #dc8295;
+    border-color: #f4dce2;
+    background: #fffafb;
+}
+
+.writer-action-icon.delete:hover {
+    border-color: #e9a6b6;
+    background: #fff0f3;
+    color: #d66c83;
+}
+
+.writer-delete-form {
+    margin: 0;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
     .writer-book-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 15px;
+        grid-template-columns: 1fr;
     }
+}
 
+@media (max-width: 575px) {
     .writer-book-card {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-
-        min-width: 0;
-        padding: 15px;
-
-        background: rgba(255,255,255,.88);
-        border: 1px solid rgba(255,255,255,.95);
-        border-radius: 20px;
-
-        box-shadow: 0 6px 22px rgba(120,150,200,.07);
-
-        transition: .3s;
-    }
-
-    .writer-book-card:hover {
-        border-color: #dce8fa;
-        box-shadow: 0 14px 30px rgba(120,150,200,.14);
-        transform: translateY(-3px);
-    }
-
-    /* COVER DAN INFORMASI */
-
-    .writer-book-main {
-        display: flex;
+        padding: 13px;
         gap: 13px;
-        min-width: 0;
-    }
-
-    .writer-book-cover-link {
-        flex-shrink: 0;
-        display: block;
     }
 
     .writer-book-cover,
     .writer-cover-placeholder {
-        display: block;
-
-        width: 80px;
-        height: 112px;
-
-        border-radius: 11px;
-        border: 1px solid #e8edf8;
+        width: 75px;
+        height: 108px;
     }
 
-    .writer-book-cover {
-        object-fit: cover;
-        background: #f5f8ff;
-        box-shadow: 0 4px 12px rgba(100,130,180,.12);
-    }
-
-    .writer-cover-placeholder {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        background: linear-gradient(
-            145deg,
-            #dceeff,
-            #eee5ff,
-            #fceafa
-        );
-
-        color: #829bd6;
-        font-size: 28px;
-    }
-
-    .writer-book-info {
-        flex: 1;
-        min-width: 0;
-    }
-
-    .writer-book-badges {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 4px 8px;
-        margin-bottom: 6px;
-    }
-
-    /* =========================================
-       STATUS BUKU
-    ========================================= */
-
-    .writer-status {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-
-        padding: 4px 9px;
-
-        border: 1px solid transparent;
-        border-radius: 999px;
-
-        font-size: 11px;
-        font-weight: 700;
-    }
-
-    .writer-status.published {
-        color: #39976c;
-        background: #e2f7ec;
-        border-color: #c8eedb;
-    }
-
-    .writer-status.draft {
-        color: #b68b35;
-        background: #fff5dc;
-        border-color: #f5e6b9;
-    }
-
-    .writer-status.pending {
-        color: #568fc4;
-        background: #e4f3ff;
-        border-color: #cfe8fa;
-    }
-
-    .writer-status.rejected {
-        color: #d66c83;
-        background: #ffebf0;
-        border-color: #f8d4de;
-    }
-
-    .writer-genre {
-        color: #929db2;
-        font-size: 12px;
+    .writer-book-main {
+        gap: 12px;
     }
 
     .writer-book-title {
-        margin: 0 0 5px;
-        font-size: 16px;
-        font-weight: 700;
-        line-height: 1.3;
-    }
-
-    .writer-book-title a {
-        color: #38425d;
-        text-decoration: none;
-    }
-
-    .writer-book-title a:hover {
-        color: #719bd7;
+        font-size: 14px;
     }
 
     .writer-book-description {
-        display: -webkit-box;
+        font-size: 11.5px;
         -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-
-        margin: 0;
-
-        color: #8995aa;
-        font-size: 12.5px;
-        line-height: 1.5;
     }
 
-    /* =========================================
-       STATISTIK PER BUKU
-    ========================================= */
-
     .writer-book-stats {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-
-        padding: 10px 4px;
-
-        background: linear-gradient(
-            120deg,
-            #f1f7ff,
-            #f6f2ff,
-            #fff5fa
-        );
-
-        border: 1px solid #edf0f8;
-        border-radius: 14px;
+        gap: 5px;
     }
 
     .writer-stat-box {
-        text-align: center;
-        min-width: 0;
-    }
-
-    .writer-stat-box + .writer-stat-box {
-        border-left: 1px solid #e5eaf4;
+        padding: 9px 2px;
     }
 
     .writer-stat-value {
-        color: #38425d;
-        font-size: 16px;
-        font-weight: 800;
-        line-height: 1.2;
+        font-size: 14px;
     }
 
     .writer-stat-label {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 5px;
-
-        margin-top: 3px;
-
-        color: #929db2;
-        font-size: 11px;
+        font-size: 9px;
+        gap: 3px;
     }
-
-    /* =========================================
-       PENGAJUAN PREMIUM
-    ========================================= */
-
-    .writer-premium-panel {
-        padding: 12px;
-
-        border: 1px solid #e9e0f8;
-
-        background: linear-gradient(
-            110deg,
-            #f1edff,
-            #eaf5ff,
-            #fff1f7
-        );
-
-        border-radius: 14px;
-    }
-
-    .writer-premium-heading {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-
-        font-size: 13px;
-        font-weight: 800;
-        color: #9579c7;
-
-        margin-bottom: 6px;
-    }
-
-    .writer-premium-description {
-        margin: 0 0 10px;
-
-        color: #8995aa;
-        font-size: 12px;
-        line-height: 1.55;
-    }
-
-    .writer-premium-button {
-        width: 100%;
-        min-height: 37px;
-
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-
-        padding: 8px 12px;
-
-        border: 0;
-        border-radius: 10px;
-
-        background: linear-gradient(
-            120deg,
-            #c2a6e7,
-            #9eb7ed,
-            #e7afd1
-        );
-
-        color: #ffffff;
-
-        font: 700 12.5px 'Plus Jakarta Sans', sans-serif;
-
-        cursor: pointer;
-        transition: .25s;
-    }
-
-    .writer-premium-button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 5px 14px rgba(160,140,210,.2);
-    }
-
-    .writer-premium-state {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-
-        font-size: 12px;
-        font-weight: 700;
-        line-height: 1.5;
-    }
-
-    .writer-premium-state.approved {
-        color: #39976c;
-    }
-
-    .writer-premium-state.pending {
-        color: #bd923e;
-    }
-
-    .writer-premium-state.unavailable {
-        color: #8995aa;
-    }
-
-    .writer-premium-state.rejected {
-        color: #d66c83;
-    }
-
-    /* =========================================
-       TOMBOL AKSI
-    ========================================= */
 
     .writer-book-actions {
-        display: flex;
-        align-items: center;
         gap: 6px;
     }
 
     .writer-action-manage {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-
-        flex: 1;
-        min-height: 38px;
-
-        padding: 0 12px;
-        border-radius: 12px;
-
-        background: linear-gradient(
-            120deg,
-            #83bce9,
-            #9c9de7,
-            #c8a7df
-        );
-
-        color: #ffffff;
-
-        font-size: 13px;
-        font-weight: 700;
-        text-decoration: none;
-
-        transition: .25s;
-    }
-
-    .writer-action-manage:hover {
-        background: linear-gradient(
-            120deg,
-            #6faadd,
-            #898bdc,
-            #b994d5
-        );
-
-        color: #ffffff;
+        min-height: 39px;
+        padding: 0 8px;
+        font-size: 10.5px;
     }
 
     .writer-action-icon {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-
-        min-height: 38px;
-        padding: 0 12px;
-
-        background: #ffffff;
-        border: 1px solid #e5eaf4;
-        border-radius: 12px;
-
-        color: #8795ad;
-
-        font-family: inherit;
-        font-size: 13px;
-        font-weight: 600;
-
-        text-decoration: none;
-        cursor: pointer;
-
-        transition: .2s;
+        min-width: 39px;
+        min-height: 39px;
+        width: 39px;
+        padding: 0;
     }
 
-    .writer-action-icon:hover {
-        border-color: #b8d9f4;
-        color: #6b9dce;
-        background: #eff7ff;
+    .writer-action-icon .btn-text {
+        display: none;
     }
 
     .writer-action-icon.delete {
-        width: 38px;
-        padding: 0;
-
-        color: #dc8295;
-        border-color: #f4dce2;
+        min-width: 39px;
+        width: 39px;
     }
-
-    .writer-action-icon.delete:hover {
-        border-color: #e9a6b6;
-        background: #fff0f3;
-        color: #d66c83;
-    }
-
-    .writer-delete-form {
-        margin: 0;
-    }
+}
 
     /* =========================================
        EMPTY STATE
@@ -890,12 +878,9 @@
     <div class="writer-container">
 
         @php
-            $writerBooks = collect($books ?? []);
-            $totalBooks = $writerBooks->count();
-            $totalReaders = $writerBooks->sum(fn($book) => (int) ($book->readers_count ?? $book->reader_count ?? 0));
-            $totalFavorites = $writerBooks->sum(fn($book) => (int) ($book->favorites_count ?? 0));
-            $totalComments = $writerBooks->sum(fn($book) => (int) ($book->comments_count ?? 0));
-        @endphp
+        $writerBooks = collect($books ?? []);
+        $totalBooks = $writerBooks->count();
+         @endphp
 
 
         <!-- HEADER -->
@@ -920,7 +905,7 @@
 
             <a href="{{ url('/penulis/buku/create') }}" class="writer-create-button">
                 <i class="fa-solid fa-plus"></i>
-                Buat Buku Baru
+                Buat Karya Baru
             </a>
 
         </div>
@@ -942,90 +927,7 @@
             </div>
         @endif
 
-
-        <!-- TOTAL STATISTIK -->
-
-        <div class="writer-overview">
-
-            <div class="writer-overview-card">
-
-                <div class="writer-overview-icon blue">
-                    <i class="fa-solid fa-book-open"></i>
-                </div>
-
-                <div>
-                    <div class="writer-overview-number">
-                        {{ number_format($totalBooks) }}
-                    </div>
-
-                    <div class="writer-overview-label">
-                        Total Karya
-                    </div>
-                </div>
-
-            </div>
-
-
-            <div class="writer-overview-card">
-
-                <div class="writer-overview-icon purple">
-                    <i class="fa-solid fa-eye"></i>
-                </div>
-
-                <div>
-                    <div class="writer-overview-number">
-                        {{ number_format($totalReaders) }}
-                    </div>
-
-                    <div class="writer-overview-label">
-                        Total Pembaca
-                    </div>
-                </div>
-
-            </div>
-
-
-            <div class="writer-overview-card">
-
-                <div class="writer-overview-icon pink">
-                    <i class="fa-solid fa-heart"></i>
-                </div>
-
-                <div>
-                    <div class="writer-overview-number">
-                        {{ number_format($totalFavorites) }}
-                    </div>
-
-                    <div class="writer-overview-label">
-                        Total Favorite
-                    </div>
-                </div>
-
-            </div>
-
-
-            <div class="writer-overview-card">
-
-                <div class="writer-overview-icon green">
-                    <i class="fa-solid fa-comments"></i>
-                </div>
-
-                <div>
-                    <div class="writer-overview-number">
-                        {{ number_format($totalComments) }}
-                    </div>
-
-                    <div class="writer-overview-label">
-                        Total Komentar
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- KOLEKSI KARYA -->
+        <!-- KOLEKSI KARYA --> 
 
         <div class="writer-section-header">
 
@@ -1040,7 +942,7 @@
                 </h2>
 
                 <p class="writer-section-subtitle">
-                    Semua buku yang kamu buat dan kelola di Safae.
+                    Semua karya yang kamu buat dan kelola di Safae.
                 </p>
 
             </div>
@@ -1263,7 +1165,7 @@
 
                             <i class="fa-solid fa-crown"></i>
 
-                            Pengajuan Buku Premium
+                            Pengajuan Karya Premium
 
                         </div>
 
@@ -1296,7 +1198,7 @@
 
                                 <i class="fa-solid fa-lock"></i>
 
-                                Buku harus disetujui admin sebelum bisa diajukan.
+                                Karya harus disetujui admin sebelum bisa diajukan.
 
                             </div>
 
@@ -1307,7 +1209,7 @@
 
                                 {{ $latestPremiumRequest?->status === 'rejected'
                                     ? 'Pengajuan sebelumnya ditolak. Kamu bisa mengajukan kembali.'
-                                    : 'Jadikan buku premium agar kamu bisa memilih bab gratis dan premium. Tanpa batas minimal pembaca.' }}
+                                    : 'Jadikan karya premium agar kamu bisa memilih bab gratis dan premium. Tanpa batas minimal pembaca.' }}
 
                             </p>
 
@@ -1316,7 +1218,7 @@
                                 <form
                                     action="{{ route('premium.store', $book->id) }}"
                                     method="POST"
-                                    onsubmit="return confirm('Yakin ingin mengajukan buku ini menjadi premium?')">
+                                    onsubmit="return confirm('Yakin ingin mengajukan karya ini menjadi premium?')">
 
                                     @csrf
 
@@ -1379,7 +1281,7 @@
                             action="{{ url('/penulis/buku/'.$book->id) }}"
                             method="POST"
                             class="writer-delete-form"
-                            onsubmit="return confirm('Yakin ingin menghapus buku ini beserta seluruh babnya?')">
+                            onsubmit="return confirm('Yakin ingin menghapus karya ini beserta seluruh babnya?')">
 
                             @csrf
                             @method('DELETE')

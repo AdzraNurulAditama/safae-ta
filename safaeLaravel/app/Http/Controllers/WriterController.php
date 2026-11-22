@@ -7,12 +7,118 @@ use App\Models\Book;
 use App\Models\Chapter;
 use App\Models\BookRevision;
 use App\Models\ChapterRevision;
+use App\Models\AuthorRoyalty;
+use App\Models\AuthorWithdrawal;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\DB;
 
 class WriterController extends Controller
 {
+
+public function dashboard()
+{
+    $userId = Auth::id();
+
+    // Mengambil semua karya milik penulis
+    $books = Book::where('user_id', $userId)
+        ->withCount('chapters')
+        ->get();
+
+    // Menghitung jumlah karya
+    $totalBooks = $books->count();
+
+    // Menghitung seluruh bab
+    $totalChapters = $books->sum('chapters_count');
+
+    // Menghitung total pembaca seluruh karya
+    $totalReaders = $books->sum('reader_count');
+
+    // Mengambil 5 karya dengan pembaca terbanyak
+    $popularBooks = Book::where('user_id', $userId)
+        ->withCount('chapters')
+        ->orderByDesc('reader_count')
+        ->take(5)
+        ->get();
+
+    // Menghitung total poin royalti
+    $totalRoyaltyPoints = 0;
+
+    if (
+        \Illuminate\Support\Facades\Schema::hasTable('author_royalties') &&
+        \Illuminate\Support\Facades\Schema::hasColumn('author_royalties', 'is_simulation')
+    ) {
+        $totalRoyaltyPoints = DB::table('author_royalties')
+            ->where('author_id', $userId)
+            ->where('is_simulation', false)
+            ->sum('royalty_points');
+    }
+
+    return view('studio penulis.dashboard', compact(
+        'totalBooks',
+        'totalChapters',
+        'totalReaders',
+        'totalRoyaltyPoints',
+        'popularBooks'
+    ));
+}
+
+
+    // Halaman Royalti Saya
+   public function royalty()
+{
+    $userId = Auth::id();
+
+    // Ambil semua riwayat royalti, termasuk pembelian akses seluruh buku
+    $royaltyHistories = AuthorRoyalty::where('author_id', $userId)
+        ->with(['book', 'chapter', 'buyer'])
+        ->latest()
+        ->get();
+
+    // Total seluruh royalti, termasuk simulasi pembelian akses seluruh buku
+    $totalRoyaltyPoints = AuthorRoyalty::where('author_id', $userId)
+        ->sum('royalty_points');
+
+    $totalRoyaltyRupiah = AuthorRoyalty::where('author_id', $userId)
+        ->sum('nominal_rupiah');
+
+    // Saldo yang bisa dicairkan hanya dari transaksi non-simulasi
+    $withdrawablePoints = AuthorRoyalty::where('author_id', $userId)
+        ->where('is_simulation', false)
+        ->sum('royalty_points');
+
+    // Poin yang sedang dalam proses penarikan
+    $pendingPoints = AuthorWithdrawal::where('author_id', $userId)
+        ->where('status', 'pending')
+        ->sum('points');
+
+    // Poin yang sudah berhasil dicairkan
+    $paidPoints = AuthorWithdrawal::where('author_id', $userId)
+        ->where('status', 'paid')
+        ->sum('points');
+
+    // Sisa saldo yang dapat diajukan
+    $remainingPoints = max(
+        0,
+        $withdrawablePoints - $pendingPoints - $paidPoints
+    );
+
+    $withdrawals = AuthorWithdrawal::where('author_id', $userId)
+        ->latest()
+        ->get();
+
+    return view('studio penulis.royalti', compact(
+        'totalRoyaltyPoints',
+        'totalRoyaltyRupiah',
+        'withdrawablePoints',
+        'pendingPoints',
+        'paidPoints',
+        'remainingPoints',
+        'royaltyHistories',
+        'withdrawals'
+    ));
+}
+
     // 1. Menampilkan daftar buku milik penulis
     public function index()
     {
@@ -31,6 +137,16 @@ class WriterController extends Controller
 
         return view('writer.index', compact('books'));
     }
+
+    public function chaptersOverview()
+{
+    $books = Book::where('user_id', Auth::id())
+        ->withCount('chapters')
+        ->latest()
+        ->get();
+
+    return view('studio penulis.kelola-bab', compact('books'));
+}
 
     // 2. Menampilkan daftar bab berdasarkan buku
     public function chapters($bookId)
@@ -458,16 +574,52 @@ if ($statusInput === 'published') {
     }
 
     // 14. Halaman baca/pratinjau khusus penulis
-    public function readBook($bookId)
-    {
-        $book = Book::where('user_id', Auth::id())
-            ->with('chapters')
-            ->findOrFail($bookId);
+    
+// 14. Halaman baca/pratinjau khusus penulis
+public function readBook($bookId)
+{
+    $book = Book::where('user_id', Auth::id())
+        ->findOrFail($bookId);
 
-        $chapters = $book->chapters()
-            ->orderBy('chapter_number', 'asc')
-            ->get();
+    // Ambil semua bab, termasuk draft
+    $chapters = $book->chapters()
+        ->orderBy('chapter_number', 'asc')
+        ->get();
 
-        return view('writer.read', compact('book', 'chapters'));
+    // Ambil bab yang sudah diterbitkan sesuai urutan pembaca
+    $publishedChapterIds = $chapters
+        ->where('status', 'published')
+        ->pluck('id')
+        ->values();
+
+    // Ambil semua komentar buku beserta data penggunanya
+    $allComments = \App\Models\Komentar::with('user')
+        ->where('book_id', $book->id)
+        ->whereIn('page', range(1, max($publishedChapterIds->count(), 1)))
+        ->orderBy('created_at', 'desc')
+        ->get()
+        ->groupBy('page');
+
+    // Hubungkan komentar dengan masing-masing bab
+    $pageNumber = 0;
+
+    foreach ($chapters as $chapter) {
+
+        if ($chapter->status === 'published') {
+            $pageNumber++;
+
+            $chapter->setRelation(
+                'previewComments',
+                $allComments->get($pageNumber, collect())
+            );
+
+        } else {
+            // Bab draft tidak memiliki komentar pembaca
+            $chapter->setRelation('previewComments', collect());
+        }
     }
+
+    return view('writer.read', compact('book', 'chapters'));
+}
+
 }

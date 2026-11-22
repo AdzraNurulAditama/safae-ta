@@ -295,20 +295,29 @@
         </li>
 
         {{-- PREMIUM --}}
-                <li>
-            <a href="{{ route('admin.premium.index') }}">
-                <i class="fas fa-crown"></i>
-                verifikasi Pengajuan Premium
-            </a>
-        </li>
+<li class="{{ request()->routeIs('admin.premium.index') ? 'active' : '' }}">
+    <a href="{{ route('admin.premium.index') }}">
+        <i class="fas fa-crown"></i>
+        Verifikasi Pengajuan Premium
+    </a>
+</li>
 
-        <li>
+{{-- ROYALTI PENULIS --}}
+<li class="{{ request()->routeIs('admin.royalty.*') ? 'active' : '' }}">
+    <a href="{{ route('admin.royalty.index') }}">
+        <i class="fa-solid fa-wallet"></i>
+        Royalti Penulis
+    </a>
+</li>
+
+{{-- KELOLA BUKU PREMIUM --}}
+<li class="{{ request()->routeIs('admin.premium.books') ? 'active' : '' }}">
     <a href="{{ route('admin.premium.books') }}">
         <i class="fas fa-book"></i>
         Kelola Buku Premium
     </a>
 </li>
-
+    
         {{-- USER --}}
         <li class="{{ request()->is('admin/users*') ? 'active' : '' }}">
             <a href="{{ url('/admin/users') }}">

@@ -1,5 +1,4 @@
-
-@extends('layouts.app')
+@extends('studio penulis.layout')
 @section('title', 'Pratinjau Buku - ' . $book->title)
 @section('content')
 
@@ -446,6 +445,110 @@
         margin-right: 5px;
     }
 
+
+/* KOMENTAR PEMBACA DI SETIAP BAB */
+.reader-comments {
+    margin-top: 25px;
+    padding: 18px;
+    background: #f8f7ff;
+    border: 1px solid #e5def5;
+    border-radius: 15px;
+}
+
+.reader-comments summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    list-style: none;
+    color: #6d5ca6;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.reader-comments summary::-webkit-details-marker {
+    display: none;
+}
+
+.reader-comment-count {
+    padding: 5px 10px;
+    background: #ede9fe;
+    border-radius: 20px;
+    color: #7c3aed;
+    font-size: 11px;
+}
+
+.reader-comment-item {
+    display: flex;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e9e5f5;
+}
+
+.reader-comment-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.reader-comment-avatar {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #b9a5e8, #82a9d8);
+    color: white;
+    font-weight: 800;
+    font-size: 13px;
+}
+
+.reader-comment-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.reader-comment-name {
+    color: #475569;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 3px;
+}
+
+.reader-comment-time {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.reader-comment-text {
+    color: #625b78;
+    font-size: 12px;
+    line-height: 1.7;
+    white-space: pre-line;
+    margin: 8px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.reader-comment-image {
+    max-width: 220px;
+    max-height: 180px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-top: 10px;
+    border: 1px solid #e5def5;
+}
+
+.reader-comment-empty {
+    color: #94a3b8;
+    font-size: 12px;
+    text-align: center;
+    padding: 20px 5px 5px;
+}
+
     /* BELUM ADA BAB */
     .reader-empty {
         padding: 50px 20px;
@@ -713,6 +816,97 @@
                         @endif
 
                         <div class="reader-chapter-content">{{ $chapter->content }}</div>
+
+
+<!-- KOMENTAR PEMBACA -->
+<details class="reader-comments">
+
+    <summary>
+        <span>
+            <i class="fa-solid fa-comments me-2"></i>
+            Komentar Pembaca
+        </span>
+
+        <span class="reader-comment-count">
+            {{ $chapter->previewComments->count() }} Komentar
+            <i class="fa-solid fa-chevron-down ms-1"></i>
+        </span>
+    </summary>
+
+    <div class="mt-3">
+
+        @forelse($chapter->previewComments as $comment)
+
+            @php
+                $fotoProfil = $comment->user?->foto_profil;
+
+                $fotoProfilPath = $fotoProfil
+                    ? preg_replace('#^(public/|storage/)+#', '', $fotoProfil)
+                    : null;
+
+                $gambarKomentar = $comment->image_path
+                    ? preg_replace('#^(public/|storage/)+#', '', $comment->image_path)
+                    : null;
+
+                $namaKomentar = $comment->username ?? 'User';
+                $initials = mb_strtoupper(
+                    mb_substr($namaKomentar, 0, 2)
+                );
+            @endphp
+
+            <div class="reader-comment-item">
+
+                <!-- FOTO PROFIL -->
+                <div class="reader-comment-avatar">
+                    @if($fotoProfilPath)
+                        <img
+                            src="{{ asset('storage/'.$fotoProfilPath) }}"
+                            alt="Foto {{ $namaKomentar }}"
+                        >
+                    @else
+                        {{ $initials }}
+                    @endif
+                </div>
+
+                <!-- INFORMASI KOMENTAR -->
+                <div style="flex: 1; min-width: 0;">
+
+                    <div class="reader-comment-name">
+                        {{ $namaKomentar }}
+                    </div>
+
+                    <div class="reader-comment-time">
+                        <i class="fa-regular fa-clock me-1"></i>
+                        {{ $comment->created_at?->diffForHumans() ?? 'Baru saja' }}
+                    </div>
+
+                    <p class="reader-comment-text">
+                        {{ $comment->komentar }}
+                    </p>
+
+                    <!-- GAMBAR LAMPIRAN -->
+                    @if($gambarKomentar)
+                        <img
+                            src="{{ asset('storage/'.$gambarKomentar) }}"
+                            class="reader-comment-image"
+                            alt="Lampiran komentar"
+                        >
+                    @endif
+
+                </div>
+            </div>
+
+        @empty
+
+            <div class="reader-comment-empty">
+                <i class="fa-regular fa-comment-dots me-1"></i>
+                Belum ada komentar pada bab ini.
+            </div>
+
+        @endforelse
+
+    </div>
+</details>
 
                         <!-- FOOTER BAB -->
                         <div class="reader-chapter-footer">

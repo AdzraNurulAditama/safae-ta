@@ -754,13 +754,10 @@
 
     </a>
 
-    <a href="{{ route('writer.books.index') }}"
-       class="{{ request()->is('penulis*') ? 'active' : '' }}">
-
-        <i class="fa-solid fa-feather-pointed"></i>
-        Studio Penulis
-
-    </a>
+    <a href="{{ route('writer.dashboard') }}">
+    <i class="fa-solid fa-feather-pointed"></i>
+    Studio Penulis
+</a>
 
     <div class="sidebar-title">
         Koleksi

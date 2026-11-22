@@ -1,5 +1,4 @@
-
-@extends('layouts.app')
+@extends('studio penulis.layout')
 @section('title', isset($chapter) ? 'Edit Bab - '.$book->title : 'Tulis Bab Baru - '.$book->title)
 @section('content')
 

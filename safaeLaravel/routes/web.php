@@ -52,6 +52,7 @@ use App\Http\Controllers\AdminResumeController;
 use App\Http\Controllers\DaftarBabController;
 use App\Http\Controllers\DaftarBabBiasaController;
 use App\Http\Controllers\BookRevisionController;
+use App\Http\Controllers\AdminRoyaltyController;
 
 // Middleware
 use App\Http\Middleware\AdminOnly;
@@ -172,6 +173,13 @@ Route::middleware('auth')->group(function () {
 
     /* STUDIO PENULIS */
     Route::prefix('penulis')->name('writer.')->group(function () {
+
+        // Dashboard Studio Penulis
+        Route::get('/dashboard', [WriterController::class, 'dashboard'])->name('dashboard');
+
+        // Halaman Royalti Saya
+        Route::get('/royalti', [WriterController::class, 'royalty'])->name('royalty');
+
         Route::get('/buku', [WriterController::class, 'index'])->name('books.index');
         Route::get('/buku/create', [WriterController::class, 'createBook'])->name('books.create');
         Route::post('/buku/store', [WriterController::class, 'storeBook'])->name('books.store');
@@ -282,6 +290,12 @@ Route::middleware(['auth', AdminOnly::class])
         Route::get('/premium-books', [AdminPremiumController::class, 'books'])->name('premium.books');
         Route::post('/premium-books/{book}/set', [AdminPremiumController::class, 'setPremium'])->name('premium.set');
         Route::delete('/premium-books/{id}', [AdminPremiumController::class, 'destroy'])->name('premium.destroy');
+
+        /* ROYALTI ADMIN */
+        Route::get('/royalti-penulis', [AdminRoyaltyController::class, 'index'])->name('royalty.index');
+        Route::get('/royalti-penulis/{authorId}', [AdminRoyaltyController::class, 'show'])->name('royalty.show');
+        Route::patch('/royalti-penulis/{authorId}/penarikan/{id}', [AdminRoyaltyController::class, 'processWithdrawal'])->name('royalty.process');
+
 
         /* FAVORIT ADMIN */
         Route::get('/favorit', [AdminBukuFavoritController::class, 'index'])->name('favorit.index');

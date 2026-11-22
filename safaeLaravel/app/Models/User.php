@@ -87,4 +87,15 @@ public function bookmarks()
 {
     return $this->hasMany(Bookmark::class, 'user_id');
 }
+
+public function authorRoyalties()
+{
+    return $this->hasMany(AuthorRoyalty::class, 'author_id');
+}
+
+public function authorWithdrawals()
+{
+    return $this->hasMany(AuthorWithdrawal::class, 'author_id');
+}
+
 }

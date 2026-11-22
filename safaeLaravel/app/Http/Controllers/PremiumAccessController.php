@@ -8,6 +8,7 @@ use App\Models\ChapterUnlock;
 use App\Models\PremiumBookUser;
 use App\Models\PenukaranPoint;
 use App\Models\User;
+use App\Models\AuthorRoyalty;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -19,7 +20,11 @@ class PremiumAccessController extends Controller
     {
         $book = $chapter->book;
 
-        if (!$book || !in_array($book->status, ['approved', 'published'], true) || $chapter->status !== 'published') {
+        if (
+            !$book ||
+            !in_array($book->status, ['approved', 'published'], true) ||
+            $chapter->status !== 'published'
+        ) {
             abort(404);
         }
 
@@ -35,14 +40,17 @@ class PremiumAccessController extends Controller
         }
 
         $result = DB::transaction(function () use ($chapter, $book, $userId, $price) {
-            $user = User::whereKey($userId)->lockForUpdate()->firstOrFail();
+
+            $user = User::whereKey($userId)
+                ->lockForUpdate()
+                ->firstOrFail();
 
             // Periksa apakah bab sudah dibuka
             $hasChapter = ChapterUnlock::where('user_id', $userId)
                 ->where('chapter_id', $chapter->id)
                 ->exists();
 
-            // Periksa apakah pengguna sudah punya akses seluruh buku
+            // Periksa akses seluruh buku
             $hasBookAccess = PremiumBookUser::where('user_id', $userId)
                 ->where('book_id', $book->id)
                 ->exists();
@@ -56,26 +64,50 @@ class PremiumAccessController extends Controller
                 return 'already';
             }
 
-            // Periksa saldo poin pengguna
+            // Periksa saldo poin pembaca
             if ($user->points < $price) {
                 return 'insufficient';
             }
 
-            // Kurangi 50 poin
+            // Kurangi 50 poin pembaca
             $user->decrement('points', $price);
 
             // Simpan akses bab
-            ChapterUnlock::create([
+            $unlock = ChapterUnlock::create([
                 'user_id' => $userId,
                 'chapter_id' => $chapter->id,
                 'points_spent' => $price
             ]);
 
+            // CATAT ROYALTI PENULIS
+            // Pembelian oleh penulis sendiri tidak menghasilkan royalti.
+            if ($book->user_id != $userId) {
+
+                AuthorRoyalty::firstOrCreate(
+                    [
+                        'source_type' => 'chapter_unlock',
+                        'source_id' => $unlock->id
+                    ],
+                    [
+                        'author_id' => $book->user_id,
+                        'buyer_id' => $userId,
+                        'book_id' => $book->id,
+                        'chapter_id' => $chapter->id,
+                        'royalty_points' => $price,
+                        'nominal_rupiah' => $price * 100,
+                        'is_simulation' => false
+                    ]
+                );
+            }
+
             return 'success';
         });
 
         if ($result === 'insufficient') {
-            return back()->with('error', 'Poin tidak cukup untuk membuka bab ini.');
+            return back()->with(
+                'error',
+                'Poin tidak cukup untuk membuka bab ini.'
+            );
         }
 
         // Kembali ke bab yang baru dibuka
@@ -97,10 +129,14 @@ class PremiumAccessController extends Controller
             );
     }
 
+
     // SIMULASI PEMBAYARAN Rp15.000 UNTUK SELURUH BUKU
     public function simulateBookPayment(Book $book): RedirectResponse
     {
-        if (!in_array($book->status, ['approved', 'published'], true) || !$book->is_premium) {
+        if (
+            !in_array($book->status, ['approved', 'published'], true) ||
+            !$book->is_premium
+        ) {
             abort(404);
         }
 
@@ -110,26 +146,63 @@ class PremiumAccessController extends Controller
             return redirect()->route('login');
         }
 
-        DB::transaction(function () use ($book, $userId) {
-            User::whereKey($userId)->lockForUpdate()->firstOrFail();
+        $result = DB::transaction(function () use ($book, $userId) {
+
+            User::whereKey($userId)
+                ->lockForUpdate()
+                ->firstOrFail();
 
             // Periksa apakah pengguna sudah memiliki akses buku
             $hasAccess = PremiumBookUser::where('user_id', $userId)
                 ->where('book_id', $book->id)
                 ->exists();
 
+            // Periksa akses dari sistem lama
             $hasOldAccess = PenukaranPoint::where('user_id', $userId)
                 ->where('book_id', $book->id)
                 ->exists();
 
-            // Simpan akses jika belum dimiliki
-            if (!$hasAccess && !$hasOldAccess) {
-                PremiumBookUser::create([
-                    'user_id' => $userId,
-                    'book_id' => $book->id
-                ]);
+            if ($hasAccess || $hasOldAccess) {
+                return 'already';
             }
+
+            // Simpan akses seluruh buku
+            $bookAccess = PremiumBookUser::create([
+                'user_id' => $userId,
+                'book_id' => $book->id
+            ]);
+
+            // CATAT ROYALTI SIMULASI PENULIS
+            // 20% dari Rp15.000 = Rp3.000.
+            // Tidak masuk saldo royalti yang dapat ditarik.
+            if ($book->user_id != $userId) {
+
+                AuthorRoyalty::firstOrCreate(
+                    [
+                        'source_type' => 'book_purchase',
+                        'source_id' => $bookAccess->id
+                    ],
+                    [
+                        'author_id' => $book->user_id,
+                        'buyer_id' => $userId,
+                        'book_id' => $book->id,
+                        'chapter_id' => null,
+                        'royalty_points' => 0,
+                        'nominal_rupiah' => 3000,
+                        'is_simulation' => true
+                    ]
+                );
+            }
+
+            return 'success';
         });
+
+        if ($result === 'already') {
+            return back()->with(
+                'info',
+                'Kamu sudah memiliki akses ke seluruh bab buku ini.'
+            );
+        }
 
         return back()->with(
             'success',

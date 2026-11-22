@@ -1,5 +1,5 @@
 
-@extends('layouts.app')
+@extends('studio penulis.layout')
 
 @section('title', 'Buat Buku Baru - Studio Penulis Safae')
 
