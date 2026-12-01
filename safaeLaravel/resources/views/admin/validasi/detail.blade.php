@@ -271,16 +271,17 @@
         <div class="review-card-body">
             <div class="d-flex flex-wrap gap-4">
                 <div>
-                    @if($book->image_path)
-                        <img src="{{ asset($book->image_path) }}"
-                             alt="Cover {{ $book->title }}"
-                             class="book-cover">
-                    @else
-                        <div class="book-cover d-flex align-items-center justify-content-center"
-                             style="background:#1e293b;">
-                            <i class="fas fa-book fa-2x text-muted"></i>
-                        </div>
-                    @endif
+                   @if($book->image_path)
+                    <img src="{{ asset('storage/'.$book->image_path) }}"
+                        alt="Cover {{ $book->title }}"
+                        class="book-cover"
+                        onerror="this.onerror=null; this.src='{{ asset('images/default-book.png') }}';">
+                @else
+                    <div class="book-cover d-flex align-items-center justify-content-center"
+                        style="background:#1e293b;">
+                        <i class="fas fa-book fa-2x text-muted"></i>
+                    </div>
+                @endif
                 </div>
 
                 <div class="flex-grow-1">

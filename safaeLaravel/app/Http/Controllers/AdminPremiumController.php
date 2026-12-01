@@ -52,41 +52,59 @@ class AdminPremiumController extends Controller
     }
 
     public function books(Request $request)
-    {
-        $search = trim($request->input('search', ''));
+{
+    $search = trim($request->input('search', ''));
 
-        $query = Book::with('user')
-            ->withCount([
-                'chapters',
-                'chapters as published_chapters_count' => function ($q) {
-                    $q->where('status', 'published');
-                }
-            ])
-            ->where('is_premium', true);
-
-        if ($search !== '') {
-            $query->where(function ($q) use ($search) {
-                $q->where('title', 'like', "%{$search}%")
-                    ->orWhere('author', 'like', "%{$search}%")
-                    ->orWhereHas('user', function ($user) use ($search) {
-                        $user->where('username', 'like', "%{$search}%");
-                    });
-            });
-        }
-
-        $books = $query->latest()->paginate(9)->withQueryString();
-
-        $totalPremium = Book::where('is_premium', true)->count();
-        $totalRegular = Book::where('is_premium', false)->count();
-        $totalPending = PremiumRequest::where('status', 'pending')->count();
-
-        return view('admin.premium.books', compact(
-            'books',
-            'totalPremium',
-            'totalRegular',
-            'totalPending'
-        ));
+    $query = Book::with([
+    'user',
+    'chapters' => function ($q) {
+        $q->orderBy('chapter_number', 'asc');
     }
+])
+->withCount([
+    'chapters',
+    'chapters as published_chapters_count' => function ($q) {
+        $q->where('status', 'published');
+    }
+])
+->where('is_premium', true);
+
+    // Pencarian buku
+    if ($search !== '') {
+        $query->where(function ($q) use ($search) {
+            $q->where('title', 'like', "%{$search}%")
+                ->orWhere('author', 'like', "%{$search}%")
+                ->orWhereHas('user', function ($user) use ($search) {
+                    $user->where('username', 'like', "%{$search}%");
+                });
+        });
+    }
+
+    // Daftar buku premium
+    $books = $query->latest()
+        ->paginate(9)
+        ->withQueryString();
+
+    // Statistik
+    $totalPremium = Book::where('is_premium', true)->count();
+
+    $totalRegular = Book::where('is_premium', false)->count();
+
+    $totalPending = PremiumRequest::where('status', 'pending')->count();
+
+    $totalChapters = Book::where('is_premium', true)
+        ->withCount('chapters')
+        ->get()
+        ->sum('chapters_count');
+
+    return view('admin.premium.books', compact(
+        'books',
+        'totalPremium',
+        'totalRegular',
+        'totalPending',
+        'totalChapters'
+    ));
+}
 
     public function approve($id)
     {
