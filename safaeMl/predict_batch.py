@@ -11,7 +11,7 @@ from sqlalchemy.engine import URL
 
 # tipe_konten yang termasuk nonfiksi.
 # Harus sama dengan aturan di form upload Laravel dan di skrip training.
-NONFIKSI_TIPE = {"tugas akhir", "karya ilmiah", "jurnal", "skripsi"}
+NONFIKSI_TIPE = {"tugas akhir", "karya ilmiah", "jurnal", "skripsi", "buku"}
 
 SELESAI = "Selesai Dibaca"   # nilai reading_histories.status untuk buku yang sudah selesai
 
@@ -37,6 +37,14 @@ KURIKULUM = {
     "Kesehatan": [(1, 8, ["Kesehatan", "Psikologi"])],
     "Psikologi": [(1, 8, ["Psikologi", "Kesehatan", "Pendidikan"])],
     "Pendidikan": [(1, 8, ["Pendidikan", "Psikologi"])],
+    # --- jurusan baru ---
+    "Teknik Elektro": [(1, 2, ["Pemrograman"]),
+                       (3, 4, ["Jaringan", "Pemrograman"]),
+                       (5, 8, ["Kecerdasan Buatan", "Jaringan", "Basis Data"])],
+    "Manajemen Bisnis": [(1, 4, ["Ekonomi"]),
+                         (5, 8, ["Ekonomi", "Sistem Informasi"])],
+    "Public Relations": [(1, 8, ["Ekonomi", "Sistem Informasi"])],
+    "Desain Komunikasi Visual": [(1, 8, ["Hobi", "Sistem Informasi"])],
 }
 
 _NAMA = {k.strip().lower(): k for k in KURIKULUM}
@@ -53,6 +61,23 @@ def genre_kurikulum(jurusan, semester):
         if lo <= semester <= hi:
             return topik
     return []
+
+
+# ---------------------------------------------------------------- strategi (3 kondisi pengguna)
+def tentukan_strategi(jurusan, semester, punya_riwayat):
+    """Tentukan strategi rekomendasi satu pengguna.
+      'model'      : punya riwayat baca            -> skor model ML dari riwayatnya        (kondisi 1)
+      'jurusan'    : profil lengkap, tanpa riwayat -> populer di antara pengguna sejurusan (kondisi 2)
+      'onboarding' : profil kosong, tanpa riwayat  -> diarahkan ke halaman onboarding      (kondisi 3)
+    Dipakai bersama oleh main.py (API) dan mode batch di bawah, supaya aturannya selalu sama."""
+    if punya_riwayat:
+        return "model"
+    jurusan_ok = (jurusan is not None and not pd.isna(jurusan)
+                  and str(jurusan).strip() not in ("", "Tidak diketahui"))
+    semester_ok = semester is not None and not pd.isna(semester)
+    if jurusan_ok and semester_ok:
+        return "jurusan"
+    return "onboarding"
 
 
 # ---------------------------------------------------------------- koneksi DB
@@ -166,17 +191,25 @@ def _kelompok_cadangan(read, user_id, jurusan, semester, min_users):
     return lain
 
 
-def build_candidates(users, books, hist, dur, fav, resume, k=5, min_users=10, only_user=None):
+def build_candidates(users, books, hist, dur, fav, resume, k=5, min_users=10,
+                     only_user=None, only_users=None):
     """Satu baris per (pengguna, buku BELUM dibaca), dengan fitur yang sama seperti di dataset training.
-    Pengguna tanpa riwayat juga dinilai: fiturnya diisi rata-rata kelompok/global (lihat _kelompok_cadangan).
+    Pengguna tanpa riwayat juga bisa dinilai: fiturnya diisi rata-rata kelompok/global (lihat _kelompok_cadangan).
 
-    only_user: kalau diisi (user_id), hanya pengguna itu yang dihitung. Seluruh riwayat pengguna lain
-    tetap dipakai untuk nilai cadangan, jadi hasilnya sama persis dengan mode semua pengguna."""
+    only_user : kalau diisi (user_id), hanya pengguna itu yang dihitung.
+    only_users: kalau diisi (daftar user_id), hanya pengguna-pengguna itu yang dihitung.
+    Seluruh riwayat pengguna lain tetap dipakai untuk nilai cadangan, jadi hasilnya sama persis
+    dengan mode semua pengguna."""
     read = _riwayat_baca(users, books, hist, dur, fav)
     n_resume = resume.set_index("user_id").total_resume if len(resume) else pd.Series(dtype=float)
     hasil = []
 
-    daftar = users if only_user is None else users[users.user_id == only_user]
+    daftar = users
+    if only_user is not None:
+        daftar = daftar[daftar.user_id == only_user]
+    if only_users is not None:
+        daftar = daftar[daftar.user_id.isin(list(only_users))]
+
     for u in daftar.itertuples(index=False):
         mine = read[read.user_id == u.user_id]
         n = len(mine)
@@ -248,9 +281,58 @@ def peringkat_top(cand, top_n):
     return top
 
 
+# ---------------------------------------------------------------- kondisi 2: rekomendasi dari pengguna sejurusan
+def _rekom_jurusan(users, books, hist, dur, fav, user_id, top_n=1000, bobot=(0.5, 0.3, 0.2)):
+    """Kondisi 2: profil lengkap tapi belum punya riwayat -> populer di antara pengguna SEJURUSAN.
+    skor = bobot[0] * porsi teman sejurusan yang menyelesaikan buku itu
+         + bobot[1] * porsi teman sejurusan yang memfavoritkan buku itu
+         + bobot[2] * 1 kalau topiknya sesuai kurikulum jurusan+semester pengguna
+    Tidak memakai model ML. Return DataFrame siap tulis, atau None kalau tidak ada kandidat / user tidak ada."""
+    u = users[users.user_id == int(user_id)]
+    if u.empty:
+        return None
+    u = u.iloc[0]
+
+    if u.jurusan == "Tidak diketahui":
+        peers = set()
+    else:
+        peers = set(users[(users.jurusan == u.jurusan) & (users.user_id != u.user_id)].user_id)
+    n_peers = max(len(peers), 1)
+
+    selesai = (hist[hist.user_id.isin(peers) & (hist.status == SELESAI)]
+               .groupby("book_id").user_id.nunique() / n_peers)
+    favorit = fav[fav.user_id.isin(peers)].groupby("book_id").user_id.nunique() / n_peers
+
+    sudah = set(hist.loc[hist.user_id == int(user_id), "book_id"]) | \
+            set(dur.loc[dur.user_id == int(user_id), "book_id"])
+    cand = books[~books.book_id.isin(sudah)].copy()
+    if cand.empty:
+        return None
+
+    cand["user_id"] = int(user_id)
+    cand["topik_sesuai_kurikulum"] = cand.kategori_topik.isin(genre_kurikulum(u.jurusan, u.semester)).astype(int)
+    cand["skor"] = (bobot[0] * cand.book_id.map(selesai).fillna(0)
+                    + bobot[1] * cand.book_id.map(favorit).fillna(0)
+                    + bobot[2] * cand.topik_sesuai_kurikulum)
+    # peringkat_top memakai porsi_genre_dibaca sebagai pemecah ties -> pakai kecocokan kurikulum;
+    # kalau masih sama, reader_count (popularitas buku) yang menentukan.
+    cand["porsi_genre_dibaca"] = cand.topik_sesuai_kurikulum
+    return peringkat_top(cand, top_n)
+
+
 # ---------------------------------------------------------------- untuk API (dipanggil dari main.py)
+def _tulis_rekomendasi_pengguna(engine, user_id, top):
+    """Hapus lalu tulis ulang baris SATU pengguna di book_recommendations, dalam satu transaksi."""
+    with engine.begin() as conn:
+        conn.execute(text("DELETE FROM book_recommendations WHERE user_id = :u"), {"u": int(user_id)})
+        if top is not None and len(top):
+            top.to_sql("book_recommendations", conn, if_exists="append", index=False, chunksize=1000)
+    return 0 if top is None else len(top)
+
+
 def refresh_pengguna(engine, bundle, user_id, top_n=1000, durasi_bagi=1.0):
-    """Hitung ulang rekomendasi SATU pengguna lalu timpa baris miliknya di book_recommendations.
+    """Kondisi 1: hitung ulang rekomendasi SATU pengguna (punya riwayat) dengan model ML,
+    lalu timpa baris miliknya di book_recommendations.
     Return: jumlah baris yang ditulis, atau None kalau user_id tidak ada di tabel users.
     Model (bundle) di-load sekali oleh pemanggil, bukan di sini."""
     model, cat_cols, num_cols = bundle["model"], bundle["cat_cols"], bundle["num_cols"]
@@ -269,12 +351,18 @@ def refresh_pengguna(engine, bundle, user_id, top_n=1000, durasi_bagi=1.0):
         cand["skor"] = score(model, cand[cat_cols + num_cols])
         top = peringkat_top(cand, top_n)
 
-    # hapus dan tulis ulang hanya baris pengguna ini, dalam satu transaksi
-    with engine.begin() as conn:
-        conn.execute(text("DELETE FROM book_recommendations WHERE user_id = :u"), {"u": int(user_id)})
-        if top is not None and len(top):
-            top.to_sql("book_recommendations", conn, if_exists="append", index=False, chunksize=1000)
-    return 0 if top is None else len(top)
+    return _tulis_rekomendasi_pengguna(engine, user_id, top)
+
+
+def refresh_pengguna_jurusan(engine, user_id, top_n=1000, durasi_bagi=1.0, bobot=(0.5, 0.3, 0.2)):
+    """Kondisi 2: rekomendasi dari pengguna sejurusan untuk SATU pengguna, lalu tulis ke book_recommendations.
+    Return: jumlah baris yang ditulis, atau None kalau user_id tidak ada di tabel users."""
+    users, books, hist, dur, fav, resume = load_data(engine, durasi_bagi)
+    users, books = clean_inputs(users, books)
+    if int(user_id) not in set(users.user_id.astype(int)):
+        return None
+    top = _rekom_jurusan(users, books, hist, dur, fav, user_id, top_n=top_n, bobot=bobot)
+    return _tulis_rekomendasi_pengguna(engine, user_id, top)
 
 
 # ---------------------------------------------------------------- main (mode batch, semua pengguna)
@@ -316,21 +404,45 @@ def main():
     except Exception as ex:
         print("(diagnosis kategori dilewati:", ex, ")")
 
-    cand = build_candidates(users, books, hist, dur, fav, resume, k=k_blend, min_users=min_users)
-    if cand.empty:
-        print("Tidak ada kandidat (belum ada pengguna atau buku approved). Tidak ada yang ditulis.")
+    # --- bagi pengguna menurut 3 kondisi ---
+    riwayat_ids = set(hist.user_id.astype(int)) | set(dur.user_id.astype(int))
+    strategi = {int(u.user_id): tentukan_strategi(u.jurusan, u.semester, int(u.user_id) in riwayat_ids)
+                for u in users.itertuples(index=False)}
+    ids_model = [uid for uid, s in strategi.items() if s == "model"]
+    ids_jurusan = [uid for uid, s in strategi.items() if s == "jurusan"]
+    ids_onboarding = [uid for uid, s in strategi.items() if s == "onboarding"]
+    print(f"Kondisi 1 (model, punya riwayat): {len(ids_model)} | "
+          f"Kondisi 2 (sejurusan): {len(ids_jurusan)} | "
+          f"Kondisi 3 (onboarding, dilewati): {len(ids_onboarding)}")
+
+    tops = []
+
+    # kondisi 1: model ML
+    if ids_model:
+        cand = build_candidates(users, books, hist, dur, fav, resume,
+                                k=k_blend, min_users=min_users, only_users=ids_model)
+        if not cand.empty:
+            print(f"Pasangan dinilai model: {len(cand)} (pengguna: {cand.user_id.nunique()})")
+            cand["skor"] = score(model, cand[cat_cols + num_cols])
+
+            # Diagnosis: Decision Tree menghasilkan sedikit nilai skor unik, jadi banyak buku berskor sama (ties).
+            print(f"Skor unik: {cand.skor.round(4).nunique()} dari {len(cand)} pasangan")
+            print("Skor paling sering muncul:")
+            print(cand.skor.round(4).value_counts().head(5).to_string())
+
+            tops.append(peringkat_top(cand, args.top))
+
+    # kondisi 2: populer di antara pengguna sejurusan
+    for uid in ids_jurusan:
+        t = _rekom_jurusan(users, books, hist, dur, fav, uid, top_n=args.top)
+        if t is not None and len(t):
+            tops.append(t)
+
+    if not tops:
+        print("Tidak ada rekomendasi yang bisa dibuat (belum ada pengguna/buku approved, "
+              "atau semua pengguna masih di onboarding). Tidak ada yang ditulis.")
         return
-    baru = cand.loc[cand.pengguna_baru == 1, "user_id"].nunique()
-    print(f"Pengguna dinilai: {cand.user_id.nunique()} (tanpa riwayat: {baru}) | Pasangan dinilai: {len(cand)}")
-
-    cand["skor"] = score(model, cand[cat_cols + num_cols])
-
-    # Diagnosis: Decision Tree menghasilkan sedikit nilai skor unik, jadi banyak buku berskor sama (ties).
-    print(f"Skor unik: {cand.skor.round(4).nunique()} dari {len(cand)} pasangan")
-    print("Skor paling sering muncul:")
-    print(cand.skor.round(4).value_counts().head(5).to_string())
-
-    top = peringkat_top(cand, args.top)
+    top = pd.concat(tops, ignore_index=True)
 
     if args.dry_run:
         print("\n[dry-run] contoh hasil:")

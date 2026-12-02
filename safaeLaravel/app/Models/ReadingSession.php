@@ -2,25 +2,24 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class ReadingSession extends Model
 {
-    use HasFactory;
-
     protected $fillable = [
         'user_id',
         'book_id',
         'duration_minutes',
+        'duration_seconds',
         'pages_read',
         'read_date',
     ];
 
     protected $casts = [
-        'read_date' => 'date',
         'duration_minutes' => 'integer',
+        'duration_seconds' => 'integer',
         'pages_read' => 'integer',
+        'read_date' => 'date',
     ];
 
     public function user()

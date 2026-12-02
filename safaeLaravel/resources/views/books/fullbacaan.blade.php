@@ -675,26 +675,35 @@
     </div>
 
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            var modalElement = document.getElementById('finishReadModal');
+    document.addEventListener("DOMContentLoaded", function () {
+        var modalElement = document.getElementById('finishReadModal');
 
-            if (!modalElement || typeof bootstrap === 'undefined') {
-                return;
-            }
+        if (!modalElement || typeof bootstrap === 'undefined') {
+            return;
+        }
 
-            var finishModal = new bootstrap.Modal(modalElement);
-            var isModalShown = false;
+        var finishModal = new bootstrap.Modal(modalElement);
+        var isModalShown = false;
+        var buttons = document.querySelectorAll('#finishReadModal [data-cocok]');
 
-            var buttons = document.querySelectorAll('#finishReadModal [data-cocok]');
+        buttons.forEach(function (btn) {
+            btn.addEventListener('click', async function () {
+                buttons.forEach(function (b) {
+                    b.disabled = true;
+                });
 
-            buttons.forEach(function (btn) {
-                btn.addEventListener('click', async function () {
-                    buttons.forEach(function (b) {
-                        b.disabled = true;
-                    });
+                try {
+                    // 1. Simpan durasi membaca terlebih dahulu
+                    const durasiBerhasil = await window.simpanDurasiMembaca();
 
-                    try {
-                        await fetch("{{ route('books.feedback', $buku->id) }}", {
+                    if (!durasiBerhasil) {
+                        throw new Error('Durasi membaca gagal disimpan.');
+                    }
+
+                    // 2. Setelah durasi berhasil, baru simpan feedback
+                    const response = await fetch(
+                        "{{ route('books.feedback', $buku->id) }}",
+                        {
                             method: 'POST',
                             headers: {
                                 'Content-Type': 'application/json',
@@ -704,11 +713,14 @@
                             body: JSON.stringify({
                                 cocok: btn.dataset.cocok === '1' ? 1 : 0
                             })
-                        });
-                    } catch (e) {
-                        console.error(e);
+                        }
+                    );
+
+                    if (!response.ok) {
+                        throw new Error('Feedback gagal disimpan.');
                     }
 
+                    // 3. Tampilkan ucapan terima kasih
                     var question = document.getElementById('fb-question');
                     var thanks = document.getElementById('fb-thanks');
 
@@ -719,78 +731,161 @@
                     if (thanks) {
                         thanks.classList.remove('d-none');
                     }
-                });
-            });
 
-            @if($totalHalaman == 1)
-                window.addEventListener('scroll', function () {
-                    if (!isModalShown &&
-                        (window.innerHeight + window.scrollY) >= document.body.offsetHeight - 150) {
-                        finishModal.show();
-                        isModalShown = true;
-                    }
-                });
-            @else
-                finishModal.show();
-            @endif
+                } catch (error) {
+                    console.error(error);
+                    alert(
+                        'Data belum berhasil disimpan. Silakan coba lagi.'
+                    );
+
+                    // Aktifkan tombol agar user bisa mencoba kembali
+                    buttons.forEach(function (b) {
+                        b.disabled = false;
+                    });
+                }
+            });
         });
-       </script>
+
+        @if($totalHalaman == 1)
+            window.addEventListener('scroll', function () {
+                if (!isModalShown &&
+                    (window.innerHeight + window.scrollY) >= document.body.offsetHeight - 150) {
+                    finishModal.show();
+                    isModalShown = true;
+                }
+            });
+        @else
+            finishModal.show();
+        @endif
+    });
+</script>
 @endif
+
 
 {{-- TIMER DURASI MEMBACA --}}
 @if(auth()->check() && !($isChapterLocked ?? false))
 
-    <script>
-        const bookId = @json($buku->id);
-        const saveUrl = @json(route('reading-progress.duration'));
-        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+<script>
+(function () {
+    const bookId = @json($buku->id);
+    const saveUrl = @json(route('reading-progress.duration'));
+    const csrfToken = @json(csrf_token());
 
-        let unsavedSeconds = 0;
+    let totalSeconds = 0;
+    let hasSent = false;
+    let savePromise = null;
 
-        function saveDuration() {
-            if (unsavedSeconds <= 0) return;
+    // Hitung durasi hanya ketika tab sedang terlihat
+    const timer = setInterval(function () {
+        if (document.visibilityState === 'visible') {
+            totalSeconds++;
+        }
+    }, 1000);
 
-            const durationToSave = Math.min(unsavedSeconds, 60);
+    // Fungsi untuk menyimpan durasi dan menunggu hasil dari Laravel
+    window.simpanDurasiMembaca = async function () {
 
+        // Jika sudah pernah tersimpan, jangan simpan ulang
+        if (hasSent) {
+            return true;
+        }
+
+        // Jika proses penyimpanan sedang berjalan, tunggu proses tersebut
+        if (savePromise) {
+            return savePromise;
+        }
+
+        clearInterval(timer);
+
+        // Tidak ada durasi yang perlu disimpan
+        if (totalSeconds <= 0) {
+            hasSent = true;
+            return true;
+        }
+
+        savePromise = (async function () {
+            try {
+                const data = new URLSearchParams();
+
+                data.append('book_id', bookId);
+                data.append('duration', totalSeconds);
+                data.append('_token', csrfToken);
+
+                const response = await fetch(saveUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken
+                    },
+                    credentials: 'same-origin',
+                    keepalive: true,
+                    body: data.toString()
+                });
+
+                if (!response.ok) {
+                    throw new Error('HTTP ' + response.status);
+                }
+
+                hasSent = true;
+                return true;
+
+            } catch (error) {
+                console.error('Gagal menyimpan durasi membaca:', error);
+                return false;
+
+            } finally {
+                savePromise = null;
+            }
+        })();
+
+        return savePromise;
+    };
+
+    // Cadangan: simpan ketika halaman ditinggalkan
+    window.addEventListener('pagehide', function () {
+
+        // Hindari pengiriman ulang jika sudah tersimpan
+        // atau sedang diproses oleh fungsi simpanDurasiMembaca
+        if (hasSent || savePromise || totalSeconds <= 0) {
+            return;
+        }
+
+        clearInterval(timer);
+
+        const data = new URLSearchParams();
+
+        data.append('book_id', bookId);
+        data.append('duration', totalSeconds);
+        data.append('_token', csrfToken);
+
+        // Tandai agar tidak ada pengiriman ganda
+        hasSent = true;
+
+        const berhasilDikirim = navigator.sendBeacon(saveUrl, data);
+
+        // Alternatif jika sendBeacon gagal mengirim
+        if (!berhasilDikirim) {
             fetch(saveUrl, {
                 method: 'POST',
                 headers: {
-                    'Content-Type': 'application/json',
+                    'Content-Type': 'application/x-www-form-urlencoded',
                     'Accept': 'application/json',
                     'X-CSRF-TOKEN': csrfToken
                 },
-                body: JSON.stringify({
-                    book_id: bookId,
-                    duration: durationToSave
-                })
-            })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Gagal menyimpan durasi: ' + response.status);
-                }
-
-                return response.json();
-            })
-            .then(data => {
-                unsavedSeconds -= durationToSave;
-                console.log('Durasi berhasil disimpan:', durationToSave);
-            })
-            .catch(error => {
-                console.error(error);
+                credentials: 'same-origin',
+                keepalive: true,
+                body: data.toString()
+            }).catch(function (error) {
+                console.error('Gagal mengirim durasi membaca:', error);
             });
         }
+    });
 
-        setInterval(() => {
-            unsavedSeconds++;
-
-            if (unsavedSeconds >= 15) {
-                saveDuration();
-            }
-        }, 1000);
-
-        window.addEventListener('beforeunload', saveDuration);
-    </script>
+})();
+</script>
 
 @endif
+
 
 @endsection

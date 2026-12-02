@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Book;
 use App\Models\ChapterUnlock;
+use App\Models\ReadingSession;
 use App\Models\PremiumBookUser;
 use App\Models\PenukaranPoint;
 use App\Models\ReadingHistory;
@@ -182,16 +183,20 @@ class FullBacaanController extends Controller
             ->with('success', 'Ulasan berhasil ditambahkan!');
     }
 
-    public function saveReadingDuration(Request $request)
+
+
+public function saveReadingDuration(Request $request)
 {
     $request->validate([
         'book_id' => 'required|exists:books,id',
-        'duration' => 'required|integer|min:1|max:60',
+        'duration' => 'required|integer|min:1|max:86400',
     ]);
 
     $userId = Auth::id();
 
     DB::transaction(function () use ($request, $userId) {
+
+        // 1. Perbarui akumulasi durasi membaca
         $progress = ReadingProgress::where('user_id', $userId)
             ->where('book_id', $request->book_id)
             ->lockForUpdate()
@@ -206,11 +211,23 @@ class FullBacaanController extends Controller
                 'duration' => $request->duration,
             ]);
         }
+
+        // 2. Buat satu catatan sesi membaca
+        ReadingSession::create([
+            'user_id' => $userId,
+            'book_id' => $request->book_id,
+            'duration_seconds' => $request->duration,
+            'duration_minutes' => intdiv($request->duration, 60),
+            'pages_read' => 0,
+            'read_date' => now()->toDateString(),
+        ]);
     });
 
     return response()->json([
         'success' => true,
-        'message' => 'Durasi membaca berhasil disimpan.',
+        'message' => 'Durasi sesi membaca berhasil disimpan.',
     ]);
 }
+
+
 }

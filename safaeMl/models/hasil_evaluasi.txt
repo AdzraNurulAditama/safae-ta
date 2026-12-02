@@ -2,29 +2,29 @@ HASIL EVALUASI MODEL REKOMENDASI SAFAE
 ==================================================
 
 Dataset: data/dataset_safae_gabungan.csv
-Jumlah data: 1020
+Jumlah data: 2075
 Metode split: pengguna
-Jumlah data latih: 811
-Jumlah data uji: 209
+Jumlah data latih: 1659
+Jumlah data uji: 416
 
 DISTRIBUSI LABEL
 ------------------------------
 umpan_balik
-0    594
-1    426
+0    1186
+1     889
 
 PERBANDINGAN MODEL
 ------------------------------
-               model  akurasi  precision   recall       f1  TN  FP  FN  TP    cv_f1                              param_terbaik
-Baseline (mayoritas) 0.540670   0.000000 0.000000 0.000000 113   0  96   0      NaN                                        NaN
-       Decision Tree 0.602871   0.568421 0.562500 0.565445  72  41  42  54 0.439606 {"max_depth": null, "min_samples_leaf": 1}
-                 SVM 0.602871   0.594203 0.427083 0.496970  85  28  55  41 0.385038   {"C": 10, "gamma": 0.1, "kernel": "rbf"}
+               model  akurasi  precision   recall       f1  TN  FP  FN  TP  cv_roc_auc                            param_terbaik
+Baseline (mayoritas) 0.524038   0.000000 0.000000 0.000000 218   0 198   0         NaN                                      NaN
+       Decision Tree 0.709135   0.677419 0.742424 0.708434 148  70  51 147    0.811544 {"max_depth": 5, "min_samples_leaf": 40}
+                 SVM 0.723558   0.682819 0.782828 0.729412 146  72  43 155    0.832062 {"C": 1, "gamma": 0.01, "kernel": "rbf"}
 
-MODEL TERBAIK: Decision Tree
-CV F1-score: 0.4396
+MODEL TERBAIK: SVM
+CV ROC-AUC: 0.8321
 
 EVALUASI BERDASARKAN SUMBER DATA
 ------------------------------
 sumber_data  jumlah_data  akurasi       f1
-       asli            9 0.777778 0.857143
-      dummy          200 0.595000 0.542373
+       asli           36 0.500000 0.653846
+      dummy          380 0.744737 0.739946

@@ -1,3 +1,4 @@
+
 import argparse
 import json
 import os
@@ -328,6 +329,11 @@ def main():
 
     if args.split == "pengguna":
 
+        if df["user_id"].isna().any():
+            raise SystemExit(
+                "Kolom user_id memiliki nilai kosong."
+            )
+
         if df["user_id"].nunique() < 6:
             raise SystemExit(
                 "Jumlah pengguna terlalu sedikit untuk "
@@ -394,7 +400,6 @@ def main():
             random_state=RANDOM_STATE
         )
 
-        # Indeks baris asli dari data uji
         train_idx = X_train.index
         test_idx = X_test.index
 
@@ -458,7 +463,7 @@ def main():
 
     results = []
     fitted = {}
-    cv_scores = {}
+    cv_roc_auc_scores = {}
 
     baseline = Pipeline([
         ("prep", build_preprocessor()),
@@ -512,7 +517,7 @@ def main():
         best_model = grid_search.best_estimator_
 
         fitted[name] = best_model
-        cv_scores[name] = grid_search.best_score_
+        cv_roc_auc_scores[name] = grid_search.best_score_
 
         hasil, prediksi = evaluate(
             name,
@@ -521,7 +526,8 @@ def main():
             y_test
         )
 
-        hasil["cv_f1"] = grid_search.best_score_
+        # Menyimpan nilai ROC-AUC validasi silang
+        hasil["cv_roc_auc"] = grid_search.best_score_
 
         hasil["param_terbaik"] = json.dumps(
             {
@@ -537,7 +543,7 @@ def main():
         print(grid_search.best_params_)
 
         print(
-            f"CV F1-score: {grid_search.best_score_:.4f}"
+            f"CV ROC-AUC: {grid_search.best_score_:.4f}"
         )
 
         print("\nClassification Report:")
@@ -577,8 +583,8 @@ def main():
     # ======================================
 
     best_name = max(
-        cv_scores,
-        key=cv_scores.get
+        cv_roc_auc_scores,
+        key=cv_roc_auc_scores.get
     )
 
     best_model = fitted[best_name]
@@ -588,7 +594,7 @@ def main():
     print("================================")
 
     print(f"Model terbaik: {best_name}")
-    print(f"CV F1-score  : {cv_scores[best_name]:.4f}")
+    print(f"CV ROC-AUC   : {cv_roc_auc_scores[best_name]:.4f}")
 
     # ======================================
     # EVALUASI BERDASARKAN SUMBER DATA
@@ -715,7 +721,7 @@ def main():
 
         file.write(f"MODEL TERBAIK: {best_name}\n")
         file.write(
-            f"CV F1-score: {cv_scores[best_name]:.4f}\n"
+            f"CV ROC-AUC: {cv_roc_auc_scores[best_name]:.4f}\n"
         )
 
         if evaluasi_sumber is not None:

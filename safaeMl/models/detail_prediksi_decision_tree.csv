@@ -1,210 +1,417 @@
 user_id,book_id,jenis_buku,kategori_topik,umpan_balik,prediksi,keterangan,sumber_data
+1,5,nonfiksi,Pemrograman,1,0,Salah,asli
+1,31,nonfiksi,Pemrograman,1,0,Salah,asli
+1,51,fiksi,Romance,1,0,Salah,asli
 1,55,nonfiksi,Hobi,1,0,Salah,asli
 1,58,nonfiksi,Hobi,0,0,Benar,asli
+1,76,nonfiksi,Basis Data,1,0,Salah,asli
+1,86,nonfiksi,Pemrograman,1,0,Salah,asli
+1,100,nonfiksi,Basis Data,1,0,Salah,asli
 1,103,nonfiksi,Jaringan,1,0,Salah,asli
-1,76,nonfiksi,Basis Data,1,1,Benar,asli
-1,115,nonfiksi,Kecerdasan Buatan,1,1,Benar,asli
-1,86,nonfiksi,Pemrograman,1,1,Benar,asli
-1,51,fiksi,Romance,1,1,Benar,asli
-1,100,nonfiksi,Basis Data,1,1,Benar,asli
-1,117,nonfiksi,Sistem Informasi,1,1,Benar,asli
--3,-21,nonfiksi,Pendidikan,0,0,Benar,dummy
--3,-22,fiksi,Romance,1,0,Salah,dummy
--3,-23,fiksi,Science Fiction,0,1,Salah,dummy
--3,-24,fiksi,Horror,0,0,Benar,dummy
--3,-25,fiksi,Fantasy,0,1,Salah,dummy
--3,-26,fiksi,Horror,0,1,Salah,dummy
--3,-27,nonfiksi,Teknologi,0,0,Benar,dummy
--3,-28,fiksi,Mystery,0,1,Salah,dummy
--3,-29,fiksi,Romance,1,0,Salah,dummy
--3,-30,fiksi,Mystery,1,0,Salah,dummy
--10,-91,nonfiksi,Bisnis,0,0,Benar,dummy
--10,-92,fiksi,Romance,1,1,Benar,dummy
--10,-93,fiksi,Mystery,0,1,Salah,dummy
--10,-94,fiksi,Mystery,1,1,Benar,dummy
--10,-95,nonfiksi,Teknologi,0,0,Benar,dummy
--10,-96,fiksi,Mystery,1,0,Salah,dummy
--10,-97,nonfiksi,Teknologi,0,0,Benar,dummy
--10,-98,fiksi,Fantasy,1,1,Benar,dummy
--10,-99,fiksi,Thriller,0,1,Salah,dummy
--10,-100,nonfiksi,Teknologi,0,0,Benar,dummy
--15,-141,fiksi,Thriller,1,0,Salah,dummy
--15,-142,nonfiksi,Bisnis,1,0,Salah,dummy
--15,-143,nonfiksi,Self Improvement,0,0,Benar,dummy
--15,-144,nonfiksi,Self Improvement,0,0,Benar,dummy
--15,-145,fiksi,Mystery,1,0,Salah,dummy
--15,-146,fiksi,Mystery,0,0,Benar,dummy
--15,-147,nonfiksi,Sains,0,1,Salah,dummy
--15,-148,fiksi,Fantasy,1,1,Benar,dummy
--15,-149,fiksi,Romance,1,0,Salah,dummy
--15,-150,nonfiksi,Teknologi,0,0,Benar,dummy
--21,-201,nonfiksi,Sains,0,0,Benar,dummy
--21,-202,fiksi,Mystery,1,1,Benar,dummy
--21,-203,nonfiksi,Self Improvement,0,0,Benar,dummy
--21,-204,fiksi,Thriller,1,1,Benar,dummy
--21,-205,nonfiksi,Sains,0,0,Benar,dummy
--21,-206,nonfiksi,Bisnis,1,1,Benar,dummy
--21,-207,fiksi,Horror,1,0,Salah,dummy
--21,-208,fiksi,Fantasy,1,1,Benar,dummy
--21,-209,fiksi,Horror,0,1,Salah,dummy
--21,-210,nonfiksi,Bisnis,0,0,Benar,dummy
--24,-231,nonfiksi,Sejarah,1,1,Benar,dummy
--24,-232,fiksi,Horror,0,0,Benar,dummy
--24,-233,nonfiksi,Bisnis,0,1,Salah,dummy
--24,-234,nonfiksi,Self Improvement,1,0,Salah,dummy
--24,-235,fiksi,Science Fiction,0,0,Benar,dummy
--24,-236,nonfiksi,Sains,1,1,Benar,dummy
--24,-237,nonfiksi,Bisnis,1,1,Benar,dummy
--24,-238,fiksi,Horror,0,1,Salah,dummy
--24,-239,fiksi,Mystery,0,0,Benar,dummy
--24,-240,nonfiksi,Sains,0,0,Benar,dummy
--33,-321,fiksi,Science Fiction,0,0,Benar,dummy
--33,-322,nonfiksi,Self Improvement,0,0,Benar,dummy
--33,-323,nonfiksi,Sejarah,1,1,Benar,dummy
--33,-324,fiksi,Horror,0,1,Salah,dummy
--33,-325,nonfiksi,Teknologi,1,0,Salah,dummy
--33,-326,nonfiksi,Bisnis,0,0,Benar,dummy
--33,-327,nonfiksi,Sains,0,0,Benar,dummy
--33,-328,fiksi,Mystery,0,0,Benar,dummy
--33,-329,fiksi,Thriller,1,0,Salah,dummy
--33,-330,fiksi,Science Fiction,0,1,Salah,dummy
--38,-371,fiksi,Mystery,1,0,Salah,dummy
--38,-372,nonfiksi,Sejarah,0,0,Benar,dummy
--38,-373,nonfiksi,Sejarah,0,0,Benar,dummy
--38,-374,nonfiksi,Pendidikan,0,0,Benar,dummy
--38,-375,nonfiksi,Bisnis,0,1,Salah,dummy
--38,-376,fiksi,Romance,1,0,Salah,dummy
--38,-377,fiksi,Mystery,1,0,Salah,dummy
--38,-378,fiksi,Fantasy,1,1,Benar,dummy
--38,-379,nonfiksi,Bisnis,1,0,Salah,dummy
--38,-380,nonfiksi,Sains,1,1,Benar,dummy
--53,-521,nonfiksi,Teknologi,0,0,Benar,dummy
--53,-522,fiksi,Romance,0,1,Salah,dummy
--53,-523,fiksi,Fantasy,0,1,Salah,dummy
--53,-524,fiksi,Fantasy,1,1,Benar,dummy
--53,-525,nonfiksi,Bisnis,0,1,Salah,dummy
--53,-526,nonfiksi,Sains,0,1,Salah,dummy
--53,-527,fiksi,Fantasy,1,1,Benar,dummy
--53,-528,nonfiksi,Sejarah,0,1,Salah,dummy
--53,-529,nonfiksi,Sains,0,1,Salah,dummy
--53,-530,nonfiksi,Self Improvement,1,0,Salah,dummy
--55,-541,nonfiksi,Self Improvement,1,1,Benar,dummy
--55,-542,fiksi,Fantasy,0,0,Benar,dummy
--55,-543,nonfiksi,Self Improvement,1,1,Benar,dummy
--55,-544,nonfiksi,Teknologi,1,1,Benar,dummy
--55,-545,fiksi,Romance,0,0,Benar,dummy
--55,-546,nonfiksi,Bisnis,1,1,Benar,dummy
--55,-547,nonfiksi,Bisnis,0,1,Salah,dummy
--55,-548,nonfiksi,Teknologi,1,1,Benar,dummy
--55,-549,nonfiksi,Self Improvement,0,1,Salah,dummy
--55,-550,fiksi,Romance,0,0,Benar,dummy
--58,-571,fiksi,Science Fiction,0,0,Benar,dummy
--58,-572,fiksi,Horror,1,1,Benar,dummy
--58,-573,nonfiksi,Teknologi,1,0,Salah,dummy
--58,-574,fiksi,Mystery,0,0,Benar,dummy
--58,-575,fiksi,Fantasy,0,1,Salah,dummy
--58,-576,fiksi,Fantasy,0,0,Benar,dummy
--58,-577,nonfiksi,Self Improvement,1,0,Salah,dummy
--58,-578,fiksi,Science Fiction,0,1,Salah,dummy
--58,-579,fiksi,Science Fiction,0,1,Salah,dummy
--58,-580,nonfiksi,Sejarah,0,0,Benar,dummy
--60,-591,nonfiksi,Pendidikan,1,0,Salah,dummy
--60,-592,nonfiksi,Sains,1,1,Benar,dummy
--60,-593,fiksi,Fantasy,0,1,Salah,dummy
--60,-594,fiksi,Fantasy,0,0,Benar,dummy
--60,-595,fiksi,Mystery,1,1,Benar,dummy
--60,-596,fiksi,Mystery,0,1,Salah,dummy
--60,-597,nonfiksi,Teknologi,0,0,Benar,dummy
--60,-598,fiksi,Science Fiction,1,1,Benar,dummy
--60,-599,fiksi,Science Fiction,1,0,Salah,dummy
--60,-600,nonfiksi,Bisnis,1,0,Salah,dummy
--67,-661,fiksi,Romance,0,0,Benar,dummy
--67,-662,fiksi,Science Fiction,0,0,Benar,dummy
--67,-663,nonfiksi,Self Improvement,1,0,Salah,dummy
--67,-664,nonfiksi,Sains,1,1,Benar,dummy
--67,-665,nonfiksi,Self Improvement,1,0,Salah,dummy
--67,-666,fiksi,Horror,0,0,Benar,dummy
--67,-667,fiksi,Romance,0,0,Benar,dummy
--67,-668,fiksi,Thriller,1,0,Salah,dummy
--67,-669,fiksi,Fantasy,0,0,Benar,dummy
--67,-670,nonfiksi,Sejarah,1,1,Benar,dummy
--69,-681,nonfiksi,Sains,1,0,Salah,dummy
--69,-682,fiksi,Horror,0,0,Benar,dummy
--69,-683,fiksi,Science Fiction,0,0,Benar,dummy
--69,-684,nonfiksi,Sejarah,0,0,Benar,dummy
--69,-685,nonfiksi,Bisnis,1,0,Salah,dummy
--69,-686,fiksi,Fantasy,0,0,Benar,dummy
--69,-687,fiksi,Mystery,0,0,Benar,dummy
--69,-688,fiksi,Fantasy,1,0,Salah,dummy
--69,-689,fiksi,Thriller,0,0,Benar,dummy
--69,-690,fiksi,Fantasy,0,0,Benar,dummy
--70,-691,fiksi,Horror,0,0,Benar,dummy
--70,-692,fiksi,Romance,1,0,Salah,dummy
--70,-693,nonfiksi,Self Improvement,0,1,Salah,dummy
--70,-694,nonfiksi,Bisnis,0,1,Salah,dummy
--70,-695,nonfiksi,Pendidikan,0,0,Benar,dummy
--70,-696,fiksi,Thriller,0,0,Benar,dummy
--70,-697,fiksi,Horror,0,0,Benar,dummy
--70,-698,fiksi,Horror,0,0,Benar,dummy
--70,-699,fiksi,Thriller,1,0,Salah,dummy
--70,-700,nonfiksi,Teknologi,1,1,Benar,dummy
--74,-731,fiksi,Fantasy,1,1,Benar,dummy
--74,-732,fiksi,Science Fiction,0,0,Benar,dummy
--74,-733,nonfiksi,Sains,0,0,Benar,dummy
--74,-734,fiksi,Thriller,1,0,Salah,dummy
--74,-735,fiksi,Romance,0,1,Salah,dummy
--74,-736,fiksi,Thriller,1,1,Benar,dummy
--74,-737,nonfiksi,Sejarah,0,0,Benar,dummy
--74,-738,nonfiksi,Sejarah,1,0,Salah,dummy
--74,-739,fiksi,Horror,1,1,Benar,dummy
--74,-740,fiksi,Fantasy,0,1,Salah,dummy
--82,-811,nonfiksi,Bisnis,1,1,Benar,dummy
--82,-812,fiksi,Horror,1,1,Benar,dummy
--82,-813,fiksi,Science Fiction,1,1,Benar,dummy
--82,-814,fiksi,Horror,0,1,Salah,dummy
--82,-815,fiksi,Science Fiction,0,1,Salah,dummy
--82,-816,fiksi,Science Fiction,0,1,Salah,dummy
--82,-817,fiksi,Horror,1,1,Benar,dummy
--82,-818,fiksi,Thriller,1,1,Benar,dummy
--82,-819,nonfiksi,Teknologi,0,1,Salah,dummy
--82,-820,fiksi,Fantasy,1,1,Benar,dummy
--88,-871,fiksi,Fantasy,0,0,Benar,dummy
--88,-872,fiksi,Horror,0,0,Benar,dummy
--88,-873,nonfiksi,Pendidikan,0,0,Benar,dummy
--88,-874,fiksi,Mystery,1,1,Benar,dummy
--88,-875,nonfiksi,Sains,0,0,Benar,dummy
--88,-876,fiksi,Mystery,1,1,Benar,dummy
--88,-877,nonfiksi,Sains,0,0,Benar,dummy
--88,-878,fiksi,Fantasy,1,0,Salah,dummy
--88,-879,nonfiksi,Sains,0,0,Benar,dummy
--88,-880,nonfiksi,Sains,1,0,Salah,dummy
--90,-891,nonfiksi,Teknologi,1,1,Benar,dummy
--90,-892,nonfiksi,Bisnis,1,0,Salah,dummy
--90,-893,nonfiksi,Teknologi,1,1,Benar,dummy
--90,-894,fiksi,Thriller,1,1,Benar,dummy
--90,-895,nonfiksi,Teknologi,0,1,Salah,dummy
--90,-896,nonfiksi,Sejarah,1,0,Salah,dummy
--90,-897,fiksi,Science Fiction,0,1,Salah,dummy
--90,-898,nonfiksi,Sains,1,0,Salah,dummy
--90,-899,nonfiksi,Bisnis,1,1,Benar,dummy
--90,-900,fiksi,Mystery,0,1,Salah,dummy
--96,-951,fiksi,Fantasy,1,0,Salah,dummy
--96,-952,nonfiksi,Teknologi,0,0,Benar,dummy
--96,-953,nonfiksi,Teknologi,0,0,Benar,dummy
--96,-954,nonfiksi,Teknologi,0,1,Salah,dummy
--96,-955,fiksi,Romance,1,0,Salah,dummy
--96,-956,nonfiksi,Bisnis,0,0,Benar,dummy
--96,-957,fiksi,Horror,0,0,Benar,dummy
--96,-958,fiksi,Mystery,0,1,Salah,dummy
--96,-959,nonfiksi,Bisnis,1,1,Benar,dummy
--96,-960,nonfiksi,Pendidikan,0,0,Benar,dummy
--100,-991,fiksi,Mystery,0,0,Benar,dummy
--100,-992,nonfiksi,Sains,1,1,Benar,dummy
--100,-993,nonfiksi,Teknologi,0,1,Salah,dummy
--100,-994,fiksi,Romance,1,0,Salah,dummy
--100,-995,nonfiksi,Teknologi,0,1,Salah,dummy
--100,-996,nonfiksi,Self Improvement,1,1,Benar,dummy
--100,-997,fiksi,Romance,0,0,Benar,dummy
--100,-998,fiksi,Science Fiction,0,0,Benar,dummy
--100,-999,nonfiksi,Teknologi,1,1,Benar,dummy
--100,-1000,nonfiksi,Teknologi,1,1,Benar,dummy
+1,104,nonfiksi,Jaringan,1,0,Salah,asli
+1,115,nonfiksi,Kecerdasan Buatan,1,0,Salah,asli
+1,117,nonfiksi,Sistem Informasi,1,0,Salah,asli
+29,2,fiksi,Action,1,0,Salah,asli
+29,37,nonfiksi,Hobi,1,0,Salah,asli
+29,39,fiksi,Action,1,0,Salah,asli
+29,44,fiksi,Action,1,0,Salah,asli
+29,55,nonfiksi,Hobi,1,0,Salah,asli
+29,56,nonfiksi,Hobi,1,0,Salah,asli
+31,26,fiksi,Horror,1,0,Salah,asli
+31,45,fiksi,Horror,1,0,Salah,asli
+31,46,fiksi,Horror,1,0,Salah,asli
+31,82,nonfiksi,Ekonomi,1,0,Salah,asli
+31,100,nonfiksi,Basis Data,1,0,Salah,asli
+31,115,nonfiksi,Kecerdasan Buatan,1,0,Salah,asli
+31,128,nonfiksi,Ekonomi,1,0,Salah,asli
+33,5,nonfiksi,Pemrograman,1,1,Benar,asli
+33,31,nonfiksi,Pemrograman,1,1,Benar,asli
+33,54,nonfiksi,Pemrograman,1,1,Benar,asli
+33,74,nonfiksi,Pemrograman,1,1,Benar,asli
+33,86,nonfiksi,Pemrograman,1,1,Benar,asli
+34,37,nonfiksi,Hobi,1,1,Benar,asli
+34,55,nonfiksi,Hobi,1,1,Benar,asli
+34,57,nonfiksi,Hobi,1,1,Benar,asli
+34,58,nonfiksi,Hobi,1,1,Benar,asli
+34,59,nonfiksi,Hobi,1,1,Benar,asli
+34,84,nonfiksi,Kesehatan,1,1,Benar,asli
+-5,-41,fiksi,Novel,1,1,Benar,dummy
+-5,-42,nonfiksi,Jaringan,0,0,Benar,dummy
+-5,-43,nonfiksi,Basis Data,0,0,Benar,dummy
+-5,-44,nonfiksi,Kesehatan,0,0,Benar,dummy
+-5,-45,nonfiksi,Ekonomi,0,0,Benar,dummy
+-5,-46,fiksi,Novel,1,1,Benar,dummy
+-5,-47,fiksi,Novel,1,1,Benar,dummy
+-5,-48,nonfiksi,Sistem Informasi,0,0,Benar,dummy
+-5,-49,fiksi,Horror,1,1,Benar,dummy
+-5,-50,fiksi,Horror,0,1,Salah,dummy
+-11,-101,nonfiksi,Basis Data,1,1,Benar,dummy
+-11,-102,fiksi,Action,0,0,Benar,dummy
+-11,-103,nonfiksi,Jaringan,0,1,Salah,dummy
+-11,-104,nonfiksi,Ekonomi,0,1,Salah,dummy
+-11,-105,nonfiksi,Ekonomi,1,1,Benar,dummy
+-11,-106,nonfiksi,Jaringan,0,1,Salah,dummy
+-11,-107,nonfiksi,Sistem Informasi,1,1,Benar,dummy
+-11,-108,fiksi,Novel,0,0,Benar,dummy
+-11,-109,fiksi,Romance,0,0,Benar,dummy
+-11,-110,nonfiksi,Basis Data,1,1,Benar,dummy
+-17,-161,fiksi,Novel,0,0,Benar,dummy
+-17,-162,nonfiksi,Jaringan,1,0,Salah,dummy
+-17,-163,nonfiksi,Jaringan,1,0,Salah,dummy
+-17,-164,nonfiksi,Pemrograman,1,1,Benar,dummy
+-17,-165,nonfiksi,Hobi,0,0,Benar,dummy
+-17,-166,nonfiksi,Jaringan,0,0,Benar,dummy
+-17,-167,nonfiksi,Kecerdasan Buatan,0,0,Benar,dummy
+-17,-168,nonfiksi,Ekonomi,0,0,Benar,dummy
+-17,-169,nonfiksi,Kecerdasan Buatan,0,0,Benar,dummy
+-17,-170,fiksi,Romance,0,0,Benar,dummy
+-19,-181,nonfiksi,Hobi,1,1,Benar,dummy
+-19,-182,nonfiksi,Jaringan,0,1,Salah,dummy
+-19,-183,fiksi,Action,0,0,Benar,dummy
+-19,-184,fiksi,Novel,0,0,Benar,dummy
+-19,-185,nonfiksi,Kecerdasan Buatan,0,1,Salah,dummy
+-19,-186,fiksi,Action,0,0,Benar,dummy
+-19,-187,nonfiksi,Sistem Informasi,1,1,Benar,dummy
+-19,-188,fiksi,Romance,0,0,Benar,dummy
+-19,-189,nonfiksi,Sistem Informasi,0,1,Salah,dummy
+-19,-190,nonfiksi,Jaringan,1,1,Benar,dummy
+-23,-221,nonfiksi,Hobi,0,1,Salah,dummy
+-23,-222,fiksi,Novel,0,0,Benar,dummy
+-23,-223,fiksi,Romance,0,0,Benar,dummy
+-23,-224,fiksi,Horror,0,0,Benar,dummy
+-23,-225,nonfiksi,Hobi,0,1,Salah,dummy
+-23,-226,nonfiksi,Kesehatan,1,1,Benar,dummy
+-23,-227,fiksi,Romance,0,0,Benar,dummy
+-23,-228,nonfiksi,Kecerdasan Buatan,0,1,Salah,dummy
+-23,-229,fiksi,Horror,0,0,Benar,dummy
+-23,-230,fiksi,Romance,0,0,Benar,dummy
+-27,-261,nonfiksi,Pemrograman,0,1,Salah,dummy
+-27,-262,nonfiksi,Basis Data,1,1,Benar,dummy
+-27,-263,nonfiksi,Hobi,1,1,Benar,dummy
+-27,-264,fiksi,Action,0,0,Benar,dummy
+-27,-265,nonfiksi,Kesehatan,0,1,Salah,dummy
+-27,-266,fiksi,Romance,0,0,Benar,dummy
+-27,-267,fiksi,Action,0,0,Benar,dummy
+-27,-268,nonfiksi,Kecerdasan Buatan,0,1,Salah,dummy
+-27,-269,nonfiksi,Basis Data,1,1,Benar,dummy
+-27,-270,nonfiksi,Jaringan,1,1,Benar,dummy
+-33,-321,nonfiksi,Hobi,0,1,Salah,dummy
+-33,-322,fiksi,Horror,0,0,Benar,dummy
+-33,-323,nonfiksi,Basis Data,1,1,Benar,dummy
+-33,-324,nonfiksi,Kesehatan,1,1,Benar,dummy
+-33,-325,nonfiksi,Basis Data,0,1,Salah,dummy
+-33,-326,fiksi,Novel,0,0,Benar,dummy
+-33,-327,nonfiksi,Kecerdasan Buatan,1,1,Benar,dummy
+-33,-328,fiksi,Romance,0,0,Benar,dummy
+-33,-329,nonfiksi,Sistem Informasi,1,1,Benar,dummy
+-33,-330,nonfiksi,Sistem Informasi,1,1,Benar,dummy
+-37,-361,nonfiksi,Kesehatan,1,1,Benar,dummy
+-37,-362,fiksi,Horror,0,0,Benar,dummy
+-37,-363,nonfiksi,Hobi,1,1,Benar,dummy
+-37,-364,nonfiksi,Jaringan,0,1,Salah,dummy
+-37,-365,fiksi,Romance,0,0,Benar,dummy
+-37,-366,fiksi,Action,0,0,Benar,dummy
+-37,-367,nonfiksi,Kesehatan,1,1,Benar,dummy
+-37,-368,nonfiksi,Sistem Informasi,1,1,Benar,dummy
+-37,-369,nonfiksi,Pemrograman,1,1,Benar,dummy
+-37,-370,fiksi,Horror,0,0,Benar,dummy
+-44,-431,nonfiksi,Hobi,1,0,Salah,dummy
+-44,-432,nonfiksi,Pemrograman,1,0,Salah,dummy
+-44,-433,nonfiksi,Pemrograman,1,0,Salah,dummy
+-44,-434,nonfiksi,Sistem Informasi,1,0,Salah,dummy
+-44,-435,nonfiksi,Kecerdasan Buatan,1,0,Salah,dummy
+-44,-436,nonfiksi,Kesehatan,1,0,Salah,dummy
+-44,-437,fiksi,Novel,0,1,Salah,dummy
+-44,-438,fiksi,Novel,0,1,Salah,dummy
+-44,-439,fiksi,Romance,0,1,Salah,dummy
+-44,-440,nonfiksi,Jaringan,1,0,Salah,dummy
+-50,-491,nonfiksi,Kesehatan,1,1,Benar,dummy
+-50,-492,nonfiksi,Ekonomi,1,1,Benar,dummy
+-50,-493,fiksi,Horror,0,0,Benar,dummy
+-50,-494,fiksi,Action,0,0,Benar,dummy
+-50,-495,nonfiksi,Kesehatan,1,1,Benar,dummy
+-50,-496,nonfiksi,Pemrograman,1,1,Benar,dummy
+-50,-497,nonfiksi,Sistem Informasi,1,1,Benar,dummy
+-50,-498,nonfiksi,Basis Data,0,1,Salah,dummy
+-50,-499,fiksi,Romance,0,0,Benar,dummy
+-50,-500,fiksi,Horror,0,0,Benar,dummy
+-52,-511,nonfiksi,Kesehatan,1,1,Benar,dummy
+-52,-512,fiksi,Romance,0,0,Benar,dummy
+-52,-513,nonfiksi,Kesehatan,1,1,Benar,dummy
+-52,-514,nonfiksi,Sistem Informasi,1,1,Benar,dummy
+-52,-515,fiksi,Romance,0,0,Benar,dummy
+-52,-516,nonfiksi,Basis Data,0,1,Salah,dummy
+-52,-517,nonfiksi,Kesehatan,1,1,Benar,dummy
+-52,-518,nonfiksi,Hobi,0,1,Salah,dummy
+-52,-519,nonfiksi,Basis Data,0,1,Salah,dummy
+-52,-520,fiksi,Novel,0,0,Benar,dummy
+-53,-521,nonfiksi,Jaringan,0,1,Salah,dummy
+-53,-522,nonfiksi,Sistem Informasi,1,1,Benar,dummy
+-53,-523,nonfiksi,Hobi,1,1,Benar,dummy
+-53,-524,nonfiksi,Basis Data,1,1,Benar,dummy
+-53,-525,nonfiksi,Sistem Informasi,1,1,Benar,dummy
+-53,-526,nonfiksi,Ekonomi,1,1,Benar,dummy
+-53,-527,nonfiksi,Kecerdasan Buatan,1,1,Benar,dummy
+-53,-528,nonfiksi,Pemrograman,1,1,Benar,dummy
+-53,-529,nonfiksi,Ekonomi,0,1,Salah,dummy
+-53,-530,fiksi,Horror,0,0,Benar,dummy
+-57,-561,fiksi,Novel,1,1,Benar,dummy
+-57,-562,fiksi,Action,0,1,Salah,dummy
+-57,-563,fiksi,Horror,1,1,Benar,dummy
+-57,-564,nonfiksi,Hobi,0,0,Benar,dummy
+-57,-565,fiksi,Action,1,1,Benar,dummy
+-57,-566,nonfiksi,Kesehatan,0,0,Benar,dummy
+-57,-567,nonfiksi,Jaringan,0,0,Benar,dummy
+-57,-568,fiksi,Romance,1,1,Benar,dummy
+-57,-569,fiksi,Romance,1,1,Benar,dummy
+-57,-570,nonfiksi,Kesehatan,0,0,Benar,dummy
+-60,-591,nonfiksi,Jaringan,1,1,Benar,dummy
+-60,-592,fiksi,Horror,0,0,Benar,dummy
+-60,-593,fiksi,Horror,0,0,Benar,dummy
+-60,-594,fiksi,Novel,0,0,Benar,dummy
+-60,-595,fiksi,Novel,0,0,Benar,dummy
+-60,-596,nonfiksi,Sistem Informasi,1,1,Benar,dummy
+-60,-597,fiksi,Novel,0,0,Benar,dummy
+-60,-598,nonfiksi,Kecerdasan Buatan,1,1,Benar,dummy
+-60,-599,nonfiksi,Kecerdasan Buatan,1,1,Benar,dummy
+-60,-600,nonfiksi,Hobi,0,1,Salah,dummy
+-63,-621,nonfiksi,Kecerdasan Buatan,0,0,Benar,dummy
+-63,-622,nonfiksi,Sistem Informasi,0,0,Benar,dummy
+-63,-623,nonfiksi,Basis Data,0,0,Benar,dummy
+-63,-624,fiksi,Horror,1,1,Benar,dummy
+-63,-625,fiksi,Action,0,1,Salah,dummy
+-63,-626,fiksi,Romance,1,1,Benar,dummy
+-63,-627,fiksi,Novel,1,1,Benar,dummy
+-63,-628,fiksi,Horror,1,1,Benar,dummy
+-63,-629,fiksi,Novel,0,1,Salah,dummy
+-63,-630,nonfiksi,Kecerdasan Buatan,0,0,Benar,dummy
+-65,-641,nonfiksi,Ekonomi,0,0,Benar,dummy
+-65,-642,nonfiksi,Kesehatan,1,0,Salah,dummy
+-65,-643,nonfiksi,Kesehatan,1,0,Salah,dummy
+-65,-644,fiksi,Romance,0,1,Salah,dummy
+-65,-645,fiksi,Novel,1,1,Benar,dummy
+-65,-646,fiksi,Romance,0,1,Salah,dummy
+-65,-647,nonfiksi,Kecerdasan Buatan,1,0,Salah,dummy
+-65,-648,fiksi,Action,0,1,Salah,dummy
+-65,-649,fiksi,Horror,1,1,Benar,dummy
+-65,-650,nonfiksi,Sistem Informasi,0,0,Benar,dummy
+-74,-731,nonfiksi,Basis Data,1,0,Salah,dummy
+-74,-732,nonfiksi,Jaringan,1,0,Salah,dummy
+-74,-733,nonfiksi,Kecerdasan Buatan,1,0,Salah,dummy
+-74,-734,nonfiksi,Jaringan,1,0,Salah,dummy
+-74,-735,nonfiksi,Kesehatan,0,0,Benar,dummy
+-74,-736,nonfiksi,Hobi,0,0,Benar,dummy
+-74,-737,fiksi,Novel,1,1,Benar,dummy
+-74,-738,nonfiksi,Pemrograman,0,0,Benar,dummy
+-74,-739,nonfiksi,Kecerdasan Buatan,1,0,Salah,dummy
+-74,-740,fiksi,Novel,1,1,Benar,dummy
+-85,-841,nonfiksi,Sistem Informasi,0,0,Benar,dummy
+-85,-842,nonfiksi,Hobi,0,0,Benar,dummy
+-85,-843,fiksi,Action,1,1,Benar,dummy
+-85,-844,nonfiksi,Kecerdasan Buatan,1,0,Salah,dummy
+-85,-845,nonfiksi,Kesehatan,0,0,Benar,dummy
+-85,-846,fiksi,Horror,1,1,Benar,dummy
+-85,-847,nonfiksi,Jaringan,0,0,Benar,dummy
+-85,-848,nonfiksi,Hobi,0,0,Benar,dummy
+-85,-849,nonfiksi,Hobi,0,0,Benar,dummy
+-85,-850,fiksi,Horror,1,1,Benar,dummy
+-91,-901,fiksi,Action,0,0,Benar,dummy
+-91,-902,fiksi,Novel,0,0,Benar,dummy
+-91,-903,fiksi,Action,0,0,Benar,dummy
+-91,-904,nonfiksi,Hobi,1,1,Benar,dummy
+-91,-905,nonfiksi,Pemrograman,0,1,Salah,dummy
+-91,-906,fiksi,Action,0,0,Benar,dummy
+-91,-907,nonfiksi,Jaringan,0,1,Salah,dummy
+-91,-908,fiksi,Romance,0,0,Benar,dummy
+-91,-909,nonfiksi,Kesehatan,1,1,Benar,dummy
+-91,-910,nonfiksi,Hobi,0,1,Salah,dummy
+-96,-951,nonfiksi,Ekonomi,0,1,Salah,dummy
+-96,-952,nonfiksi,Jaringan,1,1,Benar,dummy
+-96,-953,nonfiksi,Jaringan,1,1,Benar,dummy
+-96,-954,nonfiksi,Kecerdasan Buatan,0,1,Salah,dummy
+-96,-955,nonfiksi,Kesehatan,1,1,Benar,dummy
+-96,-956,nonfiksi,Basis Data,1,1,Benar,dummy
+-96,-957,fiksi,Romance,0,0,Benar,dummy
+-96,-958,nonfiksi,Kecerdasan Buatan,0,1,Salah,dummy
+-96,-959,nonfiksi,Sistem Informasi,0,1,Salah,dummy
+-96,-960,fiksi,Romance,0,0,Benar,dummy
+-100,-991,nonfiksi,Ekonomi,1,0,Salah,dummy
+-100,-992,nonfiksi,Ekonomi,1,0,Salah,dummy
+-100,-993,nonfiksi,Ekonomi,1,0,Salah,dummy
+-100,-994,nonfiksi,Pemrograman,0,0,Benar,dummy
+-100,-995,nonfiksi,Jaringan,0,0,Benar,dummy
+-100,-996,nonfiksi,Jaringan,0,0,Benar,dummy
+-100,-997,fiksi,Action,1,1,Benar,dummy
+-100,-998,fiksi,Romance,0,1,Salah,dummy
+-100,-999,nonfiksi,Hobi,0,0,Benar,dummy
+-100,-1000,nonfiksi,Kesehatan,1,0,Salah,dummy
+-104,-1031,fiksi,Horror,0,0,Benar,dummy
+-104,-1032,nonfiksi,Sistem Informasi,0,1,Salah,dummy
+-104,-1033,nonfiksi,Sistem Informasi,0,1,Salah,dummy
+-104,-1034,fiksi,Action,1,0,Salah,dummy
+-104,-1035,fiksi,Horror,0,0,Benar,dummy
+-104,-1036,nonfiksi,Hobi,0,1,Salah,dummy
+-104,-1037,nonfiksi,Hobi,0,1,Salah,dummy
+-104,-1038,nonfiksi,Jaringan,1,1,Benar,dummy
+-104,-1039,fiksi,Romance,0,0,Benar,dummy
+-104,-1040,nonfiksi,Sistem Informasi,1,1,Benar,dummy
+-107,-1061,nonfiksi,Kecerdasan Buatan,0,1,Salah,dummy
+-107,-1062,fiksi,Novel,0,0,Benar,dummy
+-107,-1063,nonfiksi,Jaringan,1,1,Benar,dummy
+-107,-1064,nonfiksi,Jaringan,0,1,Salah,dummy
+-107,-1065,nonfiksi,Basis Data,0,1,Salah,dummy
+-107,-1066,fiksi,Horror,0,0,Benar,dummy
+-107,-1067,nonfiksi,Kecerdasan Buatan,1,1,Benar,dummy
+-107,-1068,nonfiksi,Pemrograman,1,1,Benar,dummy
+-107,-1069,fiksi,Action,0,0,Benar,dummy
+-107,-1070,nonfiksi,Hobi,1,1,Benar,dummy
+-114,-1131,nonfiksi,Sistem Informasi,0,0,Benar,dummy
+-114,-1132,nonfiksi,Kesehatan,0,0,Benar,dummy
+-114,-1133,nonfiksi,Pemrograman,0,0,Benar,dummy
+-114,-1134,nonfiksi,Ekonomi,0,0,Benar,dummy
+-114,-1135,fiksi,Romance,0,0,Benar,dummy
+-114,-1136,fiksi,Action,1,0,Salah,dummy
+-114,-1137,nonfiksi,Hobi,0,0,Benar,dummy
+-114,-1138,nonfiksi,Kecerdasan Buatan,1,0,Salah,dummy
+-114,-1139,nonfiksi,Kecerdasan Buatan,0,0,Benar,dummy
+-114,-1140,nonfiksi,Basis Data,0,0,Benar,dummy
+-118,-1171,fiksi,Romance,0,0,Benar,dummy
+-118,-1172,nonfiksi,Kesehatan,1,1,Benar,dummy
+-118,-1173,fiksi,Novel,0,0,Benar,dummy
+-118,-1174,nonfiksi,Jaringan,1,1,Benar,dummy
+-118,-1175,nonfiksi,Sistem Informasi,0,1,Salah,dummy
+-118,-1176,fiksi,Action,0,0,Benar,dummy
+-118,-1177,nonfiksi,Basis Data,1,1,Benar,dummy
+-118,-1178,fiksi,Romance,0,0,Benar,dummy
+-118,-1179,fiksi,Horror,0,0,Benar,dummy
+-118,-1180,nonfiksi,Kesehatan,1,1,Benar,dummy
+-121,-1201,nonfiksi,Basis Data,0,1,Salah,dummy
+-121,-1202,nonfiksi,Ekonomi,1,1,Benar,dummy
+-121,-1203,fiksi,Romance,0,0,Benar,dummy
+-121,-1204,nonfiksi,Jaringan,0,1,Salah,dummy
+-121,-1205,fiksi,Novel,0,0,Benar,dummy
+-121,-1206,fiksi,Novel,0,0,Benar,dummy
+-121,-1207,nonfiksi,Jaringan,1,1,Benar,dummy
+-121,-1208,nonfiksi,Basis Data,1,1,Benar,dummy
+-121,-1209,nonfiksi,Basis Data,0,1,Salah,dummy
+-121,-1210,nonfiksi,Sistem Informasi,0,1,Salah,dummy
+-125,-1241,nonfiksi,Kesehatan,0,0,Benar,dummy
+-125,-1242,nonfiksi,Basis Data,0,0,Benar,dummy
+-125,-1243,nonfiksi,Kesehatan,0,0,Benar,dummy
+-125,-1244,fiksi,Novel,1,1,Benar,dummy
+-125,-1245,fiksi,Horror,1,1,Benar,dummy
+-125,-1246,nonfiksi,Hobi,0,0,Benar,dummy
+-125,-1247,fiksi,Action,0,1,Salah,dummy
+-125,-1248,nonfiksi,Kesehatan,0,0,Benar,dummy
+-125,-1249,nonfiksi,Kecerdasan Buatan,0,0,Benar,dummy
+-125,-1250,fiksi,Romance,0,1,Salah,dummy
+-127,-1261,nonfiksi,Sistem Informasi,1,1,Benar,dummy
+-127,-1262,nonfiksi,Kecerdasan Buatan,1,1,Benar,dummy
+-127,-1263,fiksi,Romance,0,0,Benar,dummy
+-127,-1264,nonfiksi,Kesehatan,1,1,Benar,dummy
+-127,-1265,nonfiksi,Kecerdasan Buatan,1,1,Benar,dummy
+-127,-1266,fiksi,Novel,0,0,Benar,dummy
+-127,-1267,nonfiksi,Kecerdasan Buatan,1,1,Benar,dummy
+-127,-1268,nonfiksi,Kesehatan,1,1,Benar,dummy
+-127,-1269,nonfiksi,Ekonomi,1,1,Benar,dummy
+-127,-1270,fiksi,Romance,0,0,Benar,dummy
+-132,-1311,nonfiksi,Kesehatan,1,1,Benar,dummy
+-132,-1312,nonfiksi,Jaringan,0,1,Salah,dummy
+-132,-1313,nonfiksi,Kecerdasan Buatan,1,1,Benar,dummy
+-132,-1314,fiksi,Horror,0,0,Benar,dummy
+-132,-1315,fiksi,Romance,0,0,Benar,dummy
+-132,-1316,nonfiksi,Pemrograman,0,1,Salah,dummy
+-132,-1317,fiksi,Action,0,0,Benar,dummy
+-132,-1318,fiksi,Romance,0,0,Benar,dummy
+-132,-1319,nonfiksi,Kesehatan,1,1,Benar,dummy
+-132,-1320,nonfiksi,Hobi,0,1,Salah,dummy
+-140,-1391,nonfiksi,Kecerdasan Buatan,0,0,Benar,dummy
+-140,-1392,nonfiksi,Sistem Informasi,0,0,Benar,dummy
+-140,-1393,nonfiksi,Ekonomi,0,0,Benar,dummy
+-140,-1394,nonfiksi,Jaringan,0,0,Benar,dummy
+-140,-1395,nonfiksi,Hobi,0,0,Benar,dummy
+-140,-1396,fiksi,Novel,1,1,Benar,dummy
+-140,-1397,nonfiksi,Ekonomi,0,0,Benar,dummy
+-140,-1398,nonfiksi,Hobi,0,0,Benar,dummy
+-140,-1399,nonfiksi,Jaringan,0,0,Benar,dummy
+-140,-1400,nonfiksi,Hobi,0,0,Benar,dummy
+-145,-1441,nonfiksi,Ekonomi,1,1,Benar,dummy
+-145,-1442,nonfiksi,Ekonomi,1,1,Benar,dummy
+-145,-1443,nonfiksi,Pemrograman,0,1,Salah,dummy
+-145,-1444,nonfiksi,Hobi,1,1,Benar,dummy
+-145,-1445,nonfiksi,Kesehatan,0,1,Salah,dummy
+-145,-1446,nonfiksi,Hobi,1,1,Benar,dummy
+-145,-1447,nonfiksi,Ekonomi,1,1,Benar,dummy
+-145,-1448,nonfiksi,Pemrograman,1,1,Benar,dummy
+-145,-1449,fiksi,Novel,1,0,Salah,dummy
+-145,-1450,nonfiksi,Sistem Informasi,1,1,Benar,dummy
+-155,-1541,nonfiksi,Jaringan,1,1,Benar,dummy
+-155,-1542,fiksi,Romance,0,0,Benar,dummy
+-155,-1543,nonfiksi,Kecerdasan Buatan,1,1,Benar,dummy
+-155,-1544,fiksi,Romance,0,0,Benar,dummy
+-155,-1545,nonfiksi,Kesehatan,0,1,Salah,dummy
+-155,-1546,nonfiksi,Pemrograman,1,1,Benar,dummy
+-155,-1547,nonfiksi,Sistem Informasi,0,1,Salah,dummy
+-155,-1548,fiksi,Horror,0,0,Benar,dummy
+-155,-1549,nonfiksi,Kecerdasan Buatan,1,1,Benar,dummy
+-155,-1550,nonfiksi,Kesehatan,1,1,Benar,dummy
+-170,-1691,fiksi,Romance,1,1,Benar,dummy
+-170,-1692,fiksi,Action,1,1,Benar,dummy
+-170,-1693,nonfiksi,Ekonomi,0,0,Benar,dummy
+-170,-1694,nonfiksi,Kesehatan,0,0,Benar,dummy
+-170,-1695,nonfiksi,Kesehatan,1,0,Salah,dummy
+-170,-1696,fiksi,Romance,1,1,Benar,dummy
+-170,-1697,nonfiksi,Kecerdasan Buatan,0,0,Benar,dummy
+-170,-1698,nonfiksi,Jaringan,0,0,Benar,dummy
+-170,-1699,nonfiksi,Kesehatan,0,0,Benar,dummy
+-170,-1700,nonfiksi,Pemrograman,0,0,Benar,dummy
+-175,-1741,nonfiksi,Ekonomi,1,1,Benar,dummy
+-175,-1742,nonfiksi,Jaringan,1,1,Benar,dummy
+-175,-1743,nonfiksi,Sistem Informasi,1,1,Benar,dummy
+-175,-1744,nonfiksi,Kecerdasan Buatan,1,1,Benar,dummy
+-175,-1745,nonfiksi,Ekonomi,1,1,Benar,dummy
+-175,-1746,nonfiksi,Kecerdasan Buatan,1,1,Benar,dummy
+-175,-1747,nonfiksi,Kecerdasan Buatan,1,1,Benar,dummy
+-175,-1748,nonfiksi,Ekonomi,1,1,Benar,dummy
+-175,-1749,fiksi,Romance,0,0,Benar,dummy
+-175,-1750,nonfiksi,Sistem Informasi,1,1,Benar,dummy
+-182,-1811,nonfiksi,Jaringan,0,1,Salah,dummy
+-182,-1812,fiksi,Novel,0,0,Benar,dummy
+-182,-1813,nonfiksi,Hobi,1,1,Benar,dummy
+-182,-1814,nonfiksi,Ekonomi,1,1,Benar,dummy
+-182,-1815,nonfiksi,Kecerdasan Buatan,0,1,Salah,dummy
+-182,-1816,nonfiksi,Kesehatan,1,1,Benar,dummy
+-182,-1817,fiksi,Romance,0,0,Benar,dummy
+-182,-1818,nonfiksi,Hobi,1,1,Benar,dummy
+-182,-1819,fiksi,Horror,0,0,Benar,dummy
+-182,-1820,fiksi,Horror,0,0,Benar,dummy
+-184,-1831,nonfiksi,Pemrograman,1,1,Benar,dummy
+-184,-1832,fiksi,Action,0,0,Benar,dummy
+-184,-1833,nonfiksi,Jaringan,0,1,Salah,dummy
+-184,-1834,nonfiksi,Jaringan,0,1,Salah,dummy
+-184,-1835,nonfiksi,Sistem Informasi,1,1,Benar,dummy
+-184,-1836,nonfiksi,Kecerdasan Buatan,0,1,Salah,dummy
+-184,-1837,nonfiksi,Sistem Informasi,1,1,Benar,dummy
+-184,-1838,nonfiksi,Jaringan,1,1,Benar,dummy
+-184,-1839,fiksi,Horror,0,0,Benar,dummy
+-184,-1840,nonfiksi,Pemrograman,0,1,Salah,dummy
+-185,-1841,nonfiksi,Jaringan,0,0,Benar,dummy
+-185,-1842,nonfiksi,Jaringan,0,0,Benar,dummy
+-185,-1843,fiksi,Novel,0,1,Salah,dummy
+-185,-1844,fiksi,Novel,1,1,Benar,dummy
+-185,-1845,nonfiksi,Jaringan,0,0,Benar,dummy
+-185,-1846,nonfiksi,Ekonomi,0,0,Benar,dummy
+-185,-1847,fiksi,Horror,1,1,Benar,dummy
+-185,-1848,fiksi,Novel,0,1,Salah,dummy
+-185,-1849,fiksi,Novel,1,1,Benar,dummy
+-185,-1850,nonfiksi,Ekonomi,0,0,Benar,dummy
+-191,-1901,nonfiksi,Hobi,1,1,Benar,dummy
+-191,-1902,fiksi,Action,0,0,Benar,dummy
+-191,-1903,nonfiksi,Basis Data,1,1,Benar,dummy
+-191,-1904,nonfiksi,Ekonomi,1,1,Benar,dummy
+-191,-1905,nonfiksi,Sistem Informasi,1,1,Benar,dummy
+-191,-1906,nonfiksi,Kesehatan,0,1,Salah,dummy
+-191,-1907,fiksi,Horror,0,0,Benar,dummy
+-191,-1908,fiksi,Romance,0,0,Benar,dummy
+-191,-1909,nonfiksi,Basis Data,1,1,Benar,dummy
+-191,-1910,fiksi,Horror,0,0,Benar,dummy

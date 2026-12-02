@@ -6,13 +6,18 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    public function up(): void
-    {
-        Schema::table('users', function (Blueprint $table) {
+public function up(): void
+{
+    Schema::table('users', function (Blueprint $table) {
+        if (!Schema::hasColumn('users', 'jurusan')) {
             $table->string('jurusan')->nullable();
-            $table->unsignedTinyInteger('semester')->nullable();
-        });
-    }
+        }
+
+        if (!Schema::hasColumn('users', 'semester')) {
+            $table->string('semester')->nullable();
+        }
+    });
+}
 
     public function down(): void
     {
