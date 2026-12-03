@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('title', 'Daftar Bab - ' . $book->title)
@@ -300,13 +299,32 @@
 
     @else
 
-        <div class="bab-empty">
-            <i class="fa-solid fa-book-open fa-2x mb-3"></i>
-            <h6 class="fw-bold">Belum Ada Bab</h6>
-            <p class="small mb-0">
-                Bab untuk buku ini belum tersedia.
-            </p>
-        </div>
+        @if(!empty($book->isi_buku) || !empty($book->content))
+            <a href="{{ route('book.show', ['id' => $book->id, 'page' => 1]) }}"
+               class="bab-item">
+                <div class="bab-item-left">
+                    <div class="bab-number">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <div class="bab-info">
+                        <div class="bab-title">Baca buku</div>
+                        <div class="bab-label">Konten buku tersedia untuk dibaca</div>
+                    </div>
+                </div>
+                <div class="bab-read">
+                    Mulai Baca
+                    <i class="fa-solid fa-chevron-right ms-1"></i>
+                </div>
+            </a>
+        @else
+            <div class="bab-empty">
+                <i class="fa-solid fa-book-open fa-2x mb-3"></i>
+                <h6 class="fw-bold">Bab Belum Tersedia</h6>
+                <p class="small mb-0">
+                    Buku ini belum memiliki bab terbit atau isi buku. Penulis perlu menambahkan isi dan menerbitkan babnya terlebih dahulu.
+                </p>
+            </div>
+        @endif
 
     @endif
 

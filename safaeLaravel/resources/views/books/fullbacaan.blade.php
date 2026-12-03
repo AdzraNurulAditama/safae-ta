@@ -62,6 +62,13 @@
         white-space: pre-line;
     }
 
+    .reader-chapter-title {
+        color: #514d69;
+        font-size: 1.45rem;
+        font-weight: 800;
+        margin: 0 0 24px;
+    }
+
     .reader-footer {
         border-top: 1px solid #e9e3f5;
         padding-top: 30px;
@@ -522,6 +529,12 @@
                 @endif
 
                 <!-- ISI CERITA -->
+                @if(isset($chapter))
+                    <h2 class="reader-chapter-title">
+                        Bab {{ $chapter->chapter_number }}: {{ $chapter->title }}
+                    </h2>
+                @endif
+
                 <div class="reader-content">
                     @if(!empty($halaman))
                         {!! $halaman !!}
