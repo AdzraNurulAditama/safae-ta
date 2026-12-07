@@ -1,155 +1,917 @@
 
 @extends('layouts.layoutsAdmin')
 
+@section('title', 'Kelola Resume')
+
 @section('content')
-<div class="container-fluid">
+
+<style>
+    .resume-page {
+        max-width: 1500px;
+        margin: 0 auto;
+        padding: 28px 24px 50px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: #263247;
+    }
+
+    /* HEADER */
+    .resume-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-bottom: 28px;
+    }
+
+    .resume-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #8063d8;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+        margin-bottom: 10px;
+    }
+
+    .resume-header h1 {
+        font-size: 32px;
+        font-weight: 800;
+        margin: 0 0 8px;
+        color: #202b42;
+    }
+
+    .resume-header p {
+        color: #8490a5;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    /* STATISTIK */
+    .resume-stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 25px;
+    }
+
+    .resume-stat-card {
+        background: #fff;
+        border: 1px solid #edf0f6;
+        border-radius: 18px;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        box-shadow: 0 5px 18px rgba(37, 48, 75, .04);
+        min-width: 0;
+    }
+
+    .resume-stat-icon {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        font-size: 19px;
+    }
+
+    .resume-stat-icon.purple {
+        color: #8063d8;
+        background: #f0ebff;
+    }
+
+    .resume-stat-icon.blue {
+        color: #4388dc;
+        background: #eaf3ff;
+    }
+
+    .resume-stat-icon.green {
+        color: #2ba77b;
+        background: #e8f8f1;
+    }
+
+    .resume-stat-icon.pink {
+        color: #dc6b9a;
+        background: #fff0f5;
+    }
+
+    .resume-stat-info {
+        min-width: 0;
+    }
+
+    .resume-stat-info span {
+        display: block;
+        color: #8993a6;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+
+    .resume-stat-info h3 {
+        color: #263247;
+        font-size: 27px;
+        font-weight: 800;
+        margin: 0;
+    }
+
+    /* PANEL */
+    .resume-panel {
+        background: #fff;
+        border: 1px solid #edf0f6;
+        border-radius: 20px;
+        box-shadow: 0 6px 24px rgba(37, 48, 75, .045);
+        overflow: hidden;
+        margin-bottom: 22px;
+    }
+
+    .resume-panel-header {
+        padding: 22px 24px;
+        border-bottom: 1px solid #edf0f6;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .resume-panel-header h5 {
+        font-size: 17px;
+        font-weight: 800;
+        color: #263247;
+        margin: 0 0 5px;
+    }
+
+    .resume-panel-header p {
+        color: #929caf;
+        font-size: 13px;
+        margin: 0;
+    }
+
+    /* FILTER */
+    .resume-filter {
+        padding: 22px 24px;
+        background: #fcfcff;
+        border-bottom: 1px solid #edf0f6;
+    }
+
+    .resume-filter-grid {
+        display: grid;
+        grid-template-columns: 1.7fr repeat(4, 1fr);
+        gap: 14px;
+        align-items: end;
+    }
+
+    .resume-filter-group label {
+        display: block;
+        color: #59657b;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .resume-filter .form-control,
+    .resume-filter .form-select {
+        width: 100%;
+        min-height: 43px;
+        border: 1px solid #e3e7f0;
+        border-radius: 10px;
+        background-color: #fff;
+        color: #344158;
+        font-family: inherit;
+        font-size: 13px;
+        padding: 9px 12px;
+        box-shadow: none;
+    }
+
+    .resume-filter .form-control:focus,
+    .resume-filter .form-select:focus {
+        border-color: #a38be8;
+        box-shadow: 0 0 0 3px rgba(128, 99, 216, .10);
+    }
+
+    .resume-filter-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 15px;
+    }
+
+    .resume-btn-filter,
+    .resume-btn-reset {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 10px 17px;
+        border-radius: 10px;
+        border: none;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        transition: .2s ease;
+    }
+
+    .resume-btn-filter {
+        color: #fff;
+        background: #8063d8;
+    }
+
+    .resume-btn-filter:hover {
+        background: #6d50c4;
+        color: #fff;
+    }
+
+    .resume-btn-reset {
+        color: #68758c;
+        background: #eef0f6;
+    }
+
+    .resume-btn-reset:hover {
+        background: #e3e6ef;
+        color: #344158;
+    }
+
+    /* TABLE */
+    .resume-table-wrap {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .resume-table {
+        width: 100%;
+        min-width: 0;
+        table-layout: fixed;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin: 0;
+    }
+
+    .resume-table thead th {
+        background: #f8f7fc;
+        color: #788399;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: .3px;
+        text-transform: uppercase;
+        padding: 16px 8px;
+        border-bottom: 1px solid #edf0f6;
+        white-space: normal;
+        overflow-wrap: break-word;
+        vertical-align: middle;
+    }
+
+    .resume-table tbody td {
+        padding: 16px 8px;
+        color: #536078;
+        font-size: 12px;
+        font-weight: 500;
+        border-bottom: 1px solid #f0f2f7;
+        vertical-align: middle;
+        overflow-wrap: anywhere;
+    }
+
+    .resume-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .resume-table tbody tr:hover {
+        background: #fcfbff;
+    }
+
+    /* LEBAR KOLOM */
+    .resume-table th:nth-child(1),
+    .resume-table td:nth-child(1) {
+        width: 4%;
+        text-align: center;
+    }
+
+    .resume-table th:nth-child(2),
+    .resume-table td:nth-child(2) {
+        width: 15%;
+    }
+
+    .resume-table th:nth-child(3),
+    .resume-table td:nth-child(3) {
+        width: 14%;
+    }
+
+    .resume-table th:nth-child(4),
+    .resume-table td:nth-child(4) {
+        width: 15%;
+    }
+
+    .resume-table th:nth-child(5),
+    .resume-table td:nth-child(5) {
+        width: 10%;
+    }
+
+    .resume-table th:nth-child(6),
+    .resume-table td:nth-child(6) {
+        width: 10%;
+    }
+
+    .resume-table th:nth-child(7),
+    .resume-table td:nth-child(7) {
+        width: 7%;
+        text-align: center;
+    }
+
+    .resume-table th:nth-child(8),
+    .resume-table td:nth-child(8) {
+        width: 15%;
+    }
+
+    .resume-table th:nth-child(9),
+    .resume-table td:nth-child(9) {
+        width: 10%;
+        text-align: center;
+    }
+
+    .resume-user {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .resume-user-avatar {
+        width: 30px;
+        height: 30px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background: #f0ebff;
+        color: #8063d8;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .resume-user-name {
+        color: #344158;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .resume-book-name {
+        color: #344158;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .resume-title-text {
+        color: #5e6a80;
+        font-size: 12px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .resume-date {
+        color: #7d899e;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    /* BADGE */
+    .resume-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        padding: 6px 8px;
+        border-radius: 8px;
+        font-size: 10px;
+        font-weight: 800;
+        line-height: 1.3;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .resume-badge.public {
+        color: #258b66;
+        background: #e8f8f1;
+    }
+
+    .resume-badge.private {
+        color: #778196;
+        background: #f0f2f6;
+    }
+
+    .resume-badge.spoiler {
+        color: #d18a31;
+        background: #fff5e6;
+    }
+
+    .resume-badge.safe {
+        color: #4388dc;
+        background: #eaf3ff;
+    }
+
+    /* BUTTON DETAIL */
+    .resume-btn-detail {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        min-height: 34px;
+        padding: 0 9px;
+        border: 1px solid #e7e0fb;
+        border-radius: 9px;
+        background: #f5f1ff;
+        color: #8063d8;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 800;
+        white-space: nowrap;
+        transition: .2s ease;
+    }
+
+    .resume-btn-detail:hover {
+        background: #8063d8;
+        color: #fff;
+        border-color: #8063d8;
+    }
+
+    /* EMPTY STATE */
+    .resume-empty {
+        padding: 45px 20px !important;
+        text-align: center;
+    }
+
+    .resume-empty i {
+        display: block;
+        color: #c4b5ed;
+        font-size: 35px;
+        margin-bottom: 12px;
+    }
+
+    .resume-empty strong {
+        display: block;
+        color: #46536a;
+        font-size: 15px;
+        margin-bottom: 5px;
+    }
+
+    .resume-empty span {
+        color: #929caf;
+        font-size: 13px;
+    }
+
+    /* PAGINATION */
+    .resume-pagination {
+        padding: 18px 24px;
+        border-top: 1px solid #edf0f6;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .resume-pagination nav {
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .resume-pagination .pagination {
+        margin: 0;
+        gap: 4px;
+    }
+
+    .resume-pagination .page-link {
+        border: none;
+        border-radius: 8px;
+        color: #69758a;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 8px 12px;
+        background: #f5f6fa;
+    }
+
+    .resume-pagination .page-item.active .page-link {
+        background: #8063d8;
+        color: #fff;
+    }
+
+    /* MODAL DETAIL */
+    .resume-modal .modal-content {
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(28, 35, 58, .18);
+    }
+
+    .resume-modal .modal-header {
+        padding: 22px 25px;
+        border-bottom: 1px solid #edf0f6;
+        background: #fff;
+    }
+
+    .resume-modal .modal-title {
+        color: #263247;
+        font-size: 19px;
+        font-weight: 800;
+    }
+
+    .resume-modal .modal-subtitle {
+        color: #929caf;
+        font-size: 13px;
+        margin-top: 5px;
+    }
+
+    .resume-modal .modal-body {
+        padding: 24px 25px;
+        background: #fcfcff;
+    }
+
+    .resume-modal .modal-footer {
+        padding: 15px 25px;
+        border-top: 1px solid #edf0f6;
+        background: #fff;
+    }
+
+    .resume-detail-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+        margin-bottom: 20px;
+    }
+
+    .resume-detail-item {
+        background: #fff;
+        border: 1px solid #edf0f6;
+        border-radius: 12px;
+        padding: 14px 15px;
+        min-width: 0;
+    }
+
+    .resume-detail-item span {
+        display: block;
+        color: #929caf;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 7px;
+    }
+
+    .resume-detail-item strong {
+        display: block;
+        color: #344158;
+        font-size: 14px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+
+    .resume-detail-section {
+        background: #fff;
+        border: 1px solid #edf0f6;
+        border-radius: 13px;
+        padding: 17px;
+        margin-top: 14px;
+    }
+
+    .resume-detail-section h6 {
+        color: #344158;
+        font-size: 14px;
+        font-weight: 800;
+        margin-bottom: 12px;
+    }
+
+    .resume-detail-content {
+        color: #58657b;
+        font-size: 14px;
+        line-height: 1.8;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 0;
+    }
+
+    .resume-modal .btn-close {
+        box-shadow: none;
+    }
+
+    .resume-modal-close {
+        border: none;
+        background: #f0f2f7;
+        color: #657188;
+        border-radius: 9px;
+        padding: 9px 16px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1200px) {
+        .resume-filter-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .resume-stats {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .resume-table thead th {
+            font-size: 10px;
+            padding: 13px 5px;
+        }
+
+        .resume-table tbody td {
+            padding: 13px 5px;
+            font-size: 11px;
+        }
+
+        .resume-user-name,
+        .resume-book-name,
+        .resume-title-text {
+            font-size: 11px;
+        }
+
+        .resume-btn-detail {
+            font-size: 10px;
+            padding: 0 6px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .resume-page {
+            padding: 20px 12px 35px;
+        }
+
+        .resume-header h1 {
+            font-size: 26px;
+        }
+
+        .resume-stats {
+            gap: 10px;
+        }
+
+        .resume-stat-card {
+            padding: 14px;
+            gap: 10px;
+        }
+
+        .resume-stat-icon {
+            width: 39px;
+            height: 39px;
+            font-size: 16px;
+        }
+
+        .resume-stat-info h3 {
+            font-size: 22px;
+        }
+
+        .resume-filter-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .resume-filter-grid > :first-child {
+            grid-column: 1 / -1;
+        }
+
+        .resume-panel-header,
+        .resume-filter {
+            padding: 17px;
+        }
+
+        .resume-detail-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .resume-table thead th {
+            font-size: 9px;
+            padding: 10px 3px;
+        }
+
+        .resume-table tbody td {
+            font-size: 10px;
+            padding: 11px 3px;
+        }
+
+        .resume-user {
+            gap: 4px;
+        }
+
+        .resume-user-avatar {
+            width: 24px;
+            height: 24px;
+            font-size: 10px;
+        }
+
+        .resume-user-name,
+        .resume-book-name,
+        .resume-title-text {
+            font-size: 10px;
+        }
+
+        .resume-badge {
+            font-size: 9px;
+            padding: 4px;
+        }
+
+        .resume-btn-detail {
+            font-size: 9px;
+            min-height: 29px;
+            padding: 0 5px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .resume-stats {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .resume-filter-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .resume-filter-grid > :first-child {
+            grid-column: auto;
+        }
+
+        .resume-filter-actions {
+            flex-wrap: wrap;
+        }
+
+        .resume-btn-filter,
+        .resume-btn-reset {
+            flex: 1;
+        }
+
+        .resume-stat-card {
+            padding: 12px 9px;
+        }
+
+        .resume-stat-info span {
+            font-size: 11px;
+        }
+
+        .resume-stat-info h3 {
+            font-size: 20px;
+        }
+    }
+</style>
+
+<div class="resume-page">
 
     {{-- HEADER --}}
-    <div class="mb-4">
-        <h2>Kelola Resume</h2>
-        <p class="text-muted">
-            Kelola dan pantau resume bacaan yang dibuat oleh pengguna Safae.
-        </p>
+    <div class="resume-header">
+        <div>
+            <span class="resume-kicker">
+                <i class="fa-solid fa-shield-halved"></i>
+                SAFAE CONTENT MANAGEMENT
+            </span>
+
+            <h1>Kelola Resume</h1>
+            <p>Kelola dan pantau resume yang dibuat oleh pengguna Safae.</p>
+        </div>
     </div>
 
     {{-- STATISTIK --}}
-    <div class="row g-3 mb-4">
+    <div class="resume-stats">
 
-        <div class="col-md-3">
-            <div class="card p-3 h-100">
-                <h6>Total Resume</h6>
-                <h2>{{ number_format($totalResume) }}</h2>
-                <small class="text-muted">Jumlah resume</small>
+        <div class="resume-stat-card">
+            <div class="resume-stat-icon purple">
+                <i class="fa-solid fa-file-lines"></i>
+            </div>
+            <div class="resume-stat-info">
+                <span>Total Resume</span>
+                <h3>{{ $totalResume }}</h3>
             </div>
         </div>
 
-        <div class="col-md-3">
-            <div class="card p-3 h-100">
-                <h6>Total Pengguna</h6>
-                <h2>{{ number_format($totalPengguna) }}</h2>
-                <small class="text-muted">Pengguna pembuat resume</small>
+        <div class="resume-stat-card">
+            <div class="resume-stat-icon blue">
+                <i class="fa-solid fa-users"></i>
+            </div>
+            <div class="resume-stat-info">
+                <span>Total Pengguna</span>
+                <h3>{{ $totalPengguna }}</h3>
             </div>
         </div>
 
-        <div class="col-md-3">
-            <div class="card p-3 h-100">
-                <h6>Total Buku</h6>
-                <h2>{{ number_format($totalBuku) }}</h2>
-                <small class="text-muted">Buku yang memiliki resume</small>
+        <div class="resume-stat-card">
+            <div class="resume-stat-icon green">
+                <i class="fa-solid fa-book-open"></i>
+            </div>
+            <div class="resume-stat-info">
+                <span>Total Buku</span>
+                <h3>{{ $totalBuku }}</h3>
             </div>
         </div>
 
-        <div class="col-md-3">
-            <div class="card p-3 h-100">
-                <h6>Total Likes</h6>
-                <h2>{{ number_format($totalLikes) }}</h2>
-                <small class="text-muted">Akumulasi likes resume</small>
+        <div class="resume-stat-card">
+            <div class="resume-stat-icon pink">
+                <i class="fa-solid fa-heart"></i>
+            </div>
+            <div class="resume-stat-info">
+                <span>Total Likes</span>
+                <h3>{{ $totalLikes }}</h3>
             </div>
         </div>
 
     </div>
 
-    {{-- FILTER --}}
-    <div class="card p-3 mb-4">
+    {{-- PANEL RESUME --}}
+    <div class="resume-panel">
 
-        <h5 class="mb-3">Pencarian dan Filter Resume</h5>
+        <div class="resume-panel-header">
+            <div>
+                <h5><i class="fa-solid fa-list-ul me-2" style="color:#8063d8;"></i>Daftar Resume</h5>
+                <p>Daftar resume yang telah dibuat oleh pengguna.</p>
+            </div>
+        </div>
 
-        <form method="GET" action="{{ route('admin.resumes.index') }}">
+        {{-- FILTER --}}
+        <form action="{{ route('admin.resumes.index') }}" method="GET" class="resume-filter">
 
-            <div class="row g-3">
+            <div class="resume-filter-grid">
 
-                <div class="col-md-4">
-                    <label class="form-label">Cari Resume</label>
+                <div class="resume-filter-group">
+                    <label for="search">Cari Resume</label>
                     <input
                         type="text"
+                        id="search"
                         name="search"
                         class="form-control"
-                        placeholder="Judul resume, pengguna, atau buku"
-                        value="{{ $search }}"
+                        placeholder="Cari judul, pengguna, atau buku..."
+                        value="{{ request('search') }}"
                     >
                 </div>
 
-                <div class="col-md-2">
-                    <label class="form-label">Visibilitas</label>
-                    <select name="visibility" class="form-select">
-                        <option value="">Semua</option>
-                        <option value="public"
-                            {{ $visibility === 'public' ? 'selected' : '' }}>
+                <div class="resume-filter-group">
+                    <label for="visibility">Visibilitas</label>
+                    <select name="visibility" id="visibility" class="form-select">
+                        <option value="">Semua Visibilitas</option>
+                        <option value="public" {{ request('visibility') == 'public' ? 'selected' : '' }}>
                             Publik
                         </option>
-                        <option value="private"
-                            {{ $visibility === 'private' ? 'selected' : '' }}>
+                        <option value="private" {{ request('visibility') == 'private' ? 'selected' : '' }}>
                             Privat
                         </option>
                     </select>
                 </div>
 
-                <div class="col-md-2">
-                    <label class="form-label">Spoiler</label>
-                    <select name="spoiler" class="form-select">
-                        <option value="">Semua</option>
-                        <option value="yes"
-                            {{ $spoiler === 'yes' ? 'selected' : '' }}>
-                            Dengan Spoiler
+                <div class="resume-filter-group">
+                    <label for="spoiler">Status Spoiler</label>
+                    <select name="spoiler" id="spoiler" class="form-select">
+                        <option value="">Semua Status</option>
+                        <option value="1" {{ request('spoiler') == '1' ? 'selected' : '' }}>
+                            Mengandung Spoiler
                         </option>
-                        <option value="no"
-                            {{ $spoiler === 'no' ? 'selected' : '' }}>
+                        <option value="0" {{ request('spoiler') == '0' ? 'selected' : '' }}>
                             Tanpa Spoiler
                         </option>
                     </select>
                 </div>
 
-                <div class="col-md-2">
-                    <label class="form-label">Dari Tanggal</label>
+                <div class="resume-filter-group">
+                    <label for="start_date">Dari Tanggal</label>
                     <input
                         type="date"
                         name="start_date"
+                        id="start_date"
                         class="form-control"
-                        value="{{ $startDate }}"
+                        value="{{ request('start_date') }}"
                     >
                 </div>
 
-                <div class="col-md-2">
-                    <label class="form-label">Sampai Tanggal</label>
+                <div class="resume-filter-group">
+                    <label for="end_date">Sampai Tanggal</label>
                     <input
                         type="date"
                         name="end_date"
+                        id="end_date"
                         class="form-control"
-                        value="{{ $endDate }}"
+                        value="{{ request('end_date') }}"
                     >
-                </div>
-
-                <div class="col-12 d-flex gap-2">
-                    <button type="submit" class="btn btn-primary">
-                        <i class="fa-solid fa-filter"></i>
-                        Terapkan Filter
-                    </button>
-
-                    <a href="{{ route('admin.resumes.index') }}"
-                       class="btn btn-secondary">
-                        Reset
-                    </a>
                 </div>
 
             </div>
 
+            <div class="resume-filter-actions">
+                <button type="submit" class="resume-btn-filter">
+                    <i class="fa-solid fa-filter"></i>
+                    Terapkan Filter
+                </button>
+
+                <a href="{{ route('admin.resumes.index') }}" class="resume-btn-reset">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    Reset
+                </a>
+            </div>
+
         </form>
-    </div>
 
-    {{-- TABEL RESUME --}}
-    <div class="card p-3">
-
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="mb-0">Daftar Resume Pengguna</h5>
-
-            <span class="text-muted">
-                {{ $resumes->total() }} data
-            </span>
-        </div>
-
-        <div class="table-responsive">
-
-            <table class="table table-bordered table-hover align-middle">
+        {{-- TABLE --}}
+        <div class="resume-table-wrap">
+            <table class="resume-table">
 
                 <thead>
                     <tr>
@@ -160,73 +922,91 @@
                         <th>Spoiler</th>
                         <th>Visibilitas</th>
                         <th>Likes</th>
-                        <th>Tanggal Dibuat</th>
-                        <th>Aksi</th>
+                        <th>Tanggal</th>
+                        <th>Detail</th>
                     </tr>
                 </thead>
 
                 <tbody>
 
-                    @forelse($resumes as $index => $resume)
+                    @forelse ($resumes as $index => $resume)
 
                         <tr>
-
                             <td>
                                 {{ $resumes->firstItem() + $index }}
                             </td>
 
                             <td>
-                                {{ $resume->user
-                                    ? $resume->user->nama_lengkap
-                                    : 'Pengguna tidak tersedia' }}
+                                <div class="resume-user">
+                                    <div class="resume-user-avatar">
+                                        {{ strtoupper(substr($resume->user->nama_lengkap ?? 'U', 0, 1)) }}
+                                    </div>
+
+                                    <div class="resume-user-name">
+                                        {{ $resume->user->nama_lengkap ?? 'Pengguna tidak ditemukan' }}
+                                    </div>
+                                </div>
                             </td>
 
                             <td>
-                                {{ $resume->book->title ?? '-' }}
+                                <div class="resume-book-name">
+                                    {{ $resume->book->title ?? 'Buku tidak ditemukan' }}
+                                </div>
                             </td>
 
                             <td>
-                                {{ $resume->title ?: 'Tanpa Judul' }}
+                                <div class="resume-title-text">
+                                    {{ $resume->title }}
+                                </div>
                             </td>
 
                             <td>
-                                @if($resume->has_spoiler)
-                                    <span class="badge bg-warning text-dark">
+                                @if ($resume->has_spoiler)
+                                    <span class="resume-badge spoiler">
+                                        <i class="fa-solid fa-triangle-exclamation"></i>
                                         Spoiler
                                     </span>
                                 @else
-                                    <span class="badge bg-success">
+                                    <span class="resume-badge safe">
+                                        <i class="fa-solid fa-check"></i>
                                         Aman
                                     </span>
                                 @endif
                             </td>
 
                             <td>
-                                @if($resume->is_public)
-                                    <span class="badge bg-primary">
+                                @if ($resume->is_public)
+                                    <span class="resume-badge public">
+                                        <i class="fa-solid fa-globe"></i>
                                         Publik
                                     </span>
                                 @else
-                                    <span class="badge bg-secondary">
+                                    <span class="resume-badge private">
+                                        <i class="fa-solid fa-lock"></i>
                                         Privat
                                     </span>
                                 @endif
                             </td>
 
                             <td>
-                                {{ number_format($resume->likes_count) }}
+                                <span style="font-weight:700;color:#dc6b9a;">
+                                    <i class="fa-solid fa-heart me-1"></i>
+                                    {{ $resume->likes_count ?? 0 }}
+                                </span>
                             </td>
 
                             <td>
-                                {{ $resume->created_at
-                                    ? $resume->created_at->format('d-m-Y H:i')
-                                    : '-' }}
+                                <div class="resume-date">
+                                    {{ $resume->created_at ? $resume->created_at->format('d M Y') : '-' }}
+                                    <br>
+                                    {{ $resume->created_at ? $resume->created_at->format('H:i') : '' }}
+                                </div>
                             </td>
 
                             <td>
                                 <button
                                     type="button"
-                                    class="btn btn-sm btn-info text-white"
+                                    class="resume-btn-detail"
                                     data-bs-toggle="modal"
                                     data-bs-target="#resumeModal{{ $resume->id }}"
                                 >
@@ -234,99 +1014,15 @@
                                     Detail
                                 </button>
                             </td>
-
                         </tr>
-
-                        {{-- MODAL DETAIL RESUME --}}
-                        <div class="modal fade"
-                             id="resumeModal{{ $resume->id }}"
-                             tabindex="-1"
-                             aria-hidden="true">
-
-                            <div class="modal-dialog modal-lg modal-dialog-scrollable">
-
-                                <div class="modal-content">
-
-                                    <div class="modal-header">
-                                        <h5 class="modal-title">
-                                            Detail Resume
-                                        </h5>
-
-                                        <button type="button"
-                                                class="btn-close"
-                                                data-bs-dismiss="modal">
-                                        </button>
-                                    </div>
-
-                                    <div class="modal-body">
-
-                                        <div class="mb-3">
-                                            <small class="text-muted">
-                                                Pengguna
-                                            </small>
-                                            <h6>
-                                                {{ $resume->user->nama_lengkap ?? '-' }}
-                                            </h6>
-                                        </div>
-
-                                        <div class="mb-3">
-                                            <small class="text-muted">
-                                                Buku
-                                            </small>
-                                            <h6>
-                                                {{ $resume->book->title ?? '-' }}
-                                            </h6>
-                                        </div>
-
-                                        <div class="mb-3">
-                                            <small class="text-muted">
-                                                Judul Resume
-                                            </small>
-                                            <h5>
-                                                {{ $resume->title ?: 'Tanpa Judul' }}
-                                            </h5>
-                                        </div>
-
-                                        <div class="mb-3">
-                                            <small class="text-muted">
-                                                Isi Resume
-                                            </small>
-
-                                            <div class="border rounded p-3"
-                                                 style="white-space: pre-wrap; overflow-wrap: anywhere;">{{ $resume->content }}</div>
-                                        </div>
-
-                                        <div class="mb-3">
-                                            <small class="text-muted">
-                                                Terakhir Diperbarui
-                                            </small>
-                                            <p>
-                                                {{ $resume->updated_at
-                                                    ? $resume->updated_at->format('d-m-Y H:i')
-                                                    : '-' }}
-                                            </p>
-                                        </div>
-
-                                    </div>
-
-                                    <div class="modal-footer">
-                                        <button type="button"
-                                                class="btn btn-secondary"
-                                                data-bs-dismiss="modal">
-                                            Tutup
-                                        </button>
-                                    </div>
-
-                                </div>
-
-                            </div>
-                        </div>
 
                     @empty
 
                         <tr>
-                            <td colspan="9" class="text-center py-4">
-                                Belum ada resume yang ditemukan.
+                            <td colspan="9" class="resume-empty">
+                                <i class="fa-regular fa-folder-open"></i>
+                                <strong>Belum Ada Resume</strong>
+                                <span>Belum ada data resume yang dapat ditampilkan.</span>
                             </td>
                         </tr>
 
@@ -335,14 +1031,148 @@
                 </tbody>
 
             </table>
-
         </div>
 
-        <div class="mt-3">
-            {{ $resumes->links() }}
-        </div>
+        {{-- PAGINATION --}}
+        @if ($resumes->hasPages())
+            <div class="resume-pagination">
+                {{ $resumes->withQueryString()->links() }}
+            </div>
+        @endif
 
     </div>
 
 </div>
+
+{{-- MODAL DETAIL RESUME --}}
+@foreach ($resumes as $resume)
+
+    <div
+        class="modal fade resume-modal"
+        id="resumeModal{{ $resume->id }}"
+        tabindex="-1"
+        aria-labelledby="resumeModalLabel{{ $resume->id }}"
+        aria-hidden="true"
+    >
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title" id="resumeModalLabel{{ $resume->id }}">
+                            <i class="fa-solid fa-file-lines me-2" style="color:#8063d8;"></i>
+                            Detail Resume
+                        </h5>
+                        <div class="modal-subtitle">
+                            Informasi lengkap resume pengguna Safae
+                        </div>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"
+                    ></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="resume-detail-grid">
+
+                        <div class="resume-detail-item">
+                            <span>Nama Pengguna</span>
+                            <strong>
+                                {{ $resume->user->nama_lengkap ?? 'Pengguna tidak ditemukan' }}
+                            </strong>
+                        </div>
+
+                        <div class="resume-detail-item">
+                            <span>Judul Buku</span>
+                            <strong>
+                                {{ $resume->book->title ?? 'Buku tidak ditemukan' }}
+                            </strong>
+                        </div>
+
+                        <div class="resume-detail-item">
+                            <span>Visibilitas</span>
+                            <strong>
+                                {{ $resume->is_public ? 'Publik' : 'Privat' }}
+                            </strong>
+                        </div>
+
+                        <div class="resume-detail-item">
+                            <span>Total Likes</span>
+                            <strong>
+                                <i class="fa-solid fa-heart me-1" style="color:#dc6b9a;"></i>
+                                {{ $resume->likes_count ?? 0 }} Likes
+                            </strong>
+                        </div>
+
+                        <div class="resume-detail-item">
+                            <span>Status Spoiler</span>
+                            <strong>
+                                {{ $resume->has_spoiler ? 'Mengandung Spoiler' : 'Tanpa Spoiler' }}
+                            </strong>
+                        </div>
+
+                        <div class="resume-detail-item">
+                            <span>Dibuat Pada</span>
+                            <strong>
+                                {{ $resume->created_at ? $resume->created_at->format('d M Y, H:i') : '-' }}
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <div class="resume-detail-section">
+                        <h6>
+                            <i class="fa-solid fa-heading me-2" style="color:#8063d8;"></i>
+                            Judul Resume
+                        </h6>
+
+                        <p class="resume-detail-content">{{ $resume->title }}</p>
+                    </div>
+
+                    <div class="resume-detail-section">
+                        <h6>
+                            <i class="fa-solid fa-align-left me-2" style="color:#8063d8;"></i>
+                            Isi Resume
+                        </h6>
+
+                        <p class="resume-detail-content">{{ $resume->content }}</p>
+                    </div>
+
+                    <div class="resume-detail-section">
+                        <h6>
+                            <i class="fa-solid fa-clock me-2" style="color:#8063d8;"></i>
+                            Informasi Pembaruan
+                        </h6>
+
+                        <p class="resume-detail-content">
+                            Terakhir diperbarui:
+                            {{ $resume->updated_at ? $resume->updated_at->format('d M Y, H:i') : '-' }}
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button
+                        type="button"
+                        class="resume-modal-close"
+                        data-bs-dismiss="modal"
+                    >
+                        Tutup
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+@endforeach
+
 @endsection

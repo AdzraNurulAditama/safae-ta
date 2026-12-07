@@ -1,6 +1,6 @@
 
 /* =========================================
-   SAFAE ADMIN FAVORIT - CLEAN MODERN UI
+   SAFAE ADMIN FAVORIT - MODERN LIGHT UI
    ========================================= */
 
 .saf-fav-page,
@@ -13,7 +13,8 @@
     max-width: 1320px;
     margin: 0 auto;
     padding: 28px 22px 60px;
-    color: #e2e8f0;
+    color: #334155;
+    font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
 /* HEADER */
@@ -22,35 +23,35 @@
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    margin-bottom: 26px;
+    margin-bottom: 27px;
 }
 
 .saf-fav-eyebrow {
     display: flex;
     align-items: center;
     gap: 9px;
-    color: #67e8f9;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.4px;
-    margin-bottom: 12px;
+    color: #8b5cf6;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 11px;
 }
 
 .saf-fav-header h1 {
-    margin: 0 0 10px;
-    color: #f8fafc;
-    font-size: 30px;
+    margin: 0 0 9px;
+    color: #1e293b;
+    font-size: 29px;
     font-weight: 800;
-    line-height: 1.3;
+    line-height: 1.35;
 }
 
 .saf-fav-header h1 span {
-    color: #38bdf8;
+    color: #8b5cf6;
 }
 
 .saf-fav-header p {
     margin: 0;
-    color: #94a3b8;
+    color: #64748b;
     font-size: 13px;
     line-height: 1.7;
 }
@@ -59,22 +60,44 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 60px;
-    height: 60px;
+    width: 62px;
+    height: 62px;
     flex-shrink: 0;
-    border: 1px solid #334155;
-    border-radius: 16px;
-    background: #1e293b;
-    color: #fb7185;
-    font-size: 26px;
+    border: 1px solid #fbcfe8;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #fff1f6, #fce7f3);
+    color: #ec4899;
+    font-size: 25px;
+    box-shadow: 0 5px 15px rgba(236, 72, 153, .07);
+}
+
+/* ALERT */
+.saf-fav-alert {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 14px 17px;
+    margin-bottom: 20px;
+    border: 1px solid #a7f3d0;
+    border-radius: 12px;
+    background: #ecfdf5;
+    color: #047857;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.saf-fav-alert.error {
+    border-color: #fecaca;
+    background: #fef2f2;
+    color: #dc2626;
 }
 
 /* STATISTIK */
 .saf-fav-stats {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    margin-bottom: 25px;
+    gap: 17px;
+    margin-bottom: 26px;
 }
 
 .saf-fav-stat {
@@ -83,35 +106,42 @@
     gap: 16px;
     min-width: 0;
     padding: 22px;
-    background: #162033;
-    border: 1px solid #2b3b52;
-    border-radius: 15px;
+    background: #ffffff;
+    border: 1px solid #e9e5f5;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(30, 41, 59, .035);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.saf-fav-stat:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(91, 70, 140, .08);
 }
 
 .saf-fav-stat-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 54px;
-    height: 54px;
+    width: 53px;
+    height: 53px;
     flex-shrink: 0;
-    border-radius: 14px;
-    font-size: 21px;
+    border-radius: 15px;
+    font-size: 20px;
 }
 
 .saf-fav-stat-icon.pink {
-    background: #432637;
-    color: #fda4af;
+    background: #fce7f3;
+    color: #db2777;
 }
 
 .saf-fav-stat-icon.blue {
-    background: #153b51;
-    color: #7dd3fc;
+    background: #e0f2fe;
+    color: #0284c7;
 }
 
 .saf-fav-stat-icon.purple {
-    background: #342747;
-    color: #c4b5fd;
+    background: #ede9fe;
+    color: #7c3aed;
 }
 
 .saf-fav-stat > div:last-child {
@@ -122,20 +152,20 @@
 }
 
 .saf-fav-stat span {
-    color: #94a3b8;
+    color: #64748b;
     font-size: 12px;
-    line-height: 1.4;
+    font-weight: 600;
 }
 
 .saf-fav-stat strong {
-    color: #fff;
-    font-size: 28px;
+    color: #1e293b;
+    font-size: 27px;
     font-weight: 800;
     line-height: 1.3;
 }
 
 .saf-fav-stat small {
-    color: #64748b;
+    color: #94a3b8;
     font-size: 11px;
     line-height: 1.5;
 }
@@ -143,9 +173,10 @@
 /* PANEL */
 .saf-fav-panel {
     overflow: hidden;
-    background: #162033;
-    border: 1px solid #2b3b52;
-    border-radius: 17px;
+    background: #ffffff;
+    border: 1px solid #e9e5f5;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(30, 41, 59, .035);
 }
 
 .saf-fav-panel-heading {
@@ -153,15 +184,15 @@
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-    padding: 25px;
-    border-bottom: 1px solid #2b3b52;
+    padding: 25px 26px;
+    border-bottom: 1px solid #f1eef8;
 }
 
 .saf-fav-overline {
     display: block;
-    color: #67e8f9;
+    color: #8b5cf6;
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 1.4px;
     margin-bottom: 9px;
 }
@@ -171,19 +202,19 @@
     align-items: center;
     gap: 10px;
     margin: 0 0 8px;
-    color: #f8fafc;
+    color: #1e293b;
     font-size: 19px;
-    font-weight: 750;
+    font-weight: 800;
     line-height: 1.4;
 }
 
 .saf-fav-panel-heading h2 i {
-    color: #38bdf8;
+    color: #8b5cf6;
 }
 
 .saf-fav-panel-heading p {
     margin: 0;
-    color: #94a3b8;
+    color: #64748b;
     font-size: 12px;
     line-height: 1.6;
 }
@@ -192,16 +223,17 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 9px 13px;
-    background: #153b51;
+    padding: 9px 14px;
+    background: #fdf2f8;
+    border: 1px solid #fbcfe8;
     border-radius: 9px;
-    color: #7dd3fc;
+    color: #db2777;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 750;
     white-space: nowrap;
 }
 
-/* SEARCH - OVERRIDE CSS LAYOUT ADMIN */
+/* SEARCH */
 .saf-fav-page form.saf-fav-search-form {
     display: flex !important;
     flex-direction: row !important;
@@ -210,10 +242,10 @@
     gap: 12px !important;
     width: 100% !important;
     margin: 0 !important;
-    padding: 18px 25px !important;
-    background: transparent !important;
+    padding: 18px 26px !important;
+    background: #ffffff !important;
     border: 0 !important;
-    border-bottom: 1px solid #2b3b52 !important;
+    border-bottom: 1px solid #f1eef8 !important;
     box-shadow: none !important;
 }
 
@@ -223,16 +255,19 @@
     gap: 11px;
     flex: 1 1 auto;
     min-width: 0;
-    height: 45px;
+    height: 46px;
     padding: 0 15px;
-    border: 1px solid #334155;
-    border-radius: 10px;
-    background: #0f172a;
-    color: #64748b;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    background: #f8fafc;
+    color: #94a3b8;
+    transition: border-color .2s, box-shadow .2s, background .2s;
 }
 
 .saf-fav-search-field:focus-within {
-    border-color: #38bdf8;
+    border-color: #a78bfa;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, .09);
 }
 
 .saf-fav-page .saf-fav-search-field input {
@@ -248,13 +283,13 @@
     border-radius: 0 !important;
     background: transparent !important;
     box-shadow: none !important;
-    color: #f8fafc !important;
-    font-size: 13px !important;
+    color: #334155 !important;
+    font-size: 12px !important;
     font-family: inherit !important;
 }
 
 .saf-fav-page .saf-fav-search-field input::placeholder {
-    color: #64748b !important;
+    color: #94a3b8 !important;
 }
 
 .saf-fav-page button.saf-fav-search-button {
@@ -264,23 +299,26 @@
     gap: 9px !important;
     width: auto !important;
     min-width: 120px;
-    height: 45px !important;
+    height: 46px !important;
     margin: 0 !important;
-    padding: 0 17px !important;
-    border: 1px solid #38bdf8 !important;
-    border-radius: 10px !important;
-    background: #38bdf8 !important;
-    color: #082f49 !important;
+    padding: 0 18px !important;
+    border: 1px solid #8b5cf6 !important;
+    border-radius: 11px !important;
+    background: #8b5cf6 !important;
+    color: #ffffff !important;
     font-size: 12px !important;
     font-weight: 750 !important;
     font-family: inherit !important;
     cursor: pointer;
     white-space: nowrap;
-    box-shadow: none !important;
+    box-shadow: 0 4px 10px rgba(139, 92, 246, .15) !important;
+    transition: all .2s ease;
 }
 
 .saf-fav-page button.saf-fav-search-button:hover {
-    background: #7dd3fc !important;
+    background: #7c3aed !important;
+    border-color: #7c3aed !important;
+    transform: translateY(-1px);
 }
 
 .saf-fav-page a.saf-fav-reset {
@@ -288,26 +326,35 @@
     align-items: center;
     justify-content: center;
     gap: 7px;
-    height: 45px;
-    padding: 0 14px;
-    border: 1px solid #334155;
-    border-radius: 10px;
-    background: #1e293b;
-    color: #cbd5e1 !important;
+    height: 46px;
+    padding: 0 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    background: #ffffff;
+    color: #64748b !important;
     font-size: 12px;
+    font-weight: 650;
     text-decoration: none !important;
     white-space: nowrap;
+    transition: all .2s ease;
+}
+
+.saf-fav-page a.saf-fav-reset:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: #334155 !important;
 }
 
 .saf-fav-search-info {
-    padding: 12px 25px;
-    color: #94a3b8;
+    padding: 13px 26px;
+    color: #64748b;
     font-size: 12px;
-    border-bottom: 1px solid #2b3b52;
+    border-bottom: 1px solid #f1eef8;
+    background: #faf9ff;
 }
 
 .saf-fav-search-info strong {
-    color: #f8fafc;
+    color: #7c3aed;
 }
 
 /* LIST */
@@ -315,7 +362,7 @@
     display: flex;
     flex-direction: column;
     gap: 15px;
-    padding: 20px;
+    padding: 21px;
 }
 
 .saf-fav-item {
@@ -325,21 +372,23 @@
     align-items: center;
     min-width: 0;
     padding: 19px;
-    border: 1px solid #2b3b52;
-    border-radius: 14px;
-    background: #0f172a;
-    transition: background .2s, border-color .2s;
+    border: 1px solid #e9e5f5;
+    border-radius: 15px;
+    background: #ffffff;
+    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
 }
 
 .saf-fav-item:hover {
-    background: #142138;
-    border-color: #41637e;
+    border-color: #c4b5fd;
+    box-shadow: 0 7px 20px rgba(91, 70, 140, .07);
+    transform: translateY(-2px);
 }
 
 /* COVER */
 .saf-fav-book-cover {
     width: 90px;
     height: 126px;
+    flex-shrink: 0;
 }
 
 .saf-fav-book-cover img {
@@ -347,8 +396,9 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border: 1px solid #334155;
-    border-radius: 9px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(30, 41, 59, .08);
 }
 
 .saf-fav-no-cover {
@@ -357,10 +407,10 @@
     justify-content: center;
     width: 100%;
     height: 100%;
-    border: 1px dashed #334155;
-    border-radius: 9px;
-    background: #1e293b;
-    color: #64748b;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #94a3b8;
     font-size: 27px;
 }
 
@@ -373,14 +423,14 @@
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 9px;
     margin-bottom: 9px;
 }
 
 .saf-fav-book-id {
-    color: #64748b;
+    color: #94a3b8;
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 750;
     letter-spacing: .7px;
 }
 
@@ -389,19 +439,19 @@
     align-items: center;
     gap: 6px;
     padding: 5px 9px;
-    border-radius: 6px;
-    background: #153b51;
-    color: #7dd3fc;
+    border-radius: 7px;
+    background: #f3e8ff;
+    color: #7c3aed;
     font-size: 10px;
-    font-weight: 650;
+    font-weight: 700;
 }
 
 .saf-fav-book-body h3 {
     margin: 0 0 10px;
-    color: #f8fafc;
-    font-size: 18px;
-    font-weight: 750;
-    line-height: 1.4;
+    color: #1e293b;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.45;
     overflow-wrap: anywhere;
 }
 
@@ -417,13 +467,13 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: #94a3b8;
-    font-size: 12px;
+    color: #64748b;
+    font-size: 11px;
     line-height: 1.5;
 }
 
 .saf-fav-book-meta i {
-    color: #7dd3fc;
+    color: #8b5cf6;
 }
 
 /* INFORMASI USER */
@@ -433,24 +483,25 @@
     flex-wrap: wrap;
     gap: 11px;
     padding-top: 13px;
-    border-top: 1px solid #29374e;
+    border-top: 1px solid #f1eef8;
 }
 
 .saf-fav-user-line img,
 .saf-fav-user-placeholder {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     flex-shrink: 0;
     border-radius: 50%;
     object-fit: cover;
+    border: 1px solid #e9e5f5;
 }
 
 .saf-fav-user-placeholder {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #24354b;
-    color: #7dd3fc;
+    background: #ede9fe;
+    color: #8b5cf6;
 }
 
 .saf-fav-user-line > div:nth-child(2) {
@@ -459,15 +510,16 @@
 
 .saf-fav-user-line strong {
     display: block;
-    color: #e2e8f0;
+    color: #334155;
     font-size: 12px;
+    font-weight: 750;
     line-height: 1.5;
 }
 
 .saf-fav-user-line small {
     display: block;
-    color: #64748b;
-    font-size: 11px;
+    color: #94a3b8;
+    font-size: 10px;
     line-height: 1.5;
     overflow-wrap: anywhere;
 }
@@ -476,13 +528,14 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 6px 9px;
+    padding: 6px 10px;
     margin-left: auto;
-    border-radius: 7px;
-    background: #392534;
-    color: #fda4af;
+    border: 1px solid #fbcfe8;
+    border-radius: 8px;
+    background: #fdf2f8;
+    color: #db2777;
     font-size: 10px;
-    font-weight: 650;
+    font-weight: 750;
     white-space: nowrap;
 }
 
@@ -504,24 +557,27 @@
     min-height: 42px !important;
     margin: 0 !important;
     padding: 10px 12px !important;
-    border-radius: 9px !important;
-    font-size: 12px !important;
-    font-weight: 700 !important;
+    border-radius: 10px !important;
+    font-size: 11px !important;
+    font-weight: 750 !important;
     font-family: inherit !important;
     line-height: 1.4 !important;
     text-decoration: none !important;
     cursor: pointer;
     box-shadow: none !important;
+    transition: all .2s ease;
 }
 
 .saf-fav-page a.saf-fav-action-detail {
-    background: #153b51 !important;
-    border: 1px solid #28546b !important;
-    color: #7dd3fc !important;
+    background: #f3e8ff !important;
+    border: 1px solid #ddd6fe !important;
+    color: #7c3aed !important;
 }
 
 .saf-fav-page a.saf-fav-action-detail:hover {
-    background: #1c4b65 !important;
+    background: #ede9fe !important;
+    border-color: #c4b5fd !important;
+    transform: translateY(-1px);
 }
 
 .saf-fav-page .saf-fav-item-actions form {
@@ -535,18 +591,19 @@
 }
 
 .saf-fav-page button.saf-fav-action-delete {
-    background: #44232f !important;
-    border: 1px solid #683745 !important;
-    color: #fda4af !important;
+    background: #fff1f2 !important;
+    border: 1px solid #fecdd3 !important;
+    color: #e11d48 !important;
 }
 
 .saf-fav-page button.saf-fav-action-delete:hover {
-    background: #5d2d3b !important;
+    background: #ffe4e6 !important;
+    border-color: #fda4af !important;
 }
 
 /* POPULAR */
 .saf-fav-popular {
-    margin-top: 30px;
+    margin-top: 31px;
 }
 
 .saf-fav-popular-heading {
@@ -559,19 +616,20 @@
 
 .saf-fav-popular-heading h2 {
     margin: 0 0 7px;
-    color: #f8fafc;
+    color: #1e293b;
     font-size: 19px;
+    font-weight: 800;
     line-height: 1.4;
 }
 
 .saf-fav-popular-heading h2 i {
-    color: #fb923c;
+    color: #f97316;
     margin-right: 8px;
 }
 
 .saf-fav-popular-heading p {
     margin: 0;
-    color: #94a3b8;
+    color: #64748b;
     font-size: 12px;
 }
 
@@ -580,18 +638,19 @@
     align-items: center;
     gap: 7px;
     padding: 8px 12px;
-    border-radius: 8px;
-    background: #3b2f1a;
-    color: #facc15;
+    border: 1px solid #fde68a;
+    border-radius: 9px;
+    background: #fffbeb;
+    color: #b45309;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 800;
     white-space: nowrap;
 }
 
 .saf-fav-popular-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 15px;
+    gap: 16px;
 }
 
 .saf-fav-popular-card {
@@ -600,10 +659,18 @@
     align-items: center;
     gap: 15px;
     min-width: 0;
-    padding: 18px;
-    background: #162033;
-    border: 1px solid #2b3b52;
-    border-radius: 14px;
+    padding: 19px;
+    background: #ffffff;
+    border: 1px solid #e9e5f5;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(30, 41, 59, .035);
+    transition: all .2s ease;
+}
+
+.saf-fav-popular-card:hover {
+    border-color: #c4b5fd;
+    box-shadow: 0 8px 20px rgba(91, 70, 140, .07);
+    transform: translateY(-2px);
 }
 
 .saf-fav-popular-card > img,
@@ -612,23 +679,32 @@
     height: 86px;
     flex-shrink: 0;
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: 9px;
+    border: 1px solid #e2e8f0;
 }
 
 .saf-fav-popular-no-cover {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #24354b;
-    color: #64748b;
+    background: #f8fafc;
+    color: #94a3b8;
 }
 
 .saf-fav-rank {
     position: absolute;
-    top: 10px;
-    right: 12px;
-    color: #facc15;
-    font-size: 12px;
+    top: 11px;
+    right: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 27px;
+    height: 25px;
+    padding: 0 6px;
+    border-radius: 7px;
+    background: #fffbeb;
+    color: #b45309;
+    font-size: 11px;
     font-weight: 800;
 }
 
@@ -639,15 +715,16 @@
 
 .saf-fav-popular-info h3 {
     margin: 0 0 7px;
-    color: #f8fafc;
+    color: #1e293b;
     font-size: 13px;
+    font-weight: 800;
     line-height: 1.5;
     overflow-wrap: anywhere;
 }
 
 .saf-fav-popular-info p {
     margin: 0 0 10px;
-    color: #94a3b8;
+    color: #64748b;
     font-size: 11px;
 }
 
@@ -655,53 +732,48 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    color: #fda4af;
+    color: #db2777;
     font-size: 12px;
+    font-weight: 750;
 }
 
-/* LAINNYA */
-.saf-fav-alert {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 14px 17px;
-    margin-bottom: 20px;
-    border-radius: 10px;
-    background: #123c30;
-    color: #a7f3d0;
-    font-size: 13px;
-}
-
-.saf-fav-alert.error {
-    background: #44232f;
-    color: #fda4af;
-}
-
+/* EMPTY STATE */
 .saf-fav-empty {
-    padding: 55px 20px;
+    padding: 58px 20px;
     text-align: center;
 }
 
 .saf-fav-empty > i {
-    color: #64748b;
-    font-size: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    border-radius: 20px;
+    background: #f3e8ff;
+    color: #a78bfa;
+    font-size: 27px;
 }
 
 .saf-fav-empty h3 {
-    margin: 13px 0 8px;
-    color: #f8fafc;
+    margin: 15px 0 8px;
+    color: #334155;
     font-size: 17px;
+    font-weight: 800;
 }
 
 .saf-fav-empty p {
     margin: 0;
     color: #94a3b8;
     font-size: 12px;
+    line-height: 1.7;
 }
 
+/* PAGINATION */
 .saf-fav-pagination {
     padding: 18px 22px;
-    border-top: 1px solid #2b3b52;
+    border-top: 1px solid #f1eef8;
+    background: #ffffff;
 }
 
 /* RESPONSIVE */
@@ -728,6 +800,7 @@
 @media (max-width: 750px) {
     .saf-fav-stats {
         grid-template-columns: 1fr;
+        gap: 12px;
     }
 
     .saf-fav-header-icon {
@@ -735,7 +808,11 @@
     }
 
     .saf-fav-page {
-        padding: 18px 12px 40px;
+        padding: 19px 13px 40px;
+    }
+
+    .saf-fav-header h1 {
+        font-size: 25px;
     }
 
     .saf-fav-panel-heading {
@@ -749,12 +826,21 @@
         padding: 16px !important;
     }
 
-    .saf-fav-search-field {
-        flex-basis: 100% !important;
+    .saf-fav-page .saf-fav-search-field {
+        flex-basis: 100%;
+    }
+
+    .saf-fav-page button.saf-fav-search-button {
+        flex: 1;
     }
 
     .saf-fav-list {
         padding: 12px;
+    }
+
+    .saf-fav-popular-heading {
+        align-items: flex-start;
+        flex-direction: column;
     }
 }
 
@@ -762,7 +848,7 @@
     .saf-fav-item {
         grid-template-columns: 70px minmax(0, 1fr);
         gap: 13px;
-        padding: 14px;
+        padding: 13px;
     }
 
     .saf-fav-book-cover {
@@ -771,14 +857,39 @@
     }
 
     .saf-fav-book-body h3 {
-        font-size: 15px;
+        font-size: 14px;
+    }
+
+    .saf-fav-book-meta {
+        gap: 7px 12px;
     }
 
     .saf-fav-user-tag {
         margin-left: 0;
     }
 
+    .saf-fav-item-actions {
+        flex-direction: column;
+    }
+
+    .saf-fav-item-actions > a,
+    .saf-fav-item-actions > form {
+        width: 100%;
+    }
+
+    .saf-fav-popular-card {
+        padding: 14px;
+    }
+
     .saf-fav-header h1 {
-        font-size: 24px;
+        font-size: 23px;
+    }
+
+    .saf-fav-stat {
+        padding: 17px;
+    }
+
+    .saf-fav-panel-heading h2 {
+        font-size: 17px;
     }
 }

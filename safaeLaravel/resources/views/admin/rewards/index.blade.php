@@ -17,7 +17,7 @@
             <i class="fa-solid fa-coins"></i>
         </div>
     </div>
-
+ 
     @foreach(['success', 'error', 'info'] as $kind)
         @if(session($kind))
             <div class="ar-alert {{ $kind }}">

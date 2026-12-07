@@ -20,16 +20,18 @@ class KelolaRiwayatBacaController extends Controller
     }
 
     public function create()
-    {
-        $users = User::all();
-        $books = Book::all();
+{
+    $users = User::where('role', 'user')
+        ->orderBy('nama_depan', 'asc')
+        ->get();
 
-        return view('admin.readinghistories.create', [
-            'users' => $users,
-            'books' => $books,
-        ]);
-    }
+    $books = Book::orderBy('title', 'asc')->get();
 
+    return view('admin.readinghistories.create', [
+        'users' => $users,
+        'books' => $books,
+    ]);
+}
     // store itu nyimpen data baru setelah create kelola history
     public function store(Request $request) //dia make request $request karena ngambil data dari form
     {
@@ -62,18 +64,16 @@ class KelolaRiwayatBacaController extends Controller
     }
 
     public function edit($id)
-    {
-        $history = ReadingHistory::findOrFail($id);
-        $users = User::all();
-        $books = Book::all();
+{
+    $history = ReadingHistory::with(['user', 'book'])->findOrFail($id);
 
-        return view('admin.readinghistories.edit', [
-            'history' => $history,
-            'users' => $users,
-            'books' => $books,
-        ]);
-    }
+    $books = Book::all();
 
+    return view('admin.readinghistories.edit', [
+        'history' => $history,
+        'books' => $books,
+    ]);
+}
     public function update(Request $request, $id)
     {
         $request->validate([

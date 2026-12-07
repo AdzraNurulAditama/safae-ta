@@ -1,7 +1,7 @@
 
 @extends('layouts.layoutsAdmin')
 
-@section('title', 'Kelola Buku Premium')
+@section('title', 'Kelola Buku Premium - Safae')
 
 @section('content')
 
@@ -14,58 +14,45 @@
     <div class="ap-header">
         <div>
             <span class="ap-eyebrow">
-                <i class="fa-solid fa-crown"></i> SAFAE ADMIN
+                <i class="fas fa-crown"></i>
+                SAFAE ADMIN
             </span>
-            <h1>Kelola <span>Buku Premium</span></h1>
-            <p>Kelola koleksi buku premium yang telah disetujui.</p>
+
+            <h1>Kelola Buku <span>Premium</span></h1>
+            <p>Kelola buku yang memiliki akses premium di platform Safae.</p>
         </div>
-
-        <a href="{{ route('premium.index') }}" class="ap-header-link">
-            <i class="fa-solid fa-clipboard-list"></i>
-            Lihat Pengajuan
-        </a>
     </div>
-
-    {{-- ALERT --}}
-    @foreach(['success', 'error', 'info'] as $type)
-        @if(session($type))
-            <div class="ap-alert {{ $type }}">
-                <i class="fa-solid fa-circle-info"></i>
-                {{ session($type) }}
-            </div>
-        @endif
-    @endforeach
 
     {{-- STATISTIK --}}
     <div class="ap-stats">
 
         <div class="ap-stat">
             <div class="ap-stat-icon purple">
-                <i class="fa-solid fa-crown"></i>
+                <i class="fas fa-book"></i>
             </div>
             <div>
-                <strong>{{ number_format($totalPremium) }}</strong>
-                <span>Buku Premium</span>
+                <strong>{{ $totalPremium ?? 0 }}</strong>
+                <span>Total Buku Premium</span>
             </div>
         </div>
 
         <div class="ap-stat">
             <div class="ap-stat-icon blue">
-                <i class="fa-solid fa-book-open"></i>
+                <i class="fas fa-book-open"></i>
             </div>
             <div>
-                <strong>{{ number_format($totalRegular) }}</strong>
-                <span>Buku Reguler</span>
+                <strong>{{ $totalChapters ?? 0 }}</strong>
+                <span>Total Bab</span>
             </div>
         </div>
 
         <div class="ap-stat">
             <div class="ap-stat-icon yellow">
-                <i class="fa-solid fa-hourglass-half"></i>
+                <i class="fas fa-crown"></i>
             </div>
             <div>
-                <strong>{{ number_format($totalPending) }}</strong>
-                <span>Menunggu Persetujuan</span>
+                <strong>{{ $books->total() }}</strong>
+                <span>Data Buku</span>
             </div>
         </div>
 
@@ -77,134 +64,131 @@
         <div class="ap-panel-header">
             <div>
                 <h2>
-                    <i class="fa-solid fa-layer-group"></i>
+                    <i class="fas fa-book-open"></i>
                     Daftar Buku Premium
                 </h2>
-                <p>Cari berdasarkan judul buku atau nama penulis.</p>
+                <p>Daftar karya yang telah mendapatkan status premium.</p>
             </div>
 
-            <span class="ap-count">{{ $books->total() }} Buku</span>
+            <span class="ap-count">
+                {{ $books->total() }} Buku
+            </span>
         </div>
 
         {{-- PENCARIAN --}}
-        <form method="GET"
-            action="{{ route('premium.books') }}"
-            class="ap-filter">
+        <div class="ap-filter">
 
-            <div class="ap-search">
-                <i class="fa-solid fa-magnifying-glass"></i>
+            <form action="{{ url()->current() }}" method="GET" class="ap-search">
+                <i class="fas fa-search"></i>
 
                 <input
                     type="text"
                     name="search"
+                    placeholder="Cari judul atau penulis buku..."
                     value="{{ request('search') }}"
-                    placeholder="Cari judul buku atau penulis..."
                 >
-            </div>
 
-            <button type="submit" class="ap-btn primary">
-                <i class="fa-solid fa-search"></i> Cari
-            </button>
+                <button type="submit" class="ap-btn primary">
+                    Cari
+                </button>
+            </form>
 
-            @if(request('search'))
-                <a href="{{ route('premium.books') }}" class="ap-btn secondary">
-                    <i class="fa-solid fa-rotate-left"></i> Reset
-                </a>
-            @endif
-
-        </form>
+        </div>
 
         {{-- DAFTAR BUKU --}}
         <div class="ap-book-grid">
 
-            @forelse($books as $book)
+            @forelse ($books as $book)
 
                 @php
-                    $cover = $book->image_path
-                        ? preg_replace('#^(public/|storage/)+#', '', $book->image_path)
-                        : null;
+                    $coverPath = $book->image_path ?? $book->cover_image ?? null;
 
-                    $sortedChapters = $book->chapters
-                        ->sortBy('chapter_number')
-                        ->values();
+                    if ($coverPath) {
+                        $coverPath = ltrim($coverPath, '/');
+
+                        if (
+                            str_starts_with($coverPath, 'storage/') ||
+                            str_starts_with($coverPath, 'images/')
+                        ) {
+                            $coverUrl = asset($coverPath);
+                        } else {
+                            $coverUrl = asset('storage/' . $coverPath);
+                        }
+                    } else {
+                        $coverUrl = asset('images/default-book.png');
+                    }
+
+                    $chapters = $book->chapters->sortBy('chapter_number')->values();
                 @endphp
 
                 <div class="ap-book-card">
 
-                    {{-- INFORMASI CARD --}}
+                    {{-- INFORMASI UTAMA BUKU --}}
                     <div class="ap-book-main">
 
                         <div class="ap-cover">
-                            @if($cover)
-                                <img
-                                    src="{{ asset('storage/'.$cover) }}"
-                                    alt="Cover {{ $book->title }}"
-                                >
-                            @else
-                                <div class="ap-cover-empty">
-                                    <i class="fa-solid fa-book-open"></i>
-                                </div>
-                            @endif
+                            <img
+                                src="{{ $coverUrl }}"
+                                alt="{{ $book->title }}"
+                                onerror="this.onerror=null; this.src='{{ asset('images/default-book.png') }}';"
+                            >
                         </div>
 
                         <div class="ap-book-info">
 
                             <span class="ap-premium-badge">
-                                <i class="fa-solid fa-crown"></i> PREMIUM
+                                <i class="fas fa-crown"></i>
+                                PREMIUM
                             </span>
 
                             <h3>{{ $book->title }}</h3>
 
                             <p>
-                                <i class="fa-solid fa-user-pen"></i>
-                                {{ $book->author ?: ($book->user?->username ?? 'Penulis Safae') }}
-                            </p>
-
-                            <p>
-                                <i class="fa-solid fa-tag"></i>
-                                {{ $book->genre ?? 'Tanpa Genre' }}
+                                <i class="fas fa-user-edit"></i>
+                                {{ $book->user->name ?? $book->author ?? 'Penulis tidak diketahui' }}
                             </p>
 
                         </div>
+
                     </div>
 
-                    {{-- META BUKU --}}
+                    {{-- INFORMASI BUKU --}}
                     <div class="ap-book-meta">
 
                         <span>
-                            <i class="fa-solid fa-list"></i>
-                            {{ $book->published_chapters_count }} Bab Terbit
+                            <i class="fas fa-book-open"></i>
+                            {{ $book->chapters_count ?? $chapters->count() }} Bab
                         </span>
 
                         <span>
-                            <i class="fa-solid fa-eye"></i>
-                            {{ number_format($book->reader_count ?? 0) }} Pembaca
+                            <i class="fas fa-eye"></i>
+                            {{ $book->reader_count ?? 0 }} Pembaca
                         </span>
 
                     </div>
 
-                    {{-- TOMBOL --}}
+                    {{-- TOMBOL AKSI --}}
                     <div class="ap-book-actions">
 
                         <button
                             type="button"
-                            class="ap-btn secondary"
+                            class="ap-btn primary"
                             onclick="apOpenDetail('ap-detail-{{ $book->id }}')"
                         >
-                            <i class="fa-solid fa-circle-info"></i>
+                            <i class="fas fa-eye"></i>
                             Detail
                         </button>
 
                         <form
                             action="{{ route('admin.premium.destroy', $book->id) }}"
                             method="POST"
-                            onsubmit="return confirm('Cabut status premium buku ini? Buku tidak akan dihapus.')"
+                            onsubmit="return confirm('Apakah kamu yakin ingin mencabut status premium buku ini?')"
                         >
                             @csrf
                             @method('DELETE')
 
                             <button type="submit" class="ap-btn danger">
-                                <i class="fa-solid fa-crown"></i>
+                                <i class="fas fa-crown"></i>
                                 Cabut Premium
                             </button>
                         </form>
@@ -213,22 +197,22 @@
 
                 </div>
 
-                {{-- ======================================
-                     MODAL DETAIL BUKU PREMIUM
-                ====================================== --}}
+                {{-- MODAL DETAIL BUKU --}}
                 <dialog id="ap-detail-{{ $book->id }}" class="ap-dialog">
 
                     <div class="ap-detail-wrapper">
 
-                        {{-- HEADER MODAL --}}
+                        {{-- HEADER DETAIL --}}
                         <div class="ap-detail-header">
 
                             <div>
                                 <span class="ap-detail-eyebrow">
-                                    SAFAE ADMIN
+                                    INFORMASI BUKU
                                 </span>
 
                                 <h2>Detail Buku Premium</h2>
+
+                                <p>Informasi lengkap mengenai karya penulis.</p>
                             </div>
 
                             <button
@@ -236,7 +220,7 @@
                                 class="ap-close-btn"
                                 onclick="apCloseDetail('ap-detail-{{ $book->id }}')"
                             >
-                                <i class="fa-solid fa-xmark"></i>
+                                <i class="fas fa-times"></i>
                             </button>
 
                         </div>
@@ -245,67 +229,52 @@
                         <div class="ap-detail-book">
 
                             <div class="ap-detail-cover">
-
-                                @if($cover)
-                                    <img
-                                        src="{{ asset('storage/'.$cover) }}"
-                                        alt="{{ $book->title }}"
-                                    >
-                                @else
-                                    <div class="ap-detail-cover-empty">
-                                        <i class="fa-solid fa-book-open"></i>
-                                    </div>
-                                @endif
-
+                                <img
+                                    src="{{ $coverUrl }}"
+                                    alt="{{ $book->title }}"
+                                    onerror="this.onerror=null; this.src='{{ asset('images/default-book.png') }}';"
+                                >
                             </div>
 
                             <div class="ap-detail-information">
 
+                                <span class="ap-detail-eyebrow">
+                                    <i class="fas fa-crown"></i>
+                                    BUKU PREMIUM
+                                </span>
+
                                 <h3>{{ $book->title }}</h3>
 
                                 <p class="ap-detail-author">
-                                    <i class="fa-solid fa-user-pen"></i>
-                                    {{ $book->author ?: ($book->user?->username ?? 'Penulis Safae') }}
+                                    <i class="fas fa-user-edit"></i>
+                                    {{ $book->user->name ?? $book->author ?? 'Penulis tidak diketahui' }}
                                 </p>
 
                                 <div class="ap-detail-tags">
-
                                     <span>
-                                        {{ $book->genre ?? 'Tanpa Genre' }}
+                                        {{ $book->genre ?? 'Tidak ada genre' }}
                                     </span>
 
                                     <span>
                                         {{ $book->year ?? 'Tahun tidak tersedia' }}
                                     </span>
 
-                                    <span class="premium">
-                                        <i class="fa-solid fa-crown"></i>
+                                    <span>
+                                        <i class="fas fa-crown"></i>
                                         Premium
                                     </span>
-
                                 </div>
 
                                 <div class="ap-detail-stats">
 
                                     <div>
-                                        <strong>
-                                            {{ $book->published_chapters_count }}
-                                        </strong>
-                                        <span>Bab Terbit</span>
+                                        <strong>{{ $chapters->count() }}</strong>
+                                        <small>Total Bab</small>
                                     </div>
 
                                     <div>
-                                        <strong>
-                                            {{ $sortedChapters->count() }}
-                                        </strong>
-                                        <span>Total Bab</span>
-                                    </div>
-
-                                    <div>
-                                        <strong>
-                                            {{ number_format($book->reader_count ?? 0) }}
-                                        </strong>
-                                        <span>Pembaca</span>
+                                        <strong>{{ $book->reader_count ?? 0 }}</strong>
+                                        <small>Pembaca</small>
                                     </div>
 
                                 </div>
@@ -314,13 +283,16 @@
 
                         </div>
 
-                        {{-- DESKRIPSI --}}
+                        {{-- SINOPSIS --}}
                         <div class="ap-detail-description">
 
-                            <h4>Deskripsi Buku</h4>
+                            <h3>
+                                <i class="fas fa-align-left"></i>
+                                Sinopsis Buku
+                            </h3>
 
                             <p>
-                                {{ $book->description ?: 'Belum ada deskripsi buku.' }}
+                                {{ $book->description ?: 'Belum ada sinopsis untuk buku ini.' }}
                             </p>
 
                         </div>
@@ -331,23 +303,27 @@
                             <div class="ap-chapter-heading">
 
                                 <div>
-                                    <h3>Daftar Bab</h3>
+                                    <h3>
+                                        <i class="fas fa-list"></i>
+                                        Daftar Bab
+                                    </h3>
+
                                     <p>
-                                        Lihat daftar dan isi setiap bab buku.
+                                        Daftar seluruh bab yang terdapat dalam buku ini.
                                     </p>
                                 </div>
 
                                 <span class="ap-chapter-total">
-                                    {{ $sortedChapters->count() }} Bab
+                                    {{ $chapters->count() }} Bab
                                 </span>
 
                             </div>
 
-                            @if($sortedChapters->count() > 0)
+                            @if ($chapters->count() > 0)
 
                                 <div class="ap-chapter-list">
 
-                                    @foreach($sortedChapters as $index => $chapter)
+                                    @foreach ($chapters as $index => $chapter)
 
                                         <div class="ap-chapter-item">
 
@@ -363,25 +339,35 @@
 
                                                 <div class="ap-chapter-meta">
 
-                                                    @if($chapter->status === 'published')
+                                                    @if (($chapter->status ?? '') === 'published')
+
                                                         <span class="ap-status published">
+                                                            <i class="fas fa-check-circle"></i>
                                                             Terbit
                                                         </span>
+
                                                     @else
+
                                                         <span class="ap-status draft">
+                                                            <i class="fas fa-edit"></i>
                                                             Draft
                                                         </span>
+
                                                     @endif
 
-                                                    @if($chapter->is_premium)
+                                                    @if ($chapter->is_premium)
+
                                                         <span class="ap-status premium">
-                                                            <i class="fa-solid fa-crown"></i>
+                                                            <i class="fas fa-crown"></i>
                                                             Premium
                                                         </span>
+
                                                     @else
+
                                                         <span class="ap-status regular">
                                                             Gratis
                                                         </span>
+
                                                     @endif
 
                                                 </div>
@@ -391,9 +377,12 @@
                                             <button
                                                 type="button"
                                                 class="ap-read-btn"
-                                                onclick="apReadChapter('ap-reader-{{ $book->id }}', {{ $index }})"
+                                                onclick="apReadChapter(
+                                                    'ap-reader-{{ $book->id }}',
+                                                    {{ $index }}
+                                                )"
                                             >
-                                                <i class="fa-solid fa-book-open"></i>
+                                                <i class="fas fa-book-open"></i>
                                                 Baca
                                             </button>
 
@@ -405,8 +394,8 @@
 
                             @else
 
-                                <div class="ap-chapter-empty">
-                                    <i class="fa-solid fa-book-open"></i>
+                                <div class="ap-detail-empty-chapter">
+                                    <i class="fas fa-book-open"></i>
                                     <p>Belum ada bab pada buku ini.</p>
                                 </div>
 
@@ -415,7 +404,7 @@
                         </div>
 
                         {{-- AREA MEMBACA BAB --}}
-                        @if($sortedChapters->count() > 0)
+                        @if ($chapters->count() > 0)
 
                             <div
                                 class="ap-reader-section"
@@ -426,9 +415,7 @@
                                 <div class="ap-reader-header">
 
                                     <div>
-                                        <span class="ap-detail-eyebrow">
-                                            ISI KARYA
-                                        </span>
+                                        <span>ISI KARYA</span>
 
                                         <h3 id="ap-reader-title-{{ $book->id }}">
                                             Isi Bab
@@ -437,26 +424,26 @@
 
                                     <button
                                         type="button"
-                                        class="ap-reader-close"
                                         onclick="apCloseReader('ap-reader-{{ $book->id }}')"
                                     >
-                                        <i class="fa-solid fa-xmark"></i>
+                                        <i class="fas fa-times"></i>
                                         Tutup Bacaan
                                     </button>
 
                                 </div>
 
                                 <div class="ap-reader-book-info">
-                                    {{ $book->title }}
+                                    <span>{{ $book->title }}</span>
                                 </div>
 
                                 <div class="ap-reader-divider"></div>
 
-                                @foreach($sortedChapters as $index => $chapter)
+                                @foreach ($chapters as $index => $chapter)
 
                                     <div
                                         class="ap-reader-content"
                                         data-index="{{ $index }}"
+                                        data-title="{{ $chapter->title ?? 'Bab ' . ($index + 1) }}"
                                         style="display: none;"
                                     >
 
@@ -476,12 +463,12 @@
                                         class="ap-prev-chapter"
                                         onclick="apNavigateChapter('ap-reader-{{ $book->id }}', -1)"
                                     >
-                                        <i class="fa-solid fa-arrow-left"></i>
+                                        <i class="fas fa-arrow-left"></i>
                                         Bab Sebelumnya
                                     </button>
 
                                     <span id="ap-reader-counter-{{ $book->id }}">
-                                        Bab 1
+                                        Bab 1 dari {{ $chapters->count() }}
                                     </span>
 
                                     <button
@@ -490,7 +477,7 @@
                                         onclick="apNavigateChapter('ap-reader-{{ $book->id }}', 1)"
                                     >
                                         Bab Selanjutnya
-                                        <i class="fa-solid fa-arrow-right"></i>
+                                        <i class="fas fa-arrow-right"></i>
                                     </button>
 
                                 </div>
@@ -499,13 +486,19 @@
 
                         @endif
 
-                        {{-- FOOTER MODAL --}}
+                        {{-- FOOTER --}}
                         <div class="ap-detail-footer">
+
+                            <span>
+                                <i class="fas fa-info-circle"></i>
+                                Informasi karya pada platform Safae
+                            </span>
 
                             <button
                                 type="button"
                                 onclick="apCloseDetail('ap-detail-{{ $book->id }}')"
                             >
+                                <i class="fas fa-times"></i>
                                 Tutup Detail
                             </button>
 
@@ -518,10 +511,12 @@
             @empty
 
                 <div class="ap-empty">
-                    <i class="fa-solid fa-book-open"></i>
-                    <h3>Tidak Ada Buku Premium</h3>
+                    <i class="fas fa-book-open"></i>
+
+                    <h3>Belum Ada Buku Premium</h3>
+
                     <p>
-                        Belum ada buku yang sesuai dengan pencarian.
+                        Buku yang sudah disetujui sebagai premium akan muncul di sini.
                     </p>
                 </div>
 
@@ -530,9 +525,9 @@
         </div>
 
         {{-- PAGINATION --}}
-        @if($books->hasPages())
+        @if ($books->hasPages())
             <div class="ap-pagination">
-                {{ $books->links() }}
+                {{ $books->withQueryString()->links() }}
             </div>
         @endif
 
@@ -540,12 +535,8 @@
 
 </div>
 
-{{-- ======================================
-     JAVASCRIPT MODAL DAN BACA BAB
-====================================== --}}
+{{-- JAVASCRIPT --}}
 <script>
-
-    // Membuka modal detail buku
     function apOpenDetail(id) {
         const dialog = document.getElementById(id);
 
@@ -554,7 +545,6 @@
         }
     }
 
-    // Menutup modal detail buku
     function apCloseDetail(id) {
         const dialog = document.getElementById(id);
 
@@ -563,41 +553,35 @@
         }
     }
 
-    // Membaca bab yang dipilih
     function apReadChapter(readerId, index) {
-
         const reader = document.getElementById(readerId);
 
         if (!reader) return;
 
         const chapters = reader.querySelectorAll('.ap-reader-content');
 
-        chapters.forEach(chapter => {
+        chapters.forEach((chapter) => {
             chapter.style.display = 'none';
         });
 
         if (!chapters[index]) return;
 
-        chapters[index].style.display = 'block';
+        const selectedChapter = chapters[index];
+
+        selectedChapter.style.display = 'block';
         reader.style.display = 'block';
 
         const bookId = readerId.replace('ap-reader-', '');
 
-        const titleElement = document.getElementById(
-            'ap-reader-title-' + bookId
-        );
-
-        const counterElement = document.getElementById(
-            'ap-reader-counter-' + bookId
-        );
+        const titleElement = document.getElementById('ap-reader-title-' + bookId);
+        const counterElement = document.getElementById('ap-reader-counter-' + bookId);
 
         if (titleElement) {
-            titleElement.textContent = 'Bab ' + (index + 1);
+            titleElement.textContent = selectedChapter.dataset.title || 'Bab ' + (index + 1);
         }
 
         if (counterElement) {
-            counterElement.textContent =
-                'Bab ' + (index + 1) + ' dari ' + chapters.length;
+            counterElement.textContent = 'Bab ' + (index + 1) + ' dari ' + chapters.length;
         }
 
         apUpdateNavigation(reader, index);
@@ -608,9 +592,7 @@
         });
     }
 
-    // Navigasi bab sebelumnya dan selanjutnya
     function apNavigateChapter(readerId, direction) {
-
         const reader = document.getElementById(readerId);
 
         if (!reader) return;
@@ -634,9 +616,7 @@
         apReadChapter(readerId, nextIndex);
     }
 
-    // Mengatur tombol navigasi bab
     function apUpdateNavigation(reader, index) {
-
         const chapters = reader.querySelectorAll('.ap-reader-content');
 
         const previousButton = reader.querySelector('.ap-prev-chapter');
@@ -651,9 +631,7 @@
         }
     }
 
-    // Menutup area membaca
     function apCloseReader(readerId) {
-
         const reader = document.getElementById(readerId);
 
         if (reader) {
@@ -661,38 +639,14 @@
         }
     }
 
-    // Menutup modal jika klik bagian luar modal
-    document.querySelectorAll('.ap-dialog').forEach(dialog => {
-
+    // Tutup modal ketika area luar modal diklik
+    document.querySelectorAll('.ap-dialog').forEach((dialog) => {
         dialog.addEventListener('click', function(event) {
-
             if (event.target === dialog) {
                 dialog.close();
             }
-
         });
-
     });
-
-    // Reset area membaca ketika modal ditutup
-    document.querySelectorAll('.ap-dialog').forEach(dialog => {
-
-        dialog.addEventListener('close', function() {
-
-            const reader = dialog.querySelector('.ap-reader-section');
-
-            if (reader) {
-                reader.style.display = 'none';
-
-                reader.querySelectorAll('.ap-reader-content').forEach(chapter => {
-                    chapter.style.display = 'none';
-                });
-            }
-
-        });
-
-    });
-
 </script>
 
 @endsection

@@ -1,3 +1,4 @@
+
 @extends('layouts.layoutsAdmin')
 
 @section('title', 'Detail Buku - ' . $book->title)
@@ -464,9 +465,16 @@
     <div class="book-header-profile">
         <div class="book-profile-cover">
             @if ($book->image_path)
-                <img src="{{ asset($book->image_path) }}"
-                     alt="{{ $book->title }}"
-                     onerror="this.src='{{ asset('images/default-book.png') }}'">
+                @php
+                    $coverPath = ltrim(str_replace('storage/', '', $book->image_path), '/');
+                    $coverUrl = asset('storage/' . $coverPath);
+                @endphp
+
+                <img
+                    src="{{ $coverUrl }}"
+                    alt="{{ $book->title }}"
+                    onerror="this.onerror=null; this.src='{{ asset('images/default-book.png') }}';"
+                >
             @else
                 <div class="no-cover">
                     <i class="fas fa-image fa-2x"></i>

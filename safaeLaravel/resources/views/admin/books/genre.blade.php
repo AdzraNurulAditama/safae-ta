@@ -1,3 +1,4 @@
+
 @extends('layouts.layoutsAdmin')
 
 @section('content')
@@ -467,8 +468,11 @@
 
                             <div class="genre-book-cover">
                                 @if($book->image_path)
-                                    <img src="{{ $book->image_path }}"
-                                         alt="{{ $book->title }}">
+                                    <img
+                                        src="{{ asset('storage/' . ltrim(str_replace('storage/', '', $book->image_path), '/')) }}"
+                                        alt="{{ $book->title }}"
+                                        onerror="this.onerror=null; this.src='{{ asset('images/default-book.png') }}';"
+                                    >
                                 @else
                                     <i class="fa-solid fa-book-open no-cover"></i>
                                 @endif
@@ -570,8 +574,11 @@
 
                             <div class="genre-book-cover">
                                 @if($book->image_path)
-                                    <img src="{{ $book->image_path }}"
-                                         alt="{{ $book->title }}">
+                                    <img
+                                        src="{{ asset('storage/' . ltrim(str_replace('storage/', '', $book->image_path), '/')) }}"
+                                        alt="{{ $book->title }}"
+                                        onerror="this.onerror=null; this.src='{{ asset('images/default-book.png') }}';"
+                                    >
                                 @else
                                     <i class="fa-solid fa-book-open no-cover"></i>
                                 @endif

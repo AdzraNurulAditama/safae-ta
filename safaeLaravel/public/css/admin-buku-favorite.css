@@ -1,7 +1,7 @@
 
 /* ==========================================
    SAFAE ADMIN - DETAIL BUKU FAVORIT
-   DARK MODERN UI
+   LIGHT MODERN UI
 ========================================== */
 
 .bf-page,
@@ -16,24 +16,24 @@
     max-width: 1250px;
     margin: 0 auto;
     padding: 30px 24px 60px;
-    color: #e2e8f0;
+    color: #334155;
 }
 
-/* TOMBOL KEMBALI ATAS */
+/* TOMBOL KEMBALI */
 .bf-page a.bf-back {
     display: inline-flex !important;
     align-items: center;
     gap: 10px;
     margin-bottom: 28px;
-    color: #94a3b8 !important;
+    color: #7c6a9e !important;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 650;
     text-decoration: none !important;
     transition: color .2s ease;
 }
 
 .bf-page a.bf-back:hover {
-    color: #7dd3fc !important;
+    color: #7c3aed !important;
 }
 
 .bf-back i {
@@ -54,19 +54,19 @@
     align-items: center;
     gap: 9px;
     margin-bottom: 12px;
-    color: #67e8f9;
+    color: #8b5cf6;
     font-size: 11px;
-    font-weight: 750;
+    font-weight: 800;
     letter-spacing: 1.3px;
 }
 
 .bf-kicker i {
-    color: #fb7185;
+    color: #ec6b9a;
 }
 
 .bf-heading h1 {
     margin: 0 0 10px;
-    color: #f8fafc;
+    color: #253047;
     font-size: 30px;
     font-weight: 800;
     line-height: 1.35;
@@ -74,12 +74,12 @@
 }
 
 .bf-heading h1 span {
-    color: #38bdf8;
+    color: #8b5cf6;
 }
 
 .bf-heading p {
     margin: 0;
-    color: #94a3b8;
+    color: #8992a5;
     font-size: 13px;
     line-height: 1.7;
 }
@@ -92,10 +92,10 @@
     overflow: hidden;
     position: relative;
     width: 100%;
-    background: linear-gradient(145deg, #19263b, #131e30);
-    border: 1px solid #304158;
+    background: #ffffff;
+    border: 1px solid #ebe7f3;
     border-radius: 20px;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, .18);
+    box-shadow: 0 10px 35px rgba(73, 53, 110, .07);
 }
 
 .bf-detail-panel::before {
@@ -104,8 +104,8 @@
     top: 0;
     left: 0;
     right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, #38bdf8, #818cf8, #f472b6);
+    height: 4px;
+    background: linear-gradient(90deg, #a78bfa, #c4a7f5, #f5a5c5);
     z-index: 2;
 }
 
@@ -118,9 +118,9 @@
     min-height: 550px;
     padding: 40px 30px;
     background:
-        radial-gradient(circle at center, rgba(56, 189, 248, .1), transparent 65%),
-        linear-gradient(155deg, #111c2d, #0b1422);
-    border-right: 1px solid #304158;
+        radial-gradient(circle at center, rgba(196, 181, 253, .22), transparent 65%),
+        linear-gradient(155deg, #faf8ff, #f3effb);
+    border-right: 1px solid #ebe7f3;
 }
 
 .bf-detail-cover > img {
@@ -129,15 +129,15 @@
     max-width: 100%;
     max-height: 400px;
     object-fit: contain;
-    border: 1px solid rgba(255, 255, 255, .12);
+    border: 1px solid #e9e3f1;
     border-radius: 12px;
-    box-shadow: 0 24px 45px rgba(0, 0, 0, .5);
+    box-shadow: 0 15px 30px rgba(66, 48, 96, .16);
     transition: transform .3s ease, box-shadow .3s ease;
 }
 
 .bf-detail-cover > img:hover {
     transform: translateY(-5px) scale(1.02);
-    box-shadow: 0 28px 50px rgba(0, 0, 0, .6);
+    box-shadow: 0 20px 35px rgba(66, 48, 96, .22);
 }
 
 .bf-detail-placeholder {
@@ -149,15 +149,15 @@
     width: 210px;
     height: 290px;
     padding: 20px;
-    background: #1e293b;
-    border: 1px dashed #475569;
+    background: #ffffff;
+    border: 1px dashed #cfc4e5;
     border-radius: 12px;
-    color: #94a3b8;
+    color: #9690a8;
     text-align: center;
 }
 
 .bf-detail-placeholder i {
-    color: #64748b;
+    color: #a78bfa;
     font-size: 43px;
 }
 
@@ -181,11 +181,11 @@
     gap: 8px;
     width: fit-content;
     margin-bottom: 15px;
-    padding: 7px 11px;
-    background: #153b51;
-    border: 1px solid #28546b;
-    border-radius: 7px;
-    color: #7dd3fc;
+    padding: 8px 12px;
+    background: #f3edff;
+    border: 1px solid #e8dcff;
+    border-radius: 8px;
+    color: #8054c7;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 1px;
@@ -193,7 +193,7 @@
 
 .bf-detail-content > h2 {
     margin: 0 0 9px;
-    color: #f8fafc;
+    color: #273249;
     font-size: clamp(23px, 2.5vw, 32px);
     font-weight: 800;
     line-height: 1.35;
@@ -202,7 +202,7 @@
 
 .bf-detail-subtitle {
     margin: 0 0 25px;
-    color: #94a3b8;
+    color: #9299aa;
     font-size: 13px;
     line-height: 1.6;
 }
@@ -222,17 +222,24 @@
     gap: 7px;
     min-width: 0;
     padding: 19px;
-    background: #101b2c;
-    border: 1px solid #304158;
+    background: #faf9fd;
+    border: 1px solid #eeeaf5;
     border-radius: 12px;
+    transition: .2s ease;
+}
+
+.bf-detail-stats > div:hover {
+    background: #f7f3ff;
+    border-color: #ded1f7;
+    transform: translateY(-2px);
 }
 
 .bf-detail-stats > div:first-child > i {
-    color: #fda4af;
+    color: #e879a5;
 }
 
 .bf-detail-stats > div:last-child > i {
-    color: #7dd3fc;
+    color: #8b7ae6;
 }
 
 .bf-detail-stats i {
@@ -240,14 +247,14 @@
 }
 
 .bf-detail-stats strong {
-    color: #fff;
+    color: #29344b;
     font-size: 26px;
     font-weight: 800;
     line-height: 1.3;
 }
 
 .bf-detail-stats small {
-    color: #94a3b8;
+    color: #9299aa;
     font-size: 11px;
     line-height: 1.5;
 }
@@ -258,8 +265,8 @@
     flex-direction: column;
     gap: 0;
     margin-bottom: 28px;
-    border-top: 1px solid #304158;
-    border-bottom: 1px solid #304158;
+    border-top: 1px solid #eeeaf4;
+    border-bottom: 1px solid #eeeaf4;
 }
 
 .bf-detail-information > div {
@@ -269,7 +276,7 @@
     gap: 15px;
     min-width: 0;
     padding: 15px 0;
-    border-bottom: 1px solid rgba(148, 163, 184, .09);
+    border-bottom: 1px solid #f2eff6;
 }
 
 .bf-detail-information > div:last-child {
@@ -281,7 +288,7 @@
     align-items: center;
     gap: 10px;
     min-width: 0;
-    color: #94a3b8;
+    color: #8b92a4;
     font-size: 12px;
     font-weight: 600;
     line-height: 1.6;
@@ -290,16 +297,16 @@
 .bf-detail-information > div > span i {
     width: 17px;
     flex-shrink: 0;
-    color: #7dd3fc;
+    color: #9b7be0;
     font-size: 12px;
     text-align: center;
 }
 
 .bf-detail-information > div > strong {
     min-width: 0;
-    color: #f1f5f9;
+    color: #374158;
     font-size: 13px;
-    font-weight: 650;
+    font-weight: 700;
     line-height: 1.6;
     overflow-wrap: anywhere;
 }
@@ -342,34 +349,37 @@
 }
 
 .bf-page .bf-detail-buttons a.bf-btn.secondary {
-    background: #153b51 !important;
-    border: 1px solid #28546b !important;
-    color: #7dd3fc !important;
+    background: #f3effb !important;
+    border: 1px solid #e5dcf3 !important;
+    color: #7655aa !important;
 }
 
 .bf-page .bf-detail-buttons a.bf-btn.secondary:hover {
-    background: #1c4b65 !important;
-    color: #fff !important;
+    background: #e9defa !important;
+    color: #6941a5 !important;
+    transform: translateY(-2px);
 }
 
 .bf-page .bf-detail-buttons button.bf-btn.delete {
-    background: #44232f !important;
-    border: 1px solid #683745 !important;
-    color: #fda4af !important;
+    background: #fff1f3 !important;
+    border: 1px solid #f8d5df !important;
+    color: #d65378 !important;
 }
 
 .bf-page .bf-detail-buttons button.bf-btn.delete:hover {
-    background: #5d2d3b !important;
-    color: #fff !important;
+    background: #ffe2e9 !important;
+    color: #bd345e !important;
+    transform: translateY(-2px);
 }
 
 /* PANEL DAFTAR PENGGUNA */
 .bf-users-panel {
     overflow: hidden;
     margin-top: 28px;
-    background: #162033;
-    border: 1px solid #304158;
+    background: #ffffff;
+    border: 1px solid #ebe7f3;
     border-radius: 17px;
+    box-shadow: 0 8px 28px rgba(73, 53, 110, .055);
 }
 
 .bf-users-panel .bf-panel-head {
@@ -378,7 +388,8 @@
     justify-content: space-between;
     gap: 20px;
     padding: 25px 28px;
-    border-bottom: 1px solid #304158;
+    background: #fdfcff;
+    border-bottom: 1px solid #eeeaf4;
 }
 
 .bf-users-panel .bf-panel-head h2 {
@@ -386,20 +397,20 @@
     align-items: center;
     gap: 10px;
     margin: 0 0 8px;
-    color: #f8fafc;
+    color: #303950;
     font-size: 19px;
-    font-weight: 750;
+    font-weight: 800;
     line-height: 1.4;
 }
 
 .bf-users-panel .bf-panel-head h2 i {
-    color: #fb7185;
+    color: #e879a5;
     font-size: 17px;
 }
 
 .bf-users-panel .bf-panel-head p {
     margin: 0;
-    color: #94a3b8;
+    color: #9299aa;
     font-size: 12px;
     line-height: 1.6;
 }
@@ -410,12 +421,12 @@
     justify-content: center;
     flex-shrink: 0;
     padding: 9px 14px;
-    background: #392534;
-    border: 1px solid #633447;
+    background: #fff0f4;
+    border: 1px solid #f8dce5;
     border-radius: 9px;
-    color: #fda4af;
+    color: #d65c83;
     font-size: 12px;
-    font-weight: 750;
+    font-weight: 800;
     white-space: nowrap;
 }
 
@@ -434,15 +445,16 @@
     gap: 20px;
     min-width: 0;
     padding: 17px 20px;
-    background: #10192b;
-    border: 1px solid #2b3b52;
+    background: #fcfbfe;
+    border: 1px solid #eeeaf4;
     border-radius: 12px;
     transition: .2s ease;
 }
 
 .bf-favorite-user:hover {
-    background: #17243a;
-    border-color: #41637e;
+    background: #f8f5ff;
+    border-color: #dfd2f5;
+    transform: translateY(-2px);
 }
 
 .bf-favorite-user .bf-user {
@@ -465,18 +477,18 @@
     flex-shrink: 0;
     object-fit: cover;
     border-radius: 50%;
-    border: 2px solid #304158;
+    border: 2px solid #e9e0f5;
 }
 
 .bf-favorite-user .bf-avatar-empty {
-    background: #24354b;
-    color: #7dd3fc;
+    background: #f0eaff;
+    color: #9270d1;
     font-size: 17px;
 }
 
 .bf-favorite-user .bf-user strong {
     display: block;
-    color: #f8fafc;
+    color: #354057;
     font-size: 13px;
     font-weight: 750;
     line-height: 1.5;
@@ -486,7 +498,7 @@
 .bf-favorite-user .bf-user small {
     display: block;
     margin-top: 4px;
-    color: #94a3b8;
+    color: #9299aa;
     font-size: 11px;
     line-height: 1.5;
     overflow-wrap: anywhere;
@@ -497,13 +509,13 @@
     align-items: center;
     gap: 8px;
     flex-shrink: 0;
-    color: #94a3b8;
+    color: #9299aa;
     font-size: 12px;
     white-space: nowrap;
 }
 
 .bf-user-date i {
-    color: #7dd3fc;
+    color: #9b7be0;
 }
 
 /* DATA KOSONG */
@@ -513,19 +525,20 @@
 }
 
 .bf-users-panel .bf-empty > i {
-    color: #64748b;
+    color: #c0addf;
     font-size: 32px;
 }
 
 .bf-users-panel .bf-empty h3 {
     margin: 13px 0 7px;
-    color: #f8fafc;
+    color: #354057;
     font-size: 16px;
+    font-weight: 750;
 }
 
 .bf-users-panel .bf-empty p {
     margin: 0;
-    color: #94a3b8;
+    color: #9299aa;
     font-size: 12px;
 }
 
@@ -576,7 +589,7 @@
         min-height: 320px;
         padding: 35px 25px;
         border-right: none;
-        border-bottom: 1px solid #304158;
+        border-bottom: 1px solid #ebe7f3;
     }
 
     .bf-detail-cover > img {
@@ -618,6 +631,7 @@
     }
 }
 
+/* RESPONSIVE HP KECIL */
 @media (max-width: 480px) {
     .bf-detail-stats {
         gap: 10px;

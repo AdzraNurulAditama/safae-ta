@@ -4,165 +4,288 @@
 @section('title', 'Detail Royalti Penulis - Safae')
 
 @section('content')
+
 <style>
     .royalty-admin {
-        font-family: 'Space Grotesk', sans-serif;
-        color: #cbd5e1;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: #344054;
+        padding: 8px 0 35px;
     }
 
+    .royalty-admin * {
+        box-sizing: border-box;
+    }
+
+    /* HEADER */
     .royalty-heading {
-        margin-bottom: 23px;
-    }
-
-    .royalty-heading h2 {
-        font-size: 25px;
-        font-weight: 800;
-        color: #cbd5e1;
-        margin-bottom: 7px;
-    }
-
-    .royalty-heading p {
-        font-size: 13px;
-        color: #94a3b8;
-        margin: 0;
+        margin-bottom: 24px;
     }
 
     .royalty-back {
         display: inline-flex;
         align-items: center;
-        gap: 7px;
-        color: #67b7f7;
+        gap: 8px;
+        color: #7956d8;
         text-decoration: none;
         font-size: 12px;
-        font-weight: 700;
-        margin-bottom: 18px;
-        transition: color 0.2s;
+        font-weight: 800;
+        margin-bottom: 20px;
+        transition: .2s;
     }
 
     .royalty-back:hover {
-        color: #22d3ee;
+        color: #6040bd;
+        transform: translateX(-3px);
     }
 
-    .royalty-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-        margin-bottom: 22px;
-    }
-
-    .royalty-card {
-        background: #172033;
-        border: 1px solid #29364c;
-        border-radius: 16px;
-        padding: 22px;
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.16);
-    }
-
-    .royalty-card p {
-        color: #94a3b8;
-        font-size: 12px;
-        font-weight: 600;
-        margin: 0 0 10px;
-    }
-
-    .royalty-card h3 {
-        color: #e2e8f0;
-        font-size: 23px;
+    .royalty-heading h2 {
+        font-size: 25px;
         font-weight: 800;
+        color: #263247;
         margin: 0 0 7px;
+        letter-spacing: -.5px;
     }
 
-    .royalty-card small {
-        color: #94a3b8;
-        font-size: 11px;
-    }
-
-    .royalty-card:nth-child(1) h3 {
-        color: #34d399;
-    }
-
-    .royalty-card:nth-child(2) h3 {
-        color: #67b7f7;
-    }
-
-    .royalty-card:nth-child(3) h3 {
-        color: #fbbf24;
-    }
-
-    .royalty-section {
-        background: #172033;
-        border: 1px solid #29364c;
-        border-radius: 16px;
-        padding: 23px;
-        margin-bottom: 22px;
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-    }
-
-    .royalty-section h4 {
-        font-size: 15px;
-        font-weight: 800;
-        color: #cbd5e1;
-        margin-bottom: 7px;
-    }
-
-    .royalty-section h4 i {
-        color: #22b8cf;
-    }
-
-    .royalty-desc {
-        color: #94a3b8;
+    .royalty-heading p {
         font-size: 12px;
-        margin-bottom: 19px;
+        color: #8a95a7;
+        margin: 0;
         line-height: 1.7;
     }
 
-    .royalty-author-email {
-        color: #94a3b8;
+    /* ALERT */
+    .royalty-admin .alert {
+        border-radius: 11px;
         font-size: 12px;
-        margin: 0;
+        padding: 13px 16px;
+        margin-bottom: 18px;
+        border: 1px solid transparent;
     }
 
+    .royalty-admin .alert-success {
+        background: #eaf8f0;
+        border-color: #ccebd8;
+        color: #238354;
+    }
+
+    .royalty-admin .alert-danger {
+        background: #fff0f0;
+        border-color: #f3d1d1;
+        color: #c34e58;
+    }
+
+    /* IDENTITAS PENULIS */
+    .royalty-section {
+        background: #fff;
+        border: 1px solid #e9edf4;
+        border-radius: 16px;
+        padding: 23px;
+        margin-bottom: 22px;
+        box-shadow: 0 4px 16px rgba(30, 41, 59, .035);
+    }
+
+    .royalty-author-profile {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .royalty-avatar {
+        width: 53px;
+        height: 53px;
+        border-radius: 15px;
+        background: linear-gradient(135deg, #eee7ff, #dcd0ff);
+        color: #7956d8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 21px;
+        flex-shrink: 0;
+    }
+
+    .royalty-author-name {
+        font-size: 15px;
+        font-weight: 800;
+        color: #29354b;
+        margin: 0 0 5px;
+    }
+
+    .royalty-author-email {
+        color: #929bad;
+        font-size: 11px;
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    /* RINGKASAN */
+    .royalty-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 17px;
+        margin-bottom: 23px;
+    }
+
+    .royalty-card {
+        position: relative;
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid #e9edf4;
+        border-radius: 16px;
+        padding: 21px;
+        min-height: 155px;
+        box-shadow: 0 4px 16px rgba(30, 41, 59, .035);
+        transition: .2s;
+    }
+
+    .royalty-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 9px 23px rgba(30, 41, 59, .07);
+    }
+
+    .royalty-card::after {
+        content: "";
+        position: absolute;
+        width: 105px;
+        height: 105px;
+        border-radius: 50%;
+        right: -35px;
+        bottom: -48px;
+        opacity: .55;
+    }
+
+    .royalty-card:nth-child(1)::after { background: #d7f4e4; }
+    .royalty-card:nth-child(2)::after { background: #e4dcff; }
+    .royalty-card:nth-child(3)::after { background: #fff0ce; }
+
+    .royalty-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .royalty-card-label {
+        color: #7d899d;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .royalty-card-icon {
+        width: 39px;
+        height: 39px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 11px;
+        font-size: 16px;
+    }
+
+    .royalty-card:nth-child(1) .royalty-card-icon {
+        background: #e6f8ee;
+        color: #269866;
+    }
+
+    .royalty-card:nth-child(2) .royalty-card-icon {
+        background: #f0eaff;
+        color: #7956d8;
+    }
+
+    .royalty-card:nth-child(3) .royalty-card-icon {
+        background: #fff5df;
+        color: #d39a2c;
+    }
+
+    .royalty-card h3 {
+        color: #29354b;
+        font-size: 23px;
+        font-weight: 800;
+        margin: 0 0 6px;
+        position: relative;
+        z-index: 1;
+        overflow-wrap: anywhere;
+    }
+
+    .royalty-card:nth-child(1) h3 { color: #249563; }
+    .royalty-card:nth-child(2) h3 { color: #7956d8; }
+    .royalty-card:nth-child(3) h3 { color: #cb9226; }
+
+    .royalty-card small {
+        color: #929bad;
+        font-size: 10px;
+        font-weight: 600;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* SECTION */
+    .royalty-section h4 {
+        font-size: 15px;
+        font-weight: 800;
+        color: #29354b;
+        margin: 0 0 7px;
+    }
+
+    .royalty-section h4 i {
+        color: #7956d8;
+    }
+
+    .royalty-desc {
+        color: #929bad;
+        font-size: 11px;
+        margin-bottom: 20px;
+        line-height: 1.7;
+    }
+
+    /* TABEL */
     .royalty-table-wrap {
         width: 100%;
         overflow-x: auto;
+        border: 1px solid #edf0f5;
+        border-radius: 11px;
     }
 
     .royalty-table {
         width: 100%;
         min-width: 750px;
-        border-collapse: collapse;
+        border-collapse: separate;
+        border-spacing: 0;
+        background: #fff;
     }
 
     .royalty-table thead {
-        background: #111827;
+        background: #f8f7fc;
     }
 
     .royalty-table th {
-        padding: 14px 12px;
-        color: #94a3b8;
-        font-size: 10px;
-        font-weight: 700;
+        padding: 14px 13px;
+        color: #7d899d;
+        font-size: 9px;
+        font-weight: 800;
         text-align: left;
         text-transform: uppercase;
-        letter-spacing: 0.5px;
-        border-bottom: 1px solid #334155;
+        letter-spacing: .6px;
+        border-bottom: 1px solid #e9edf4;
         white-space: nowrap;
     }
 
     .royalty-table td {
-        padding: 16px 12px;
-        font-size: 12px;
-        color: #cbd5e1;
-        border-bottom: 1px solid #29364c;
+        padding: 15px 13px;
+        font-size: 11px;
+        color: #667085;
+        border-bottom: 1px solid #f0f2f6;
         vertical-align: middle;
+        line-height: 1.6;
     }
 
     .royalty-table tbody tr {
-        transition: background 0.2s ease;
+        transition: background .2s;
     }
 
     .royalty-table tbody tr:hover {
-        background: #1e293b;
+        background: #fcfbff;
     }
 
     .royalty-table tbody tr:last-child td {
@@ -170,8 +293,8 @@
     }
 
     .royalty-table strong {
-        color: #e2e8f0;
-        font-weight: 700;
+        color: #344054;
+        font-weight: 800;
     }
 
     .royalty-table td div {
@@ -179,51 +302,57 @@
     }
 
     .royalty-points {
-        color: #67b7f7;
+        color: #7956d8;
         font-weight: 800;
+        font-size: 12px;
     }
 
     .royalty-money {
-        color: #34d399;
+        color: #239563;
         font-weight: 800;
-        margin-top: 4px;
+        margin-top: 3px;
+        font-size: 11px;
     }
 
+    /* BADGE */
     .royalty-badge {
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
         padding: 6px 10px;
-        border-radius: 7px;
-        font-size: 10px;
+        border-radius: 20px;
+        font-size: 9px;
         font-weight: 800;
         white-space: nowrap;
     }
 
     .pending {
-        background: #3b2e19;
-        color: #fbbf24;
+        background: #fff5dc;
+        color: #c18b22;
     }
 
     .paid {
-        background: #143b32;
-        color: #6ee7b7;
+        background: #e6f8ef;
+        color: #238b5d;
     }
 
     .rejected {
-        background: #451f2a;
-        color: #fda4af;
+        background: #ffebeb;
+        color: #ce525c;
     }
 
     .simulation {
-        background: #312653;
-        color: #c4b5fd;
+        background: #f0eaff;
+        color: #7956d8;
         margin-top: 5px;
     }
 
+    /* AKSI ADMIN */
     .royalty-action {
         min-width: 155px;
         display: flex;
         flex-direction: column;
-        gap: 9px;
+        gap: 10px;
     }
 
     .royalty-action form {
@@ -232,116 +361,112 @@
 
     .royalty-action textarea {
         width: 100%;
-        min-height: 65px;
+        min-height: 68px;
         resize: vertical;
-        background: #111827;
-        color: #cbd5e1;
-        border: 1px solid #475569;
-        border-radius: 8px;
-        padding: 9px;
-        font-family: 'Space Grotesk', sans-serif;
-        font-size: 11px;
+        background: #fff;
+        color: #344054;
+        border: 1px solid #e2e7ef;
+        border-radius: 9px;
+        padding: 10px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 10px;
         outline: none;
         margin-bottom: 7px;
+        transition: .2s;
     }
 
     .royalty-action textarea::placeholder {
-        color: #64748b;
+        color: #a0a8b6;
     }
 
     .royalty-action textarea:focus {
-        border-color: #0891b2;
-        box-shadow: 0 0 0 2px rgba(8, 145, 178, 0.12);
+        border-color: #9b82e9;
+        box-shadow: 0 0 0 3px rgba(121, 86, 216, .09);
     }
 
     .royalty-action button {
         width: 100%;
         border: 0;
         border-radius: 8px;
-        padding: 9px 10px;
-        color: #e2e8f0;
-        font-family: 'Space Grotesk', sans-serif;
-        font-size: 11px;
-        font-weight: 700;
-        transition: all 0.2s ease;
+        padding: 10px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 10px;
+        font-weight: 800;
+        transition: .2s;
         cursor: pointer;
     }
 
     .btn-paid {
-        background: #16634f;
+        background: #e5f7ed;
+        color: #218654;
     }
 
     .btn-paid:hover {
-        background: #15803d;
-        color: #ecfdf5;
+        background: #c9efda;
+        transform: translateY(-1px);
     }
 
     .btn-rejected {
-        background: #7f2937;
+        background: #fff0f0;
+        color: #d0525b;
     }
 
     .btn-rejected:hover {
-        background: #be123c;
-        color: #fff1f2;
+        background: #ffdddd;
+        transform: translateY(-1px);
     }
 
     .royalty-processed {
-        color: #94a3b8;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #269866;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    /* EMPTY */
+    .royalty-empty {
+        text-align: center;
+        padding: 35px 15px;
+        color: #9aa4b3;
         font-size: 11px;
     }
 
-    .royalty-empty {
-        text-align: center;
-        padding: 30px 15px;
-        color: #94a3b8;
-        font-size: 12px;
+    .royalty-empty i {
+        font-size: 25px;
+        color: #c8b9ed;
     }
 
+    /* INFORMASI */
     .royalty-info {
-        background: #172033;
-        border: 1px solid #334155;
-        border-left: 4px solid #0891b2;
+        background: #f7f5ff;
+        border: 1px solid #e7e0fb;
+        border-left: 4px solid #7956d8;
         border-radius: 12px;
         padding: 19px 22px;
         margin-bottom: 20px;
     }
 
     .royalty-info h4 {
-        color: #cbd5e1;
-        font-size: 14px;
+        color: #59448f;
+        font-size: 13px;
         font-weight: 800;
-        margin-bottom: 9px;
+        margin: 0 0 9px;
     }
 
     .royalty-info h4 i {
-        color: #22b8cf;
+        color: #7956d8;
     }
 
     .royalty-info p {
-        color: #94a3b8;
-        font-size: 12px;
+        color: #77718e;
+        font-size: 11px;
         line-height: 1.9;
         margin: 0;
     }
 
-    .royalty-admin .alert {
-        border-radius: 10px;
-        font-size: 12px;
-        padding: 12px 15px;
-    }
-
-    .royalty-admin .alert-success {
-        background: #143b32;
-        border: 1px solid #16634f;
-        color: #6ee7b7;
-    }
-
-    .royalty-admin .alert-danger {
-        background: #451f2a;
-        border: 1px solid #9f3548;
-        color: #fda4af;
-    }
-
+    /* PAGINATION */
     .royalty-pagination {
         margin-top: 18px;
     }
@@ -357,23 +482,24 @@
     }
 
     .royalty-pagination .page-link {
-        background: #1e293b;
-        border: 1px solid #334155;
-        color: #cbd5e1;
+        background: #fff;
+        border: 1px solid #e5e7ef;
+        color: #667085;
         border-radius: 7px;
-        font-size: 12px;
+        font-size: 11px;
+        box-shadow: none;
     }
 
     .royalty-pagination .page-item.active .page-link {
-        background: #0e7490;
-        border-color: #0e7490;
-        color: #ecfeff;
+        background: #7956d8;
+        border-color: #7956d8;
+        color: #fff;
     }
 
     .royalty-pagination .page-item.disabled .page-link {
-        background: #172033;
-        color: #64748b;
-        border-color: #29364c;
+        background: #f8f9fc;
+        color: #b0b7c3;
+        border-color: #edf0f5;
     }
 
     @media (max-width: 850px) {
@@ -394,21 +520,42 @@
         .royalty-card h3 {
             font-size: 20px;
         }
+
+        .royalty-card {
+            min-height: 140px;
+        }
+
+        .royalty-author-profile {
+            align-items: flex-start;
+        }
+
+        .royalty-pagination nav {
+            justify-content: center;
+        }
+
+        .royalty-info {
+            padding: 16px;
+        }
     }
 </style>
 
 <div class="royalty-admin">
 
+    {{-- KEMBALI --}}
     <a href="{{ route('admin.royalty.index') }}" class="royalty-back">
         <i class="fa-solid fa-arrow-left"></i>
         Kembali ke Daftar Penulis
     </a>
 
+    {{-- HEADER --}}
     <div class="royalty-heading">
         <h2>Detail Royalti Penulis</h2>
-        <p>Menampilkan pendapatan dan pencairan khusus milik {{ $author->name }}.</p>
+        <p>
+            Menampilkan pendapatan dan pencairan khusus milik {{ $author->name }}.
+        </p>
     </div>
 
+    {{-- NOTIFIKASI --}}
     @if(session('success'))
         <div class="alert alert-success">
             <i class="fa-solid fa-circle-check me-2"></i>
@@ -433,40 +580,71 @@
 
     {{-- IDENTITAS PENULIS --}}
     <div class="royalty-section">
-        <h4>
-            <i class="fa-solid fa-user-pen me-2"></i>
-            {{ $author->name }}
-        </h4>
-        <p class="royalty-author-email">
-            <i class="fa-solid fa-envelope me-2"></i>
-            {{ $author->email }}
-        </p>
+        <div class="royalty-author-profile">
+
+            <div class="royalty-avatar">
+                <i class="fa-solid fa-user-pen"></i>
+            </div>
+
+            <div>
+                <h4 class="royalty-author-name">
+                    {{ $author->name }}
+                </h4>
+
+                <p class="royalty-author-email">
+                    <i class="fa-solid fa-envelope me-1"></i>
+                    {{ $author->email }}
+                </p>
+            </div>
+
+        </div>
     </div>
 
     {{-- RINGKASAN --}}
     <div class="royalty-grid">
 
         <div class="royalty-card">
-            <p>Total Royalti Terkumpul</p>
+            <div class="royalty-card-top">
+                <span class="royalty-card-label">Total Royalti Terkumpul</span>
+                <div class="royalty-card-icon">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+            </div>
+
             <h3>Rp{{ number_format($totalRoyaltyRupiah, 0, ',', '.') }}</h3>
+
             <small>
-                {{ number_format($totalRoyaltyPoints, 0, ',', '.') }} Poin
+                {{ number_format($totalRoyaltyPoints, 0, ',', '.') }} Poin terkumpul
             </small>
         </div>
 
         <div class="royalty-card">
-            <p>Saldo Dapat Ditarik</p>
+            <div class="royalty-card-top">
+                <span class="royalty-card-label">Saldo Dapat Ditarik</span>
+                <div class="royalty-card-icon">
+                    <i class="fa-solid fa-money-bill-transfer"></i>
+                </div>
+            </div>
+
             <h3>{{ number_format($remainingPoints, 0, ',', '.') }} Poin</h3>
+
             <small>
                 Rp{{ number_format($remainingPoints * 100, 0, ',', '.') }}
             </small>
         </div>
 
         <div class="royalty-card">
-            <p>Permintaan Menunggu</p>
+            <div class="royalty-card-top">
+                <span class="royalty-card-label">Permintaan Menunggu</span>
+                <div class="royalty-card-icon">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+            </div>
+
             <h3>{{ $pendingWithdrawals }}</h3>
+
             <small>
-                {{ number_format($pendingPoints, 0, ',', '.') }} Poin
+                {{ number_format($pendingPoints, 0, ',', '.') }} Poin menunggu
             </small>
         </div>
 
@@ -531,6 +709,7 @@
                                 @if($royalty->is_simulation)
                                     <br>
                                     <span class="royalty-badge simulation">
+                                        <i class="fa-solid fa-flask"></i>
                                         Simulasi
                                     </span>
                                 @endif
@@ -616,11 +795,20 @@
 
                             <td>
                                 @if($withdrawal->status === 'pending')
-                                    <span class="royalty-badge pending">Menunggu</span>
+                                    <span class="royalty-badge pending">
+                                        <i class="fa-solid fa-clock"></i>
+                                        Menunggu
+                                    </span>
                                 @elseif($withdrawal->status === 'paid')
-                                    <span class="royalty-badge paid">Berhasil</span>
+                                    <span class="royalty-badge paid">
+                                        <i class="fa-solid fa-check-circle"></i>
+                                        Berhasil
+                                    </span>
                                 @else
-                                    <span class="royalty-badge rejected">Ditolak</span>
+                                    <span class="royalty-badge rejected">
+                                        <i class="fa-solid fa-times-circle"></i>
+                                        Ditolak
+                                    </span>
                                 @endif
 
                                 @if($withdrawal->admin_note)
@@ -673,7 +861,7 @@
 
                                 @else
                                     <span class="royalty-processed">
-                                        <i class="fa-solid fa-check-circle me-1"></i>
+                                        <i class="fa-solid fa-check-circle"></i>
                                         Sudah diproses
                                     </span>
                                 @endif
@@ -716,4 +904,5 @@
     </div>
 
 </div>
+
 @endsection

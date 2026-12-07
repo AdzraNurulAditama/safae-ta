@@ -32,10 +32,9 @@ class AdminPremiumController extends Controller
             $query->where('status', $status);
         }
 
-        $requests = PremiumRequest::with([
-    'book.chapters',
-    'user'
-])->latest()->paginate(10);
+        $requests = $query->with([
+    'book.chapters'
+])->latest()->paginate(10)->withQueryString();
 
         $totalRequests = PremiumRequest::count();
         $totalPending = PremiumRequest::where('status', 'pending')->count();

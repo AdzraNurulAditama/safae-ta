@@ -1,193 +1,502 @@
+
 @extends('layouts.layoutsAdmin')
 
 @section('title', 'Kelola Forum')
 
 @push('styles')
-    <style>
-        /* ================= PREMIUM SaaS OBSIDIAN DESIGN ================= */
-        .page-wrapper {
-            background: transparent;
-            color: var(--text);
-            padding: 10px 0;
+<style>
+    .forum-page {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 10px 0 40px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: #263247;
+    }
+
+    /* HEADER */
+    .forum-breadcrumb {
+        font-size: 0.82rem;
+        margin-bottom: 8px;
+    }
+
+    .forum-breadcrumb a {
+        color: #929bb0;
+        text-decoration: none;
+        transition: 0.2s;
+    }
+
+    .forum-breadcrumb a:hover {
+        color: #7655d8;
+    }
+
+    .forum-breadcrumb .active {
+        color: #7655d8;
+        font-weight: 600;
+    }
+
+    .forum-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+    }
+
+    .forum-heading h2 {
+        color: #263247;
+        font-size: 1.75rem;
+        font-weight: 800;
+        letter-spacing: -0.6px;
+        margin: 0;
+    }
+
+    .forum-heading p {
+        color: #929bb0;
+        font-size: 0.88rem;
+        margin: 5px 0 0;
+    }
+
+    .forum-heading-icon {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 15px;
+        background: #f0ebff;
+        color: #7655d8;
+        font-size: 1.25rem;
+    }
+
+    /* SUCCESS ALERT */
+    .forum-alert {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 15px 18px;
+        margin-bottom: 22px;
+        background: #ecfdf5;
+        border: 1px solid #bbf7d0;
+        border-radius: 12px;
+        color: #166534;
+        font-size: 0.88rem;
+    }
+
+    .forum-alert i {
+        font-size: 1.2rem;
+    }
+
+    /* SUMMARY */
+    .forum-summary {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: #ffffff;
+        border: 1px solid #edf0f5;
+        border-radius: 15px;
+        padding: 17px 20px;
+        margin-bottom: 22px;
+        box-shadow: 0 3px 12px rgba(35, 45, 70, 0.035);
+    }
+
+    .forum-summary-icon {
+        width: 43px;
+        height: 43px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        background: #f0ebff;
+        color: #7655d8;
+        font-size: 1.1rem;
+    }
+
+    .forum-summary-label {
+        color: #929bb0;
+        font-size: 0.78rem;
+        margin-bottom: 3px;
+    }
+
+    .forum-summary-value {
+        color: #263247;
+        font-size: 1.1rem;
+        font-weight: 800;
+    }
+
+    /* LIST HEADER */
+    .forum-list-header {
+        display: flex;
+        align-items: center;
+        padding: 0 22px 12px;
+        color: #929bb0;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+    }
+
+    .col-topic-title {
+        flex: 2.5;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .col-topic-author {
+        flex: 1.2;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+    }
+
+    .col-topic-date {
+        flex: 1;
+    }
+
+    .col-topic-actions {
+        flex: 1.3;
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    /* TOPIC CARD */
+    .forum-list-container {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .forum-row-card {
+        display: flex;
+        align-items: center;
+        background: #ffffff;
+        border: 1px solid #edf0f5;
+        border-radius: 15px;
+        padding: 19px 22px;
+        box-shadow: 0 3px 12px rgba(35, 45, 70, 0.035);
+        transition: all 0.25s ease;
+    }
+
+    .forum-row-card:hover {
+        border-color: #d9cdfb;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(118, 85, 216, 0.09);
+    }
+
+    /* TOPIC ICON */
+    .forum-icon-box {
+        width: 46px;
+        height: 46px;
+        min-width: 46px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #f0ebff, #e9f5ff);
+        border: 1px solid #e8e0ff;
+        border-radius: 13px;
+        color: #7655d8;
+        font-size: 1.15rem;
+    }
+
+    .forum-topic-name {
+        color: #263247;
+        font-size: 0.93rem;
+        font-weight: 750;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+    }
+
+    .forum-topic-id {
+        display: inline-block;
+        margin-top: 4px;
+        color: #a0a8b8;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+    }
+
+    /* AUTHOR */
+    .forum-author {
+        color: #536078;
+        font-size: 0.86rem;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .forum-author-icon {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f3f5f9;
+        color: #8490a5;
+        border-radius: 50%;
+        font-size: 0.75rem;
+    }
+
+    /* DATE */
+    .forum-date {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: #f7f5ff;
+        color: #7655d8;
+        border: 1px solid #eee9ff;
+        border-radius: 8px;
+        padding: 7px 10px;
+        font-size: 0.77rem;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    /* ACTION BUTTONS */
+    .forum-action-view,
+    .forum-action-delete {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 8px 14px;
+        border-radius: 9px;
+        font-size: 0.79rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    .forum-action-view {
+        background: #f0ebff;
+        border: 1px solid #e4dbff;
+        color: #7655d8;
+    }
+
+    .forum-action-view:hover {
+        background: #7655d8;
+        border-color: #7655d8;
+        color: #ffffff;
+        box-shadow: 0 4px 10px rgba(118, 85, 216, 0.18);
+    }
+
+    .forum-action-delete {
+        background: #fff5f5;
+        border: 1px solid #ffe0e0;
+        color: #dc5555;
+    }
+
+    .forum-action-delete:hover {
+        background: #dc5555;
+        border-color: #dc5555;
+        color: #ffffff;
+    }
+
+    /* EMPTY STATE */
+    .forum-empty {
+        text-align: center;
+        padding: 65px 20px;
+        background: #ffffff;
+        border: 1px dashed #dce1eb;
+        border-radius: 16px;
+    }
+
+    .forum-empty-icon {
+        width: 75px;
+        height: 75px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 17px;
+        background: #f3efff;
+        border-radius: 22px;
+        color: #9278df;
+        font-size: 1.8rem;
+    }
+
+    .forum-empty h5 {
+        color: #354158;
+        font-size: 1rem;
+        font-weight: 800;
+        margin-bottom: 7px;
+    }
+
+    .forum-empty p {
+        color: #929bb0;
+        font-size: 0.85rem;
+        margin: 0;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 992px) {
+        .forum-list-header {
+            display: none;
         }
 
-        /* Header Kolom (Pengganti th tabel) */
-        .list-header-labels {
-            display: flex;
-            padding: 0 24px 12px;
-            color: var(--muted);
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 700;
-        }
-
-        /* Container Daftar Baris */
-        .forum-list-container {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        /* Baris Topik Bergaya Row Card */
         .forum-row-card {
-            display: flex;
-            align-items: center;
-            background: var(--sidebar-bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 18px 24px;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .forum-row-card:hover {
-            border-color: rgba(6, 182, 212, 0.25);
-            background: rgba(17, 24, 39, 0.7);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 18px;
         }
 
-        /* Pengaturan Lebar Kolom Flexbox */
-        .col-topic-title { flex: 2.5; display: flex; align-items: center; gap: 16px; }
-        .col-topic-author { flex: 1.2; display: flex; align-items: center; gap: 10px; color: #cbd5e1; font-size: 0.9rem; }
-        .col-topic-date { flex: 1; color: var(--muted); font-size: 0.85rem; }
-        .col-topic-actions { flex: 1.3; text-align: right; display: flex; justify-content: flex-end; gap: 8px; }
-
-        /* Icon / Avatar Placeholder */
-        .forum-icon-box {
-            width: 40px;
-            height: 40px;
-            background: rgba(6, 182, 212, 0.05);
-            border: 1px solid rgba(6, 182, 212, 0.15);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-            font-size: 1.1rem;
+        .col-topic-title {
+            flex: 0 0 100%;
         }
 
-        /* Tombol Aksi */
-        .btn-action-view {
-            background: rgba(6, 182, 212, 0.08);
-            border: 1px solid rgba(6, 182, 212, 0.2);
-            color: var(--primary) !important;
-            font-weight: 600;
-            padding: 6px 16px;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            transition: all 0.2s;
-            text-decoration: none;
-        }
-        .btn-action-view:hover {
-            background: var(--primary);
-            color: #0b0f19 !important;
-            box-shadow: 0 0 10px rgba(6, 182, 212, 0.2);
+        .col-topic-author,
+        .col-topic-date {
+            flex: 1 1 40%;
+            padding-left: 59px;
         }
 
-        .btn-action-purge {
-            background: transparent;
-            border: 1px solid rgba(239, 68, 68, 0.2);
-            color: #fca5a5 !important;
-            font-weight: 600;
-            padding: 6px 16px;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            transition: all 0.2s;
+        .col-topic-actions {
+            flex: 0 0 100%;
+            justify-content: flex-start;
+            padding-left: 59px;
         }
-        .btn-action-purge:hover {
-            background: rgba(239, 68, 68, 0.1);
-            border-color: #ef4444;
-            color: #ef4444 !important;
+    }
+
+    @media (max-width: 576px) {
+        .forum-page {
+            padding-left: 2px;
+            padding-right: 2px;
         }
 
-        /* Alert Modifikasi */
-        .alert-console-success {
-            background: rgba(16, 185, 129, 0.05);
-            border: 1px solid rgba(16, 185, 129, 0.15);
-            color: #a7f3d0;
-            border-radius: 10px;
+        .forum-heading h2 {
+            font-size: 1.45rem;
         }
 
-        /* Responsif Mobile */
-        @media (max-width: 992px) {
-            .list-header-labels { display: none; }
-            .forum-row-card { flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px; }
-            .col-topic-title { width: 100%; }
-            .col-topic-author, .col-topic-date, .col-topic-actions { width: 100%; padding-left: 56px; }
-            .col-topic-actions { justify-content: flex-start; margin-top: 5px; }
+        .forum-row-card {
+            padding: 16px;
         }
-    </style>
+
+        .col-topic-author,
+        .col-topic-date,
+        .col-topic-actions {
+            flex: 0 0 100%;
+            padding-left: 0;
+        }
+
+        .col-topic-actions {
+            margin-top: 2px;
+        }
+
+        .forum-action-view,
+        .forum-action-delete {
+            flex: 1;
+        }
+    }
+</style>
 @endpush
 
 @section('content')
-<div class="container-fluid px-0 page-wrapper" style="max-width: 1300px;">
+<div class="container-fluid px-0 forum-page">
 
-    {{-- ================= HEADER JUDUL HALAMAN ================= --}}
-    <div class="mb-4">
-        <nav aria-label="breadcrumb" class="mb-1">
-            <ol class="breadcrumb mb-0" style="font-size: 0.8rem;">
-                <li class="breadcrumb-item"><a href="{{ url('/admin') }}" style="color: var(--muted); text-decoration: none;">Dashboard</a></li>
-                <li class="breadcrumb-item active" style="color: var(--primary);" aria-current="page">Kelola Forum</li>
-            </ol>
-        </nav>
-        <h2 class="fw-bold text-white m-0" style="font-size: 1.8rem; letter-spacing: -0.5px;">Kelola Forum</h2>
+    {{-- HEADER --}}
+    <div class="forum-heading">
+        <div>
+            <nav aria-label="breadcrumb" class="forum-breadcrumb">
+                <a href="{{ url('/admin') }}">Dashboard</a>
+                <span class="mx-1 text-muted">/</span>
+                <span class="active">Kelola Forum</span>
+            </nav>
+
+            <h2>Kelola Forum</h2>
+            <p>Kelola dan pantau topik diskusi yang dibuat oleh pengguna Safae.</p>
+        </div>
+
+        <div class="forum-heading-icon">
+            <i class="fa-regular fa-comments"></i>
+        </div>
     </div>
 
-    {{-- ================= NOTIFIKASI SUKSES SISTEM ================= --}}
+    {{-- NOTIFIKASI SUKSES --}}
     @if(session('success'))
-        <div class="alert alert-console-success rounded-3 shadow-sm mb-4 py-3 px-4 small d-flex align-items-center gap-2">
-            <i class="fas fa-check-circle text-success fs-5"></i>
+        <div class="forum-alert">
+            <i class="fas fa-check-circle"></i>
             <div>{{ session('success') }}</div>
         </div>
     @endif
 
-    {{-- ================= LABEL HEADER SUB-KOLOM ================= --}}
-    <div class="list-header-labels">
+    {{-- JUMLAH TOPIK --}}
+    <div class="forum-summary">
+        <div class="forum-summary-icon">
+            <i class="fas fa-comments"></i>
+        </div>
+        <div>
+            <div class="forum-summary-label">Total Topik Forum</div>
+            <div class="forum-summary-value">{{ $topics->count() }}</div>
+        </div>
+    </div>
+
+    {{-- LABEL KOLOM --}}
+    <div class="forum-list-header">
         <div class="col-topic-title">Judul Topik</div>
         <div class="col-topic-author">Pembuat</div>
-        <div class="col-topic-date">Tanggal</div>
+        <div class="col-topic-date">Tanggal Dibuat</div>
         <div class="col-topic-actions">Aksi</div>
     </div>
 
-    {{-- ================= MAIN LIST CONTAINER ================= --}}
+    {{-- DAFTAR TOPIK --}}
     <div class="forum-list-container">
         @forelse($topics as $topic)
-            <div class="forum-row-card shadow-sm">
-                
-                {{-- KOLOM 1: ICON & JUDUL TOPIK --}}
+            <div class="forum-row-card">
+
+                {{-- JUDUL TOPIK --}}
                 <div class="col-topic-title">
                     <div class="forum-icon-box">
                         <i class="fa-regular fa-comments"></i>
                     </div>
+
                     <div>
-                        <div class="fw-bold text-white mb-0" style="font-size: 0.95rem; line-height: 1.4;">{{ $topic->judul }}</div>
-                        <span class="text-muted font-monospace" style="font-size: 0.72rem; opacity: 0.7;">TOPIC_ID #{{ $topic->id }}</span>
+                        <div class="forum-topic-name">
+                            {{ $topic->judul }}
+                        </div>
+                        <span class="forum-topic-id">
+                            TOPIC ID #{{ $topic->id }}
+                        </span>
                     </div>
                 </div>
 
-                {{-- KOLOM 2: PEMBUAT --}}
+                {{-- PEMBUAT --}}
                 <div class="col-topic-author">
-                    <i class="far fa-user opacity-40" style="font-size: 0.85rem;"></i>
-                    <span>{{ $topic->user->username ?? $topic->user->nama_depan ?? 'User' }}</span>
+                    <div class="forum-author-icon">
+                        <i class="far fa-user"></i>
+                    </div>
+                    <span class="forum-author">
+                        {{ $topic->user->username ?? $topic->user->nama_depan ?? 'User' }}
+                    </span>
                 </div>
 
-                {{-- KOLOM 3: TANGGAL --}}
-                <div class="col-topic-date font-monospace">
-                    {{ $topic->created_at->format('d/m/Y') }}
+                {{-- TANGGAL --}}
+                <div class="col-topic-date">
+                    <span class="forum-date">
+                        <i class="far fa-calendar-alt"></i>
+                        {{ $topic->created_at->format('d/m/Y') }}
+                    </span>
                 </div>
 
-                {{-- KOLOM 4: TOMBOL AKSI --}}
+                {{-- AKSI --}}
                 <div class="col-topic-actions">
-                    {{-- DETAIL --}}
-                    <a href="{{ route('admin.forum.detail', $topic->id) }}" class="btn-action-view">
+                    <a href="{{ route('admin.forum.detail', $topic->id) }}"
+                       class="forum-action-view">
+                        <i class="fas fa-eye"></i>
                         Detail
                     </a>
 
-                    {{-- HAPUS --}}
-                    <form method="POST" action="{{ route('admin.forum.destroy', $topic->id) }}" onsubmit="return confirm('Apakah Anda yakin ingin menghapus topik forum ini?')">
+                    <form method="POST"
+                          action="{{ route('admin.forum.destroy', $topic->id) }}"
+                          onsubmit="return confirm('Apakah Anda yakin ingin menghapus topik forum ini?')">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="btn-action-purge">
+
+                        <button type="submit" class="forum-action-delete">
+                            <i class="fas fa-trash-alt"></i>
                             Hapus
                         </button>
                     </form>
@@ -195,13 +504,17 @@
 
             </div>
         @empty
-            {{-- TAMPILAN DATA KOSONG --}}
-            <div class="text-center py-5" style="background: var(--sidebar-bg); border: 1px dashed var(--border); border-radius: 12px;">
-                <div class="py-4 opacity-50">
-                    <i class="fas fa-comment-slash fa-2.5x mb-3 text-secondary"></i>
-                    <div class="small fw-semibold text-muted">Belum ada topik diskusi di forum ini.</div>
+
+            {{-- DATA KOSONG --}}
+            <div class="forum-empty">
+                <div class="forum-empty-icon">
+                    <i class="fas fa-comment-slash"></i>
                 </div>
+
+                <h5>Belum Ada Topik Diskusi</h5>
+                <p>Topik yang dibuat oleh pengguna akan muncul di halaman ini.</p>
             </div>
+
         @endforelse
     </div>
 

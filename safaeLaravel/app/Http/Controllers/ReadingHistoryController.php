@@ -82,4 +82,5 @@ class ReadingHistoryController extends Controller
 
         return redirect()->route('reading.history')->with('success', 'Riwayat berhasil dihapus.');
     }
+    
 }

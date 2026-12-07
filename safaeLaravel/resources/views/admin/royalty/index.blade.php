@@ -7,177 +7,230 @@
 <style>
     .royalty-admin {
         font-family: 'Space Grotesk', sans-serif;
-        color: #263449;
+        color: #344054;
+        padding-bottom: 30px;
     }
 
+    /* HEADER */
     .royalty-heading {
         margin-bottom: 25px;
     }
 
     .royalty-heading h2 {
-        font-size: 25px;
+        font-size: 26px;
         font-weight: 800;
-        color: #cbd5e1;
+        color: #243247;
         margin-bottom: 7px;
+        letter-spacing: -0.5px;
     }
 
     .royalty-heading p {
         font-size: 13px;
-        color: #94a3b8;
+        color: #7b8798;
         margin: 0;
     }
 
+    /* CARD */
     .royalty-card {
-        background: #172033;
-        border: 1px solid #29364c;
-        border-radius: 16px;
-        padding: 24px;
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.16);
+        background: #ffffff;
+        border: 1px solid #e8edf4;
+        border-radius: 18px;
+        padding: 25px;
+        box-shadow: 0 5px 20px rgba(30, 41, 59, 0.045);
     }
 
     .royalty-card h5 {
-        font-size: 16px;
+        font-size: 17px;
         font-weight: 800;
-        color: #cbd5e1;
+        color: #263449;
         margin-bottom: 6px;
     }
 
     .royalty-card-description {
         font-size: 12px;
-        color: #94a3b8;
-        margin-bottom: 22px;
+        color: #8792a2;
+        margin-bottom: 23px;
     }
 
+    /* ALERT */
+    .royalty-admin .alert-success {
+        display: flex;
+        align-items: center;
+        padding: 13px 16px;
+        background: #ecfdf5;
+        border: 1px solid #bbf7d0;
+        color: #15803d;
+        border-radius: 11px;
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    /* TABLE */
     .royalty-table-wrap {
         width: 100%;
         overflow-x: auto;
+        border: 1px solid #edf0f5;
+        border-radius: 12px;
     }
 
     .royalty-table {
         width: 100%;
-        min-width: 700px;
-        border-collapse: collapse;
+        min-width: 760px;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin-bottom: 0;
     }
 
     .royalty-table thead {
-        background: #111827;
+        background: #f7f8fc;
     }
 
     .royalty-table th {
-        padding: 15px 13px;
+        padding: 16px 15px;
         text-align: left;
-        color: #94a3b8;
-        font-size: 11px;
-        font-weight: 700;
+        color: #667085;
+        font-size: 10px;
+        font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.5px;
-        border-bottom: 1px solid #334155;
+        letter-spacing: 0.6px;
+        border-bottom: 1px solid #e9edf3;
+        white-space: nowrap;
     }
 
     .royalty-table td {
-        padding: 17px 13px;
+        padding: 18px 15px;
         font-size: 13px;
-        color: #cbd5e1;
-        border-bottom: 1px solid #29364c;
+        color: #475467;
+        border-bottom: 1px solid #f0f2f6;
         vertical-align: middle;
+        background: #ffffff;
     }
 
     .royalty-table tbody tr {
         transition: background 0.2s ease;
     }
 
-    .royalty-table tbody tr:hover {
-        background: #1e293b;
+    .royalty-table tbody tr:hover td {
+        background: #fafaff;
     }
 
     .royalty-table tbody tr:last-child td {
         border-bottom: none;
     }
 
+    /* AUTHOR */
     .royalty-author-name {
-        color: #e2e8f0;
+        color: #263449;
         font-size: 13px;
-        font-weight: 700;
+        font-weight: 800;
     }
 
     .royalty-author-email {
-        color: #94a3b8;
+        color: #98a2b3;
         font-size: 11px;
         margin-top: 5px;
     }
 
+    /* AMOUNT */
     .royalty-amount {
-        color: #34d399 !important;
+        color: #15966a !important;
         font-weight: 800;
+        white-space: nowrap;
     }
 
     .royalty-points {
-        color: #67b7f7 !important;
+        color: #5865c5 !important;
         font-weight: 800;
+        white-space: nowrap;
     }
 
+    /* PENDING */
     .royalty-pending {
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
         padding: 7px 11px;
-        border-radius: 7px;
-        background: #3b2e19;
-        color: #fbbf24;
+        border-radius: 8px;
+        background: #fff7e6;
+        border: 1px solid #fde7b0;
+        color: #b7791f;
         font-size: 11px;
-        font-weight: 700;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .royalty-pending::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #e5a12b;
     }
 
     .royalty-no-pending {
-        color: #94a3b8;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #98a2b3;
         font-size: 12px;
     }
 
+    .royalty-no-pending::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #cbd5e1;
+    }
+
+    /* DETAIL BUTTON */
     .royalty-detail-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 7px;
+        gap: 8px;
         padding: 9px 14px;
-        border-radius: 8px;
-        background: #164e63;
-        border: 1px solid #0e7490;
-        color: #a5f3fc;
+        border-radius: 9px;
+        background: #eef0ff;
+        border: 1px solid #dfe2ff;
+        color: #5965c5;
         text-decoration: none;
         font-size: 11px;
-        font-weight: 700;
+        font-weight: 800;
         transition: all 0.2s ease;
         white-space: nowrap;
     }
 
     .royalty-detail-btn:hover {
-        background: #0e7490;
-        color: #ecfeff;
-        border-color: #22d3ee;
+        background: #626ed6;
+        border-color: #626ed6;
+        color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(98, 110, 214, 0.2);
     }
 
+    .royalty-detail-btn i {
+        font-size: 11px;
+    }
+
+    /* EMPTY STATE */
     .royalty-empty {
         text-align: center;
-        padding: 40px 20px;
-        color: #94a3b8;
+        padding: 50px 20px;
+        color: #98a2b3;
         font-size: 13px;
     }
 
     .royalty-empty i {
-        font-size: 28px;
-        color: #64748b;
+        font-size: 32px;
+        color: #a5add0;
         display: block;
-        margin-bottom: 12px;
+        margin-bottom: 14px;
     }
 
-    .royalty-admin .alert-success {
-        background: #143b32;
-        border: 1px solid #16634f;
-        color: #6ee7b7;
-        border-radius: 10px;
-        font-size: 13px;
-    }
-
+    /* PAGINATION */
     .royalty-pagination {
-        margin-top: 20px;
+        margin-top: 22px;
     }
 
     .royalty-pagination nav {
@@ -188,46 +241,87 @@
     .royalty-pagination .pagination {
         gap: 5px;
         margin-bottom: 0;
+        flex-wrap: wrap;
     }
 
     .royalty-pagination .page-link {
-        background: #1e293b;
-        border: 1px solid #334155;
-        color: #cbd5e1;
-        border-radius: 7px;
+        background: #ffffff;
+        border: 1px solid #e5e9f0;
+        color: #667085;
+        border-radius: 8px;
         font-size: 12px;
+        min-width: 34px;
+        text-align: center;
+        box-shadow: none;
+        transition: all 0.2s ease;
+    }
+
+    .royalty-pagination .page-link:hover {
+        background: #f0f1ff;
+        border-color: #cfd3ff;
+        color: #5965c5;
     }
 
     .royalty-pagination .page-item.active .page-link {
-        background: #0e7490;
-        border-color: #0e7490;
-        color: #ecfeff;
+        background: #626ed6;
+        border-color: #626ed6;
+        color: #ffffff;
     }
 
     .royalty-pagination .page-item.disabled .page-link {
-        background: #172033;
-        color: #64748b;
-        border-color: #29364c;
+        background: #f8f9fb;
+        color: #c2c8d2;
+        border-color: #edf0f4;
     }
 
+    /* RESPONSIVE */
     @media (max-width: 768px) {
-        .royalty-card {
-            padding: 16px;
+        .royalty-admin {
+            padding-bottom: 20px;
         }
 
         .royalty-heading h2 {
-            font-size: 21px;
+            font-size: 22px;
+        }
+
+        .royalty-card {
+            padding: 17px;
+            border-radius: 14px;
+        }
+
+        .royalty-card h5 {
+            font-size: 15px;
+        }
+
+        .royalty-pagination nav {
+            justify-content: center;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .royalty-heading h2 {
+            font-size: 20px;
+        }
+
+        .royalty-card {
+            padding: 13px;
+        }
+
+        .royalty-card-description {
+            line-height: 1.6;
         }
     }
 </style>
 
 <div class="royalty-admin">
 
+    {{-- HEADER --}}
     <div class="royalty-heading">
         <h2>Royalti Penulis 💰</h2>
         <p>Pilih penulis untuk melihat pendapatan dan mengelola pencairan royalti.</p>
     </div>
 
+    {{-- SUCCESS ALERT --}}
     @if(session('success'))
         <div class="alert alert-success">
             <i class="fa-solid fa-circle-check me-2"></i>
@@ -235,6 +329,7 @@
         </div>
     @endif
 
+    {{-- DAFTAR PENULIS --}}
     <div class="royalty-card">
 
         <h5>Daftar Penulis</h5>
@@ -310,6 +405,7 @@
             </table>
         </div>
 
+        {{-- PAGINATION --}}
         <div class="royalty-pagination">
             {{ $authors->links() }}
         </div>
