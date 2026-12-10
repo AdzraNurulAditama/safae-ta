@@ -459,23 +459,11 @@ public function saveChapter(Request $request, $bookId, $chapterId = null)
             'description' => $request->input('description'),
         ];
 if ($statusInput === 'published') {
-
-    // Buku yang sudah disetujui atau ditolak
-    // tidak mengubah status pemeriksaan lagi.
-    if (!in_array($book->review_status, ['approved', 'rejected'])) {
-
-        $data['status'] = 'pending';
-
-        if (!in_array($book->review_status, [
-            'pending',
-            'revision',
-            'resubmitted'
-        ])) {
-            $data['review_status'] = 'pending';
-        }
-    }
-
+    // Setiap pengajuan publikasi masuk kembali ke antrean editor.
+    $data['status'] = 'pending';
+    $data['review_status'] = 'pending';
 } else {
+    // Buku tetap menjadi draf dan tidak ditampilkan ke publik.
     $data['status'] = 'draft';
 }
 

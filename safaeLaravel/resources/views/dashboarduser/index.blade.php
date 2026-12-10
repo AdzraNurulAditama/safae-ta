@@ -1,4 +1,6 @@
+
 @extends('layouts.app')
+
 @section('content')
 <div class="container py-4">
 
@@ -26,7 +28,6 @@
         </div>
     </div>
 
-    
     <div class="mb-5">
         <div class="section-title">
             <span><i class="fas fa-history me-2 text-primary"></i>Lanjutkan Membaca</span>
@@ -35,7 +36,6 @@
             <div class="col-md-4 mb-3">
                 <a href="#" class="text-decoration-none text-dark">
                     <div class="continue-card">
-                        {{-- Contoh gambar statis --}}
                         <img src="https://via.placeholder.com/150x220" class="continue-img" alt="Cover">
                         <div class="w-100">
                             <h6 class="fw-bold mb-1">Belajar Laravel 10</h6>
@@ -48,7 +48,6 @@
                     </div>
                 </a>
             </div>
-            {{-- Tambah card lain jika perlu --}}
         </div>
     </div>
 
@@ -61,6 +60,7 @@
         </div>
     </div>
 
+    {{-- SEDANG POPULER --}}
     <div class="mb-5" id="all-books">
         <div class="section-title">
             <span><i class="fas fa-fire me-2 text-danger"></i>Sedang Populer</span>
@@ -72,18 +72,35 @@
             <div class="col">
                 <div class="book-card position-relative">
                     <a href="{{ url('/books/read/'.$book->id) }}" class="text-decoration-none">
-                        <div class="book-cover-wrapper">
+                        <div class="book-cover-wrapper"
+                             style="width: 100%; height: 260px; position: relative; overflow: hidden; border-radius: 10px; background: #f1f1f1;">
+
                             @if($book->image_path)
-                                <img src="{{ asset($book->image_path) }}" class="book-cover" alt="{{ $book->title }}">
+                                <img
+                                    src="/storage/{{ ltrim($book->image_path, '/') }}"
+                                    alt="{{ $book->title }}"
+                                    style="display: block !important;
+                                           width: 100% !important;
+                                           height: 100% !important;
+                                           object-fit: cover !important;
+                                           visibility: visible !important;
+                                           opacity: 1 !important;"
+                                    onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                                >
+
+                                <div style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center; background: #f1f1f1; color: #888;">
+                                    <i class="fas fa-book fa-2x"></i>
+                                </div>
                             @else
-                                <div class="bg-light d-flex align-items-center justify-content-center h-100 text-muted">
+                                <div style="display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; background: #f1f1f1; color: #888;">
                                     <i class="fas fa-book fa-2x"></i>
                                 </div>
                             @endif
+
                             <div class="book-badge">{{ $book->genre }}</div>
                         </div>
                     </a>
-                    
+
                     <div class="book-info">
                         <a href="{{ url('/books/read/'.$book->id) }}" class="text-decoration-none text-white">
                             <div class="book-title">{{ $book->title }}</div>
@@ -98,7 +115,6 @@
                             </div>
                         </a>
 
-                        {{-- TOMBOL BOOKMARK DI SINI --}}
                         <form action="{{ route('bookmark.toggle', $book->id) }}" method="POST">
                             @csrf
                             <button type="submit" class="btn btn-sm btn-outline-primary w-100 rounded-pill">
@@ -116,40 +132,63 @@
             @endforelse
         </div>
 
-        {{-- Pagination --}}
         <div class="mt-5 d-flex justify-content-center">
             {{ $books->links() }}
         </div>
     </div>
 
+    {{-- BARU DITAMBAHKAN --}}
     <div class="mb-5">
         <div class="section-title">
             <span><i class="fas fa-clock me-2 text-info"></i>Baru Ditambahkan</span>
         </div>
+
         <div class="row g-4">
-            @foreach($books->take(3) as $book) 
+            @foreach($books->take(3) as $book)
             <div class="col-md-4">
                 <div class="card border-0 shadow-sm h-100 overflow-hidden">
                     <div class="row g-0 h-100">
+
                         <div class="col-4">
-                            @if($book->image_path)
-                                <img src="{{ asset($book->image_path) }}" class="img-fluid h-100 w-100" style="object-fit: cover;" alt="...">
-                            @else
-                                <div class="bg-light h-100 d-flex align-items-center justify-content-center"><i class="fas fa-book"></i></div>
-                            @endif
+                            <div style="width: 100%; height: 180px; overflow: hidden; background: #f1f1f1;">
+
+                                @if($book->image_path)
+                                    <img
+                                        src="/storage/{{ ltrim($book->image_path, '/') }}"
+                                        alt="{{ $book->title }}"
+                                        style="display: block !important;
+                                               width: 100% !important;
+                                               height: 100% !important;
+                                               object-fit: cover !important;
+                                               visibility: visible !important;
+                                               opacity: 1 !important;"
+                                        onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                                    >
+
+                                    <div style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center;">
+                                        <i class="fas fa-book fa-2x text-muted"></i>
+                                    </div>
+                                @else
+                                    <div style="display: flex; width: 100%; height: 100%; align-items: center; justify-content: center;">
+                                        <i class="fas fa-book fa-2x text-muted"></i>
+                                    </div>
+                                @endif
+
+                            </div>
                         </div>
+
                         <div class="col-8">
                             <div class="card-body d-flex flex-column h-100 justify-content-center">
                                 <h6 class="card-title fw-bold mb-1 text-truncate">{{ $book->title }}</h6>
                                 <p class="card-text text-muted small mb-2">{{ $book->author }}</p>
+
                                 <p class="card-text small text-secondary mb-2 line-clamp-2">
                                     {{ Str::limit($book->content, 60) }}
                                 </p>
-                                
+
                                 <div class="d-flex gap-2">
                                     <a href="{{ url('/books/read/'.$book->id) }}" class="btn btn-sm btn-outline-primary rounded-pill">Baca</a>
-                                    
-                                    {{-- TOMBOL BOOKMARK BUKU BARU --}}
+
                                     <form action="{{ route('bookmark.toggle', $book->id) }}" method="POST">
                                         @csrf
                                         <button type="submit" class="btn btn-sm btn-primary rounded-circle" title="Tambah Bookmark">
@@ -159,6 +198,7 @@
                                 </div>
                             </div>
                         </div>
+
                     </div>
                 </div>
             </div>

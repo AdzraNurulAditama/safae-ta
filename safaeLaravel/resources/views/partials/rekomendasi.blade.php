@@ -1,21 +1,15 @@
 
 {{--
     Partial rekomendasi untuk dashboard user.
-    Dipakai:  @include('partials.rekomendasi', ['rekomendasi' => $rekomendasi])
-    Wadah luar memakai kelas yang sudah ada di user/dashboard.blade.php
-    (glass-card-premium, card-header-premium, section-title-premium).
-    Isi kartu memakai kelas sendiri berawalan "rk-" supaya tidak bentrok.
 --}}
 @if (!empty($rekomendasi) && $rekomendasi['books']->isNotEmpty())
 <style>
-    /* Grid Layout */
     .rk-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
         gap: 28px 20px;
     }
 
-    /* Card Wrapper */
     .rk-card {
         display: flex;
         flex-direction: column;
@@ -23,8 +17,7 @@
         color: inherit;
         position: relative;
     }
-    
-    /* Cover Image Container */
+
     .rk-cover {
         position: relative;
         aspect-ratio: 2 / 3;
@@ -35,14 +28,13 @@
         box-shadow: 0 10px 20px -5px rgba(164, 139, 220, 0.15);
         transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    
+
     .rk-card:hover .rk-cover {
         transform: translateY(-8px);
         box-shadow: 0 20px 25px -5px rgba(185, 165, 232, 0.25), 0 8px 10px -6px rgba(185, 165, 232, 0.15);
         border-color: #b9a5e8;
     }
 
-    /* Image Styling */
     .rk-cover img {
         width: 100%;
         height: 100%;
@@ -51,11 +43,10 @@
         transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    .rk-card:hover .rk-cover img { 
-        transform: scale(1.08); 
+    .rk-card:hover .rk-cover img {
+        transform: scale(1.08);
     }
 
-    /* Fallback Cover */
     .rk-fallback {
         width: 100%;
         height: 100%;
@@ -76,7 +67,6 @@
         background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(207, 130, 151, 0.15));
     }
 
-    /* Hover Overlay & Action Button */
     .rk-overlay {
         position: absolute;
         inset: 0;
@@ -110,7 +100,6 @@
         transform: translateY(0);
     }
 
-    /* Premium Badge */
     .rk-premium {
         position: absolute;
         top: 10px;
@@ -131,7 +120,6 @@
         z-index: 2;
     }
 
-    /* Text Typography */
     .rk-info {
         padding-top: 12px;
         display: flex;
@@ -166,7 +154,6 @@
         margin-bottom: 8px;
     }
 
-    /* Genre Chip */
     .rk-chip-wrapper {
         margin-top: auto;
     }
@@ -189,7 +176,6 @@
         border-color: #b9a5e8;
     }
 
-    /* Header Subtitle */
     .rk-sub {
         font-size: 0.85rem;
         color: #89839f;
@@ -206,15 +192,16 @@
                     @if ($rekomendasi['sumber'] === 'model')
                         <span class="p-2 rounded-circle bg-info bg-opacity-10">
                             <i class="fas fa-wand-magic-sparkles text-info"></i>
-                        </span> 
+                        </span>
                         Rekomendasi untukmu
                     @else
                         <span class="p-2 rounded-circle bg-danger bg-opacity-10">
                             <i class="fas fa-fire text-danger"></i>
-                        </span> 
+                        </span>
                         Buku populer untukmu
                     @endif
                 </h5>
+
                 <p class="rk-sub ms-1">
                     @if ($rekomendasi['sumber'] === 'model')
                         Disesuaikan khusus berdasarkan riwayat dan minat bacamu.
@@ -229,13 +216,25 @@
                     @foreach ($rekomendasi['books'] as $book)
                         @php
                             $cover = $book->image_path ?: $book->cover_image;
+
+                            $coverUrl = $cover
+                                ? '/storage/' . ltrim($cover, '/')
+                                : null;
                         @endphp
+
                         <a href="{{ route('fullbacaan.show', $book->id) }}" class="rk-card">
                             <div class="rk-cover">
-                                @if ($cover)
-                                    <img src="{{ asset($cover) }}" alt="{{ $book->title }}" loading="lazy">
+                                @if ($coverUrl)
+                                    <img
+                                        src="{{ $coverUrl }}"
+                                        alt="{{ $book->title }}"
+                                        loading="lazy"
+                                        onerror="this.onerror=null; this.src='https://placehold.co/300x450/eef2f8/8b96aa?text=No+Cover';"
+                                    >
                                 @else
-                                    <div class="rk-fallback">{{ Str::upper(Str::substr($book->title, 0, 1)) }}</div>
+                                    <div class="rk-fallback">
+                                        {{ Str::upper(Str::substr($book->title, 0, 1)) }}
+                                    </div>
                                 @endif
 
                                 @if ($book->is_premium)
@@ -243,8 +242,7 @@
                                         <i class="fas fa-crown"></i> Premium
                                     </span>
                                 @endif
-                                
-                                {{-- Hover Overlay Button Baru --}}
+
                                 <div class="rk-overlay">
                                     <div class="rk-read-btn">Mulai Baca</div>
                                 </div>
@@ -252,7 +250,12 @@
 
                             <div class="rk-info">
                                 <div class="rk-title">{{ $book->title }}</div>
-                                <div class="rk-author"><i class="fas fa-pen-nib ms-1 me-1" style="font-size: 0.7rem"></i> {{ $book->author }}</div>
+
+                                <div class="rk-author">
+                                    <i class="fas fa-pen-nib ms-1 me-1" style="font-size: 0.7rem"></i>
+                                    {{ $book->author }}
+                                </div>
+
                                 @if ($book->genre)
                                     <div class="rk-chip-wrapper">
                                         <span class="rk-chip">{{ $book->genre }}</span>
