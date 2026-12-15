@@ -7,18 +7,24 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class ReadingHistory extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
-    'user_id',
-    'book_id',
-    'progress',
-    'status',
-    'progress_percentage',
-    'last_read_at',
-    'bukti_progress',
-];
-       protected $casts = [
+        'user_id',
+        'book_id',
+        'last_page',
+        'total_pages',
+        'progress',
+        'status',
+        'progress_percentage',
+        'last_read_at',
+        'bukti_progress',
+    ];
+
+    protected $casts = [
         'last_read_at' => 'datetime',
     ];
+
     public function user()
     {
         return $this->belongsTo(User::class);
@@ -29,4 +35,3 @@ class ReadingHistory extends Model
         return $this->belongsTo(Book::class);
     }
 }
-

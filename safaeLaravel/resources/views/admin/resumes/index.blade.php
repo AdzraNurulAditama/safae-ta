@@ -11,7 +11,7 @@
         margin: 0 auto;
         padding: 28px 24px 50px;
         font-family: 'Plus Jakarta Sans', sans-serif;
-        color: #263247;
+        color: #1e293b;
     }
 
     /* HEADER */
@@ -28,7 +28,7 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        color: #8063d8;
+        color: #0891b2;
         font-size: 12px;
         font-weight: 800;
         letter-spacing: 1.2px;
@@ -39,11 +39,11 @@
         font-size: 32px;
         font-weight: 800;
         margin: 0 0 8px;
-        color: #202b42;
+        color: #1e293b;
     }
 
     .resume-header p {
-        color: #8490a5;
+        color: #64748b;
         font-size: 14px;
         margin: 0;
     }
@@ -58,13 +58,13 @@
 
     .resume-stat-card {
         background: #fff;
-        border: 1px solid #edf0f6;
-        border-radius: 18px;
+        border: 1px solid #e8edf3;
+        border-radius: 16px;
         padding: 20px;
         display: flex;
         align-items: center;
         gap: 15px;
-        box-shadow: 0 5px 18px rgba(37, 48, 75, .04);
+        box-shadow: 0 5px 18px rgba(15, 23, 42, .035);
         min-width: 0;
     }
 
@@ -75,28 +75,28 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        border-radius: 14px;
+        border-radius: 13px;
         font-size: 19px;
     }
 
     .resume-stat-icon.purple {
-        color: #8063d8;
-        background: #f0ebff;
+        color: #0891b2;
+        background: #ecfeff;
     }
 
     .resume-stat-icon.blue {
-        color: #4388dc;
-        background: #eaf3ff;
+        color: #2563eb;
+        background: #eff6ff;
     }
 
     .resume-stat-icon.green {
-        color: #2ba77b;
-        background: #e8f8f1;
+        color: #047857;
+        background: #ecfdf5;
     }
 
     .resume-stat-icon.pink {
-        color: #dc6b9a;
-        background: #fff0f5;
+        color: #db2777;
+        background: #fdf2f8;
     }
 
     .resume-stat-info {
@@ -105,14 +105,14 @@
 
     .resume-stat-info span {
         display: block;
-        color: #8993a6;
+        color: #64748b;
         font-size: 13px;
         font-weight: 600;
         margin-bottom: 5px;
     }
 
     .resume-stat-info h3 {
-        color: #263247;
+        color: #1e293b;
         font-size: 27px;
         font-weight: 800;
         margin: 0;
@@ -121,16 +121,16 @@
     /* PANEL */
     .resume-panel {
         background: #fff;
-        border: 1px solid #edf0f6;
-        border-radius: 20px;
-        box-shadow: 0 6px 24px rgba(37, 48, 75, .045);
+        border: 1px solid #e8edf3;
+        border-radius: 18px;
+        box-shadow: 0 6px 24px rgba(15, 23, 42, .035);
         overflow: hidden;
         margin-bottom: 22px;
     }
 
     .resume-panel-header {
         padding: 22px 24px;
-        border-bottom: 1px solid #edf0f6;
+        border-bottom: 1px solid #e8edf3;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -141,12 +141,12 @@
     .resume-panel-header h5 {
         font-size: 17px;
         font-weight: 800;
-        color: #263247;
+        color: #1e293b;
         margin: 0 0 5px;
     }
 
     .resume-panel-header p {
-        color: #929caf;
+        color: #64748b;
         font-size: 13px;
         margin: 0;
     }
@@ -154,8 +154,8 @@
     /* FILTER */
     .resume-filter {
         padding: 22px 24px;
-        background: #fcfcff;
-        border-bottom: 1px solid #edf0f6;
+        background: #f8fafc;
+        border-bottom: 1px solid #e8edf3;
     }
 
     .resume-filter-grid {
@@ -167,7 +167,7 @@
 
     .resume-filter-group label {
         display: block;
-        color: #59657b;
+        color: #334155;
         font-size: 13px;
         font-weight: 700;
         margin-bottom: 8px;
@@ -177,10 +177,10 @@
     .resume-filter .form-select {
         width: 100%;
         min-height: 43px;
-        border: 1px solid #e3e7f0;
-        border-radius: 10px;
+        border: 1px solid #e2e8f0;
+        border-radius: 9px;
         background-color: #fff;
-        color: #344158;
+        color: #334155;
         font-family: inherit;
         font-size: 13px;
         padding: 9px 12px;
@@ -189,8 +189,8 @@
 
     .resume-filter .form-control:focus,
     .resume-filter .form-select:focus {
-        border-color: #a38be8;
-        box-shadow: 0 0 0 3px rgba(128, 99, 216, .10);
+        border-color: #0891b2;
+        box-shadow: 0 0 0 3px rgba(8, 145, 178, .10);
     }
 
     .resume-filter-actions {
@@ -206,7 +206,7 @@
         justify-content: center;
         gap: 7px;
         padding: 10px 17px;
-        border-radius: 10px;
+        border-radius: 9px;
         border: none;
         font-family: inherit;
         font-size: 13px;
@@ -218,33 +218,34 @@
 
     .resume-btn-filter {
         color: #fff;
-        background: #8063d8;
+        background: #0891b2;
     }
 
     .resume-btn-filter:hover {
-        background: #6d50c4;
+        background: #0e7490;
         color: #fff;
     }
 
     .resume-btn-reset {
-        color: #68758c;
-        background: #eef0f6;
+        color: #64748b;
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
     }
 
     .resume-btn-reset:hover {
-        background: #e3e6ef;
-        color: #344158;
+        background: #e2e8f0;
+        color: #334155;
     }
 
     /* TABLE */
     .resume-table-wrap {
         width: 100%;
-        overflow: hidden;
+        overflow-x: auto;
     }
 
     .resume-table {
         width: 100%;
-        min-width: 0;
+        min-width: 1050px;
         table-layout: fixed;
         border-collapse: separate;
         border-spacing: 0;
@@ -252,14 +253,14 @@
     }
 
     .resume-table thead th {
-        background: #f8f7fc;
-        color: #788399;
+        background: #f8fafc;
+        color: #64748b;
         font-size: 11px;
         font-weight: 800;
         letter-spacing: .3px;
         text-transform: uppercase;
         padding: 16px 8px;
-        border-bottom: 1px solid #edf0f6;
+        border-bottom: 1px solid #e8edf3;
         white-space: normal;
         overflow-wrap: break-word;
         vertical-align: middle;
@@ -267,10 +268,10 @@
 
     .resume-table tbody td {
         padding: 16px 8px;
-        color: #536078;
+        color: #475569;
         font-size: 12px;
         font-weight: 500;
-        border-bottom: 1px solid #f0f2f7;
+        border-bottom: 1px solid #edf1f5;
         vertical-align: middle;
         overflow-wrap: anywhere;
     }
@@ -280,7 +281,7 @@
     }
 
     .resume-table tbody tr:hover {
-        background: #fcfbff;
+        background: #f8fafc;
     }
 
     /* LEBAR KOLOM */
@@ -292,27 +293,27 @@
 
     .resume-table th:nth-child(2),
     .resume-table td:nth-child(2) {
-        width: 15%;
+        width: 14%;
     }
 
     .resume-table th:nth-child(3),
     .resume-table td:nth-child(3) {
-        width: 14%;
+        width: 13%;
     }
 
     .resume-table th:nth-child(4),
     .resume-table td:nth-child(4) {
-        width: 15%;
+        width: 14%;
     }
 
     .resume-table th:nth-child(5),
     .resume-table td:nth-child(5) {
-        width: 10%;
+        width: 9%;
     }
 
     .resume-table th:nth-child(6),
     .resume-table td:nth-child(6) {
-        width: 10%;
+        width: 9%;
     }
 
     .resume-table th:nth-child(7),
@@ -323,12 +324,12 @@
 
     .resume-table th:nth-child(8),
     .resume-table td:nth-child(8) {
-        width: 15%;
+        width: 12%;
     }
 
     .resume-table th:nth-child(9),
     .resume-table td:nth-child(9) {
-        width: 10%;
+        width: 18%;
         text-align: center;
     }
 
@@ -346,15 +347,15 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        border-radius: 10px;
-        background: #f0ebff;
-        color: #8063d8;
+        border-radius: 9px;
+        background: #ecfeff;
+        color: #0891b2;
         font-size: 12px;
         font-weight: 800;
     }
 
     .resume-user-name {
-        color: #344158;
+        color: #334155;
         font-size: 12px;
         font-weight: 700;
         line-height: 1.5;
@@ -362,7 +363,7 @@
     }
 
     .resume-book-name {
-        color: #344158;
+        color: #334155;
         font-size: 12px;
         font-weight: 700;
         line-height: 1.5;
@@ -370,14 +371,14 @@
     }
 
     .resume-title-text {
-        color: #5e6a80;
+        color: #475569;
         font-size: 12px;
         line-height: 1.5;
         overflow-wrap: anywhere;
     }
 
     .resume-date {
-        color: #7d899e;
+        color: #64748b;
         font-size: 11px;
         line-height: 1.5;
     }
@@ -389,7 +390,7 @@
         justify-content: center;
         gap: 5px;
         padding: 6px 8px;
-        border-radius: 8px;
+        border-radius: 7px;
         font-size: 10px;
         font-weight: 800;
         line-height: 1.3;
@@ -398,48 +399,96 @@
     }
 
     .resume-badge.public {
-        color: #258b66;
-        background: #e8f8f1;
+        color: #047857;
+        background: #ecfdf5;
+        border: 1px solid #a7f3d0;
     }
 
     .resume-badge.private {
-        color: #778196;
-        background: #f0f2f6;
+        color: #64748b;
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
     }
 
     .resume-badge.spoiler {
-        color: #d18a31;
-        background: #fff5e6;
+        color: #b45309;
+        background: #fffbeb;
+        border: 1px solid #fde68a;
     }
 
     .resume-badge.safe {
-        color: #4388dc;
-        background: #eaf3ff;
+        color: #2563eb;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
     }
 
-    /* BUTTON DETAIL */
-    .resume-btn-detail {
+    /* TOMBOL AKSI */
+    .resume-action-buttons {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .resume-btn-detail,
+    .resume-btn-edit,
+    .resume-btn-delete {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 5px;
-        min-height: 34px;
+        min-height: 32px;
         padding: 0 9px;
-        border: 1px solid #e7e0fb;
-        border-radius: 9px;
-        background: #f5f1ff;
-        color: #8063d8;
+        border-radius: 8px;
         font-family: inherit;
-        font-size: 11px;
+        font-size: 10px;
         font-weight: 800;
         white-space: nowrap;
+        text-decoration: none;
+        cursor: pointer;
         transition: .2s ease;
     }
 
+    .resume-btn-detail {
+        border: 1px solid #a5f3fc;
+        background: #ecfeff;
+        color: #0891b2;
+    }
+
     .resume-btn-detail:hover {
-        background: #8063d8;
+        background: #0891b2;
         color: #fff;
-        border-color: #8063d8;
+        border-color: #0891b2;
+    }
+
+    .resume-btn-edit {
+        border: 1px solid #fde68a;
+        background: #fffbeb;
+        color: #b45309;
+    }
+
+    .resume-btn-edit:hover {
+        background: #d97706;
+        color: #fff;
+        border-color: #d97706;
+    }
+
+    .resume-btn-delete {
+        border: 1px solid #fecaca;
+        background: #fef2f2;
+        color: #dc2626;
+    }
+
+    .resume-btn-delete:hover {
+        background: #dc2626;
+        color: #fff;
+        border-color: #dc2626;
+    }
+
+    .resume-delete-form {
+        display: inline-flex;
+        margin: 0;
     }
 
     /* EMPTY STATE */
@@ -450,27 +499,27 @@
 
     .resume-empty i {
         display: block;
-        color: #c4b5ed;
+        color: #94a3b8;
         font-size: 35px;
         margin-bottom: 12px;
     }
 
     .resume-empty strong {
         display: block;
-        color: #46536a;
+        color: #334155;
         font-size: 15px;
         margin-bottom: 5px;
     }
 
     .resume-empty span {
-        color: #929caf;
+        color: #64748b;
         font-size: 13px;
     }
 
     /* PAGINATION */
     .resume-pagination {
         padding: 18px 24px;
-        border-top: 1px solid #edf0f6;
+        border-top: 1px solid #e8edf3;
         display: flex;
         justify-content: flex-end;
     }
@@ -488,52 +537,57 @@
     .resume-pagination .page-link {
         border: none;
         border-radius: 8px;
-        color: #69758a;
+        color: #64748b;
         font-size: 12px;
         font-weight: 700;
         padding: 8px 12px;
-        background: #f5f6fa;
+        background: #f1f5f9;
+    }
+
+    .resume-pagination .page-link:hover {
+        background: #ecfeff;
+        color: #0891b2;
     }
 
     .resume-pagination .page-item.active .page-link {
-        background: #8063d8;
+        background: #0891b2;
         color: #fff;
     }
 
     /* MODAL DETAIL */
     .resume-modal .modal-content {
         border: none;
-        border-radius: 20px;
+        border-radius: 18px;
         overflow: hidden;
-        box-shadow: 0 20px 60px rgba(28, 35, 58, .18);
+        box-shadow: 0 20px 60px rgba(15, 23, 42, .15);
     }
 
     .resume-modal .modal-header {
         padding: 22px 25px;
-        border-bottom: 1px solid #edf0f6;
+        border-bottom: 1px solid #e8edf3;
         background: #fff;
     }
 
     .resume-modal .modal-title {
-        color: #263247;
+        color: #1e293b;
         font-size: 19px;
         font-weight: 800;
     }
 
     .resume-modal .modal-subtitle {
-        color: #929caf;
+        color: #64748b;
         font-size: 13px;
         margin-top: 5px;
     }
 
     .resume-modal .modal-body {
         padding: 24px 25px;
-        background: #fcfcff;
+        background: #f8fafc;
     }
 
     .resume-modal .modal-footer {
         padding: 15px 25px;
-        border-top: 1px solid #edf0f6;
+        border-top: 1px solid #e8edf3;
         background: #fff;
     }
 
@@ -546,15 +600,15 @@
 
     .resume-detail-item {
         background: #fff;
-        border: 1px solid #edf0f6;
-        border-radius: 12px;
+        border: 1px solid #e8edf3;
+        border-radius: 11px;
         padding: 14px 15px;
         min-width: 0;
     }
 
     .resume-detail-item span {
         display: block;
-        color: #929caf;
+        color: #64748b;
         font-size: 12px;
         font-weight: 600;
         margin-bottom: 7px;
@@ -562,7 +616,7 @@
 
     .resume-detail-item strong {
         display: block;
-        color: #344158;
+        color: #334155;
         font-size: 14px;
         font-weight: 700;
         overflow-wrap: anywhere;
@@ -570,21 +624,21 @@
 
     .resume-detail-section {
         background: #fff;
-        border: 1px solid #edf0f6;
-        border-radius: 13px;
+        border: 1px solid #e8edf3;
+        border-radius: 11px;
         padding: 17px;
         margin-top: 14px;
     }
 
     .resume-detail-section h6 {
-        color: #344158;
+        color: #334155;
         font-size: 14px;
         font-weight: 800;
         margin-bottom: 12px;
     }
 
     .resume-detail-content {
-        color: #58657b;
+        color: #475569;
         font-size: 14px;
         line-height: 1.8;
         white-space: pre-wrap;
@@ -597,14 +651,20 @@
     }
 
     .resume-modal-close {
-        border: none;
-        background: #f0f2f7;
-        color: #657188;
-        border-radius: 9px;
+        border: 1px solid #e2e8f0;
+        background: #f1f5f9;
+        color: #64748b;
+        border-radius: 8px;
         padding: 9px 16px;
         font-family: inherit;
         font-size: 13px;
         font-weight: 700;
+        transition: .2s;
+    }
+
+    .resume-modal-close:hover {
+        background: #e2e8f0;
+        color: #334155;
     }
 
     /* RESPONSIVE */
@@ -631,11 +691,6 @@
         .resume-book-name,
         .resume-title-text {
             font-size: 11px;
-        }
-
-        .resume-btn-detail {
-            font-size: 10px;
-            padding: 0 6px;
         }
     }
 
@@ -713,12 +768,6 @@
         .resume-badge {
             font-size: 9px;
             padding: 4px;
-        }
-
-        .resume-btn-detail {
-            font-size: 9px;
-            min-height: 29px;
-            padding: 0 5px;
         }
     }
 
@@ -823,7 +872,10 @@
 
         <div class="resume-panel-header">
             <div>
-                <h5><i class="fa-solid fa-list-ul me-2" style="color:#8063d8;"></i>Daftar Resume</h5>
+                <h5>
+                    <i class="fa-solid fa-list-ul me-2" style="color:#0891b2;"></i>
+                    Daftar Resume
+                </h5>
                 <p>Daftar resume yang telah dibuat oleh pengguna.</p>
             </div>
         </div>
@@ -923,7 +975,7 @@
                         <th>Visibilitas</th>
                         <th>Likes</th>
                         <th>Tanggal</th>
-                        <th>Detail</th>
+                        <th>Aksi</th>
                     </tr>
                 </thead>
 
@@ -989,7 +1041,7 @@
                             </td>
 
                             <td>
-                                <span style="font-weight:700;color:#dc6b9a;">
+                                <span style="font-weight:700;color:#db2777;">
                                     <i class="fa-solid fa-heart me-1"></i>
                                     {{ $resume->likes_count ?? 0 }}
                                 </span>
@@ -1003,16 +1055,53 @@
                                 </div>
                             </td>
 
+                            {{-- AKSI DETAIL, EDIT, HAPUS --}}
                             <td>
-                                <button
-                                    type="button"
-                                    class="resume-btn-detail"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#resumeModal{{ $resume->id }}"
-                                >
-                                    <i class="fa-solid fa-eye"></i>
-                                    Detail
-                                </button>
+                                <div class="resume-action-buttons">
+
+                                    {{-- DETAIL --}}
+                                    <button
+                                        type="button"
+                                        class="resume-btn-detail"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#resumeModal{{ $resume->id }}"
+                                        title="Lihat Detail"
+                                    >
+                                        <i class="fa-solid fa-eye"></i>
+                                        Detail
+                                    </button>
+
+                                    {{-- EDIT --}}
+                                    <a
+                                        href="{{ route('admin.resumes.edit', $resume->id) }}"
+                                        class="resume-btn-edit"
+                                        title="Edit Resume"
+                                    >
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                        Edit
+                                    </a>
+
+                                    {{-- HAPUS --}}
+                                    <form
+                                        action="{{ route('admin.resumes.destroy', $resume->id) }}"
+                                        method="POST"
+                                        class="resume-delete-form"
+                                        onsubmit="return confirm('Apakah kamu yakin ingin menghapus resume ini? Data yang dihapus tidak dapat dikembalikan.')"
+                                    >
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button
+                                            type="submit"
+                                            class="resume-btn-delete"
+                                            title="Hapus Resume"
+                                        >
+                                            <i class="fa-solid fa-trash"></i>
+                                            Hapus
+                                        </button>
+                                    </form>
+
+                                </div>
                             </td>
                         </tr>
 
@@ -1061,7 +1150,7 @@
                 <div class="modal-header">
                     <div>
                         <h5 class="modal-title" id="resumeModalLabel{{ $resume->id }}">
-                            <i class="fa-solid fa-file-lines me-2" style="color:#8063d8;"></i>
+                            <i class="fa-solid fa-file-lines me-2" style="color:#0891b2;"></i>
                             Detail Resume
                         </h5>
                         <div class="modal-subtitle">
@@ -1105,7 +1194,7 @@
                         <div class="resume-detail-item">
                             <span>Total Likes</span>
                             <strong>
-                                <i class="fa-solid fa-heart me-1" style="color:#dc6b9a;"></i>
+                                <i class="fa-solid fa-heart me-1" style="color:#db2777;"></i>
                                 {{ $resume->likes_count ?? 0 }} Likes
                             </strong>
                         </div>
@@ -1128,7 +1217,7 @@
 
                     <div class="resume-detail-section">
                         <h6>
-                            <i class="fa-solid fa-heading me-2" style="color:#8063d8;"></i>
+                            <i class="fa-solid fa-heading me-2" style="color:#0891b2;"></i>
                             Judul Resume
                         </h6>
 
@@ -1137,7 +1226,7 @@
 
                     <div class="resume-detail-section">
                         <h6>
-                            <i class="fa-solid fa-align-left me-2" style="color:#8063d8;"></i>
+                            <i class="fa-solid fa-align-left me-2" style="color:#0891b2;"></i>
                             Isi Resume
                         </h6>
 
@@ -1146,7 +1235,7 @@
 
                     <div class="resume-detail-section">
                         <h6>
-                            <i class="fa-solid fa-clock me-2" style="color:#8063d8;"></i>
+                            <i class="fa-solid fa-clock me-2" style="color:#0891b2;"></i>
                             Informasi Pembaruan
                         </h6>
 

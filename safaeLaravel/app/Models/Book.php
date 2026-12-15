@@ -33,12 +33,27 @@ class Book extends Model
      */
     protected $appends = ['image_url'];
 
-    public function getImageUrlAttribute()
-    {
-        return $this->image_path
-            ? asset('storage/' . $this->image_path)
-            : null;
+   public function getImageUrlAttribute()
+{
+    $path = $this->image_path;
+
+    if (!$path) {
+        return asset('images/default-book.png');
     }
+
+    // Jika gambar berasal dari API
+    if (filter_var($path, FILTER_VALIDATE_URL)) {
+        return $path;
+    }
+
+    // Jika path sudah diawali /storage/
+    if (str_starts_with($path, '/storage/')) {
+        return asset(ltrim($path, '/'));
+    }
+
+    // Jika path berupa covers/namafile.jpg
+    return asset('storage/' . ltrim($path, '/'));
+}
 
     public function reviews()
     {

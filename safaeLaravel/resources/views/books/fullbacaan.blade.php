@@ -571,41 +571,78 @@
                     </div>
                 </div>
 
-                <!-- AKSI TAMBAHAN -->
-                <div class="action-grid">
+            
+<!-- AKSI TAMBAHAN -->
+<div class="action-grid">
 
-                    @unless($isChapterLocked ?? false)
-                        <a href="{{ route('resume.create', $buku->id) }}"
-                           class="btn-action-card blue-accent">
-                            <i class="fa-solid fa-pen"></i> Tulis Resume
-                        </a>
-                    @endunless
+    {{-- TOMBOL BOOKMARK --}}
+    @auth
+        @if($isBookmarked ?? false)
+            <button type="button"
+                    class="btn-action-card bookmark-added"
+                    disabled>
+                <i class="fa-solid fa-bookmark"></i>
+                Sudah di Bookmark
+            </button>
+        @else
+            <form action="{{ route('bookmark.store') }}"
+                  method="POST"
+                  class="bookmark-form">
+                @csrf
 
-                    <a href="{{ route('ulasan.index', ['id' => $buku->id]) }}"
-                       class="btn-action-card yellow-accent">
-                        <i class="fa-solid fa-star"></i> Beri Ulasan
-                    </a>
+                <input type="hidden" name="book_id" value="{{ $buku->id }}">
 
-                    @unless($isChapterLocked ?? false)
-                        <a href="{{ route('komentar.index', ['bookId' => $buku->id, 'page' => $page]) }}"
-                           class="btn-action-card yellow-accent">
-                            <i class="fa-solid fa-comments"></i> Komentar
-                        </a>
-                    @endunless
+                <button type="submit" class="btn-action-card bookmark-add">
+                    <i class="fa-regular fa-bookmark"></i>
+                    Tambah ke Bookmark
+                </button>
+            </form>
+        @endif
+    @else
+        <a href="{{ route('login') }}" class="btn-action-card bookmark-add">
+            <i class="fa-regular fa-bookmark"></i>
+            Login untuk Bookmark
+        </a>
+    @endauth
 
-                    @if($buku->is_premium)
-                    <a href="{{ route('premium.daftar-bab', $buku->id) }}"
-                    class="btn-action-card">
-                        <i class="fa-solid fa-list"></i>
-                        Daftar Bab
-                    </a>
-                @else
-                    <a href="{{ route('book.daftar-bab', $buku->id) }}"
-                    class="btn-action-card">
-                        <i class="fa-solid fa-list"></i>
-                        Daftar Bab
-                    </a>
-                @endif
+    {{-- KOMENTAR --}}
+    @unless($isChapterLocked ?? false)
+        <a href="{{ route('komentar.index', ['bookId' => $buku->id, 'page' => $page]) }}"
+           class="btn-action-card yellow-accent">
+            <i class="fa-solid fa-comments"></i> Komentar
+        </a>
+    @endunless
+
+    {{-- DAFTAR BAB --}}
+    @if($buku->is_premium)
+        <a href="{{ route('premium.daftar-bab', $buku->id) }}"
+           class="btn-action-card">
+            <i class="fa-solid fa-list"></i>
+            Daftar Bab
+        </a>
+    @else
+        <a href="{{ route('book.daftar-bab', $buku->id) }}"
+           class="btn-action-card">
+            <i class="fa-solid fa-list"></i>
+            Daftar Bab
+        </a>
+    @endif
+
+    {{-- RESUME DAN ULASAN HANYA DI BAB TERAKHIR --}}
+    @if($page >= $totalHalaman && !($isChapterLocked ?? false))
+        <a href="{{ route('resume.create', $buku->id) }}"
+           class="btn-action-card blue-accent">
+            <i class="fa-solid fa-pen"></i> Tulis Resume
+        </a>
+
+        <a href="{{ route('ulasan.index', ['id' => $buku->id]) }}"
+           class="btn-action-card yellow-accent">
+            <i class="fa-solid fa-star"></i> Beri Ulasan
+        </a>
+    @endif
+
+</div>
+
 
                 </div>
 

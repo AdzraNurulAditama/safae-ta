@@ -9,7 +9,7 @@
 <style>
     .bookmark-page {
         font-family: 'Plus Jakarta Sans', sans-serif;
-        color: #263247;
+        color: #1e293b;
         padding: 12px 0 35px;
     }
 
@@ -30,8 +30,9 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        color: #8064d8;
-        background: #f1edff;
+        color: #0891b2;
+        background: #ecfeff;
+        border: 1px solid #a5f3fc;
         padding: 7px 12px;
         border-radius: 30px;
         font-size: 10px;
@@ -43,13 +44,13 @@
     .bookmark-header h2 {
         font-size: 27px;
         font-weight: 800;
-        color: #202b40;
+        color: #1e293b;
         margin: 0 0 7px;
         letter-spacing: -.7px;
     }
 
     .bookmark-header p {
-        color: #8791a3;
+        color: #64748b;
         font-size: 13px;
         margin: 0;
     }
@@ -61,8 +62,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #8064d8;
-        background: linear-gradient(135deg, #f0ebff, #e8eaff);
+        color: #0891b2;
+        background: linear-gradient(135deg, #ecfeff, #cffafe);
         font-size: 22px;
         flex-shrink: 0;
     }
@@ -71,18 +72,18 @@
     .bookmark-stat-card {
         position: relative;
         background: #fff;
-        border: 1px solid #edf0f6;
-        border-radius: 17px;
+        border: 1px solid #e8edf3;
+        border-radius: 16px;
         padding: 21px;
         height: 100%;
         overflow: hidden;
-        box-shadow: 0 5px 20px rgba(35, 45, 75, .035);
+        box-shadow: 0 4px 16px rgba(15, 23, 42, .035);
         transition: .25s ease;
     }
 
     .bookmark-stat-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 10px 25px rgba(35, 45, 75, .07);
+        transform: translateY(-3px);
+        box-shadow: 0 9px 22px rgba(15, 23, 42, .07);
     }
 
     .bookmark-stat-top {
@@ -102,25 +103,25 @@
         font-size: 17px;
     }
 
-    .stat-purple {
-        background: #f0ebff;
-        color: #8064d8;
+    .stat-cyan {
+        background: #ecfeff;
+        color: #0891b2;
     }
 
     .stat-blue {
-        background: #eaf3ff;
-        color: #4c8de8;
+        background: #eff6ff;
+        color: #2563eb;
     }
 
-    .stat-pink {
-        background: #fff0f5;
-        color: #e77ba4;
+    .stat-green {
+        background: #ecfdf5;
+        color: #047857;
     }
 
     .bookmark-stat-label {
         font-size: 12px;
         font-weight: 700;
-        color: #8993a5;
+        color: #64748b;
         margin-bottom: 5px;
     }
 
@@ -128,12 +129,12 @@
         font-size: 28px;
         line-height: 1.2;
         font-weight: 800;
-        color: #263247;
+        color: #1e293b;
         letter-spacing: -.8px;
     }
 
     .bookmark-stat-desc {
-        color: #a0a8b6;
+        color: #94a3b8;
         font-size: 11px;
         margin-top: 7px;
     }
@@ -141,11 +142,11 @@
     /* PANEL */
     .bookmark-panel {
         background: #fff;
-        border: 1px solid #edf0f6;
-        border-radius: 17px;
+        border: 1px solid #e8edf3;
+        border-radius: 16px;
         padding: 23px;
         margin-bottom: 22px;
-        box-shadow: 0 5px 20px rgba(35, 45, 75, .035);
+        box-shadow: 0 4px 16px rgba(15, 23, 42, .035);
     }
 
     .bookmark-panel-header {
@@ -169,13 +170,13 @@
         align-items: center;
         justify-content: center;
         border-radius: 12px;
-        background: #f1edff;
-        color: #8064d8;
+        background: #ecfeff;
+        color: #0891b2;
         font-size: 15px;
     }
 
     .bookmark-panel-title h5 {
-        color: #263247;
+        color: #1e293b;
         font-size: 15px;
         font-weight: 800;
         margin: 0;
@@ -183,14 +184,14 @@
 
     .bookmark-panel-title p {
         font-size: 11px;
-        color: #9aa3b2;
+        color: #94a3b8;
         margin: 4px 0 0;
     }
 
     /* FILTER */
     .bookmark-filter .form-label {
         font-size: 11px;
-        color: #596579;
+        color: #475569;
         font-weight: 700;
         margin-bottom: 8px;
     }
@@ -198,30 +199,30 @@
     .bookmark-filter .form-control,
     .bookmark-filter .form-select {
         height: 43px;
-        border: 1px solid #e6eaf1;
+        border: 1px solid #e2e8f0;
         border-radius: 10px;
         font-size: 12px;
-        color: #354157;
-        background-color: #fbfcfe;
+        color: #334155;
+        background-color: #f8fafc;
         box-shadow: none;
     }
 
     .bookmark-filter .form-control:focus,
     .bookmark-filter .form-select:focus {
-        border-color: #a995eb;
+        border-color: #67e8f9;
         background: #fff;
-        box-shadow: 0 0 0 3px rgba(128, 100, 216, .10);
+        box-shadow: 0 0 0 3px rgba(8, 145, 178, .10);
     }
 
     .bookmark-filter .form-control::placeholder {
-        color: #aab2bf;
+        color: #94a3b8;
     }
 
     .btn-bookmark-filter {
         height: 43px;
         border: none;
         border-radius: 10px;
-        background: #8064d8;
+        background: #0891b2;
         color: #fff;
         padding: 0 17px;
         font-size: 12px;
@@ -230,7 +231,7 @@
     }
 
     .btn-bookmark-filter:hover {
-        background: #6e51c5;
+        background: #0e7490;
         color: #fff;
         transform: translateY(-1px);
     }
@@ -238,9 +239,9 @@
     .btn-bookmark-reset {
         height: 43px;
         border-radius: 10px;
-        background: #f2f4f8;
-        color: #657086;
-        border: 1px solid #e9edf3;
+        background: #f1f5f9;
+        color: #475569;
+        border: 1px solid #e2e8f0;
         padding: 0 15px;
         font-size: 12px;
         font-weight: 700;
@@ -252,8 +253,8 @@
     }
 
     .btn-bookmark-reset:hover {
-        background: #e8ebf2;
-        color: #354157;
+        background: #e2e8f0;
+        color: #1e293b;
     }
 
     /* BADGE */
@@ -261,8 +262,9 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: #f1edff;
-        color: #8064d8;
+        background: #ecfeff;
+        border: 1px solid #a5f3fc;
+        color: #0891b2;
         padding: 7px 11px;
         border-radius: 30px;
         font-size: 11px;
@@ -279,15 +281,15 @@
     }
 
     .bookmark-table thead th {
-        background: #f8f9fc;
-        color: #8791a3;
+        background: #f8fafc;
+        color: #64748b;
         font-size: 10px;
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: .5px;
         padding: 14px 13px;
-        border-top: 1px solid #edf0f5;
-        border-bottom: 1px solid #edf0f5;
+        border-top: 1px solid #e8edf3;
+        border-bottom: 1px solid #e8edf3;
         white-space: nowrap;
     }
 
@@ -301,9 +303,9 @@
 
     .bookmark-table tbody td {
         padding: 15px 13px;
-        color: #566176;
+        color: #475569;
         font-size: 12px;
-        border-bottom: 1px solid #f0f2f6;
+        border-bottom: 1px solid #edf1f5;
         vertical-align: middle;
     }
 
@@ -316,7 +318,7 @@
     }
 
     .bookmark-table tbody tr:hover {
-        background: #faf9ff;
+        background: #f8fafc;
     }
 
     .bookmark-number {
@@ -326,35 +328,36 @@
         align-items: center;
         justify-content: center;
         border-radius: 8px;
-        background: #f2f4f8;
-        color: #778196;
+        background: #f1f5f9;
+        color: #64748b;
         font-size: 11px;
         font-weight: 800;
     }
 
     .bookmark-book-name {
-        color: #303c52;
+        color: #1e293b;
         font-weight: 800;
         line-height: 1.5;
         overflow-wrap: anywhere;
     }
 
     .bookmark-user-name {
-        color: #354157;
+        color: #334155;
         font-weight: 700;
         line-height: 1.5;
     }
 
     .bookmark-email {
-        color: #929bad;
+        color: #94a3b8;
         font-size: 11px;
         overflow-wrap: anywhere;
     }
 
     .bookmark-genre {
         display: inline-block;
-        background: #f1edff;
-        color: #8064d8;
+        background: #ecfeff;
+        color: #0e7490;
+        border: 1px solid #cffafe;
         padding: 5px 9px;
         border-radius: 7px;
         font-size: 10px;
@@ -362,22 +365,16 @@
     }
 
     .bookmark-date {
-        color: #778196;
+        color: #64748b;
         font-size: 11px;
         white-space: nowrap;
-    }
-
-    .bookmark-total-label {
-        color: #8b95a7;
-        font-size: 11px;
-        font-weight: 600;
     }
 
     .bookmark-total-value {
         display: inline-flex;
         align-items: center;
         gap: 7px;
-        color: #8064d8;
+        color: #0891b2;
         font-size: 12px;
         font-weight: 800;
     }
@@ -389,19 +386,19 @@
     .bookmark-empty {
         text-align: center;
         padding: 38px 15px !important;
-        color: #a0a8b6 !important;
+        color: #94a3b8 !important;
     }
 
     .bookmark-empty i {
         display: block;
         font-size: 30px;
-        color: #c8bce9;
+        color: #67e8f9;
         margin-bottom: 12px;
     }
 
     .bookmark-empty strong {
         display: block;
-        color: #596579;
+        color: #475569;
         font-size: 13px;
         margin-bottom: 5px;
     }
@@ -428,23 +425,23 @@
     }
 
     .bookmark-pagination .page-link {
-        border: 1px solid #edf0f5;
+        border: 1px solid #e8edf3;
         border-radius: 8px !important;
-        color: #69758a;
+        color: #475569;
         font-size: 11px;
         padding: 8px 12px;
         box-shadow: none;
     }
 
     .bookmark-pagination .page-item.active .page-link {
-        background: #8064d8;
-        border-color: #8064d8;
+        background: #0891b2;
+        border-color: #0891b2;
         color: #fff;
     }
 
     .bookmark-pagination .page-link:hover {
-        background: #f1edff;
-        color: #8064d8;
+        background: #ecfeff;
+        color: #0e7490;
     }
 
     /* RESPONSIVE */
@@ -523,7 +520,7 @@
         <div class="col-md-4">
             <div class="bookmark-stat-card">
                 <div class="bookmark-stat-top">
-                    <div class="bookmark-stat-icon stat-purple">
+                    <div class="bookmark-stat-icon stat-cyan">
                         <i class="fas fa-bookmark"></i>
                     </div>
                 </div>
@@ -557,7 +554,7 @@
         <div class="col-md-4">
             <div class="bookmark-stat-card">
                 <div class="bookmark-stat-top">
-                    <div class="bookmark-stat-icon stat-pink">
+                    <div class="bookmark-stat-icon stat-green">
                         <i class="fas fa-users"></i>
                     </div>
                 </div>

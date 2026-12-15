@@ -605,40 +605,38 @@
 
         @forelse($books_to_show as $book)
 
-            @php
-                $isBookmarked = in_array($book->id, $bookmarkedBookIds ?? []);
-                $isFavorite = in_array($book->id, $favorites ?? []);
+           @php
+    $isBookmarked = in_array($book->id, $bookmarkedBookIds ?? []);
+    $isFavorite = in_array($book->id, $favorites ?? []);
 
-                $rawPath = $book->image_path
-                    ?? $book->cover
-                    ?? $book->gambar
-                    ?? $book->image
-                    ?? null;
+    $rawPath = $book->image_path
+        ?? $book->cover
+        ?? $book->gambar
+        ?? $book->image
+        ?? null;
 
-                $imageUrl = 'https://via.placeholder.com/300x400?text=No+Cover';
+    $imageUrl = 'https://via.placeholder.com/300x400?text=No+Cover';
 
-                if (!empty($rawPath)) {
-                    if (\Illuminate\Support\Str::startsWith($rawPath, ['http://', 'https://'])) {
-                        $imageUrl = $rawPath;
-                    } elseif (file_exists(public_path($rawPath))) {
-                        $imageUrl = asset($rawPath);
-                    } else {
-                        $cleanPath = str_replace(
-                            ['public/', 'storage/'],
-                            '',
-                            ltrim($rawPath, '/')
-                        );
+    if (!empty($rawPath)) {
+        if (\Illuminate\Support\Str::startsWith($rawPath, ['http://', 'https://'])) {
+            $imageUrl = $rawPath;
+        } elseif (file_exists(public_path($rawPath))) {
+            $imageUrl = asset($rawPath);
+        } else {
+            $cleanPath = str_replace(
+                ['public/', 'storage/'],
+                '',
+                ltrim($rawPath, '/')
+            );
 
-                        $imageUrl = asset('storage/' . $cleanPath);
-                    }
-                }
+            $imageUrl = asset('storage/' . $cleanPath);
+        }
+    }
 
-                $favoriteCount = (int) ($book->favorites_count ?? 0);
-                $readerCount = (int) ($book->readers_count ?? 0);
-
-                $jumlahBab = (int) ($book->chapters_count ?? 0);
-                $totalHalamanBaca = $jumlahBab > 0 ? $jumlahBab : 1;
-            @endphp
+    $favoriteCount = (int) ($book->likes_count ?? 0);
+    $readerCount = (int) ($book->reader_count ?? 0);
+    $totalHalamanBaca = max((int) ($book->chapters_count ?? 0), 1);
+@endphp
 
             <article class="book-card">
 

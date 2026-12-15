@@ -11,7 +11,7 @@
         margin: 0 auto;
         padding: 28px 24px 55px;
         font-family: 'Plus Jakarta Sans', sans-serif;
-        color: #263247;
+        color: #1e293b;
     }
 
     /* HEADER */
@@ -21,7 +21,7 @@
         flex-wrap: wrap;
         gap: 10px;
         margin-bottom: 24px;
-        color: #9aa3b5;
+        color: #94a3b8;
         font-size: 12px;
         font-weight: 600;
     }
@@ -30,13 +30,13 @@
         display: inline-flex;
         align-items: center;
         gap: 7px;
-        color: #8760df;
+        color: #0891b2;
         text-decoration: none;
         transition: .2s;
     }
 
     .history-form-breadcrumb a:hover {
-        color: #6842c2;
+        color: #0e7490;
     }
 
     .history-form-header {
@@ -50,8 +50,8 @@
         padding: 7px 11px;
         margin-bottom: 12px;
         border-radius: 8px;
-        background: #f2edff;
-        color: #8056d6;
+        background: #ecfeff;
+        color: #0891b2;
         font-size: 10px;
         font-weight: 800;
         letter-spacing: 1.3px;
@@ -59,7 +59,7 @@
 
     .history-form-header h1 {
         margin: 0 0 9px;
-        color: #253149;
+        color: #1e293b;
         font-size: 30px;
         font-weight: 800;
         letter-spacing: -1.1px;
@@ -67,7 +67,7 @@
 
     .history-form-header p {
         margin: 0;
-        color: #929bad;
+        color: #64748b;
         font-size: 13px;
         line-height: 1.7;
     }
@@ -76,9 +76,9 @@
     .form-panel-premium {
         overflow: hidden;
         background: #fff;
-        border: 1px solid #eceaf3;
-        border-radius: 20px;
-        box-shadow: 0 10px 35px rgba(45, 35, 80, .045);
+        border: 1px solid #e8edf3;
+        border-radius: 18px;
+        box-shadow: 0 8px 28px rgba(15, 23, 42, .04);
     }
 
     .history-form-intro {
@@ -86,8 +86,8 @@
         align-items: center;
         gap: 15px;
         padding: 25px 30px;
-        background: linear-gradient(110deg, #faf8ff, #f8faff);
-        border-bottom: 1px solid #efedf5;
+        background: #f8fafc;
+        border-bottom: 1px solid #e8edf3;
     }
 
     .history-form-intro-icon {
@@ -97,22 +97,22 @@
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        border-radius: 15px;
-        background: #eee7ff;
-        color: #8056d6;
+        border-radius: 13px;
+        background: #ecfeff;
+        color: #0891b2;
         font-size: 19px;
     }
 
     .history-form-intro h3 {
         margin: 0 0 5px;
-        color: #30394e;
+        color: #1e293b;
         font-size: 15px;
         font-weight: 800;
     }
 
     .history-form-intro p {
         margin: 0;
-        color: #939caf;
+        color: #64748b;
         font-size: 11px;
     }
 
@@ -131,18 +131,18 @@
         align-items: center;
         gap: 8px;
         margin-bottom: 10px;
-        color: #465168;
+        color: #334155;
         font-size: 12px;
         font-weight: 800;
     }
 
     .label-icon {
-        color: #9872e6;
+        color: #0891b2;
         font-size: 13px;
     }
 
     .required-mark {
-        color: #e56d8c;
+        color: #dc2626;
     }
 
     .form-control-premium {
@@ -150,35 +150,35 @@
         width: 100%;
         min-height: 48px;
         padding: 12px 15px;
-        border: 1px solid #e7e5ef;
-        border-radius: 11px;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
         outline: none;
-        background: #fcfbfe;
-        color: #344056;
+        background: #f8fafc;
+        color: #334155;
         font-family: inherit;
         font-size: 12px;
         transition: .2s ease;
     }
 
     .form-control-premium:hover {
-        border-color: #d6c9f5;
+        border-color: #a5f3fc;
     }
 
     .form-control-premium:focus {
-        border-color: #a78bfa;
+        border-color: #0891b2;
         background: #fff;
-        box-shadow: 0 0 0 3px rgba(167, 139, 250, .12);
+        box-shadow: 0 0 0 3px rgba(8, 145, 178, .10);
     }
 
     .form-control-premium option {
         background: #fff;
-        color: #344056;
+        color: #334155;
     }
 
     .history-form-hint {
         display: block;
         margin-top: 8px;
-        color: #9aa2b3;
+        color: #94a3b8;
         font-size: 10px;
         line-height: 1.6;
     }
@@ -192,7 +192,7 @@
     .history-form-divider {
         height: 1px;
         margin: 27px 0;
-        background: #efedf5;
+        background: #edf1f5;
     }
 
     /* USER INFORMATION */
@@ -202,9 +202,9 @@
         gap: 15px;
         min-height: 85px;
         padding: 16px 18px;
-        border: 1px solid #e8e1fa;
-        border-radius: 14px;
-        background: linear-gradient(115deg, #f8f4ff, #f6f8ff);
+        border: 1px solid #a5f3fc;
+        border-radius: 12px;
+        background: #ecfeff;
     }
 
     .history-user-avatar {
@@ -214,16 +214,16 @@
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        border: 1px solid #e5d9ff;
-        border-radius: 14px;
-        background: #ede5ff;
-        color: #8055d6;
+        border: 1px solid #a5f3fc;
+        border-radius: 12px;
+        background: #cffafe;
+        color: #0891b2;
         font-size: 18px;
     }
 
     .history-user-name {
         margin-bottom: 5px;
-        color: #30394e;
+        color: #1e293b;
         font-size: 13px;
         font-weight: 800;
     }
@@ -233,12 +233,12 @@
         align-items: center;
         flex-wrap: wrap;
         gap: 7px;
-        color: #929bb0;
+        color: #64748b;
         font-size: 10px;
     }
 
     .history-user-id i {
-        color: #a18ad1;
+        color: #0891b2;
         font-size: 10px;
     }
 
@@ -248,8 +248,8 @@
         gap: 5px;
         padding: 5px 9px;
         border-radius: 7px;
-        background: #eee8ff;
-        color: #8056d6;
+        background: #cffafe;
+        color: #0e7490;
         font-size: 9px;
         font-weight: 800;
     }
@@ -261,10 +261,10 @@
         gap: 9px;
         margin-top: 11px;
         padding: 11px 13px;
-        border: 1px solid #e9e2fa;
+        border: 1px solid #a5f3fc;
         border-radius: 10px;
-        background: #faf8ff;
-        color: #7954c7;
+        background: #ecfeff;
+        color: #0e7490;
         font-size: 11px;
         word-break: break-word;
     }
@@ -277,10 +277,10 @@
     .history-form-alert {
         padding: 15px 18px;
         margin-bottom: 22px;
-        border: 1px solid #ffd9df;
+        border: 1px solid #fecaca;
         border-radius: 12px;
-        background: #fff4f5;
-        color: #c34c65;
+        background: #fef2f2;
+        color: #dc2626;
         font-size: 12px;
     }
 
@@ -298,19 +298,19 @@
         flex-wrap: wrap;
         gap: 15px;
         padding-top: 23px;
-        border-top: 1px solid #efedf5;
+        border-top: 1px solid #edf1f5;
     }
 
     .history-form-footer-note {
         display: flex;
         align-items: center;
         gap: 8px;
-        color: #969fb0;
+        color: #64748b;
         font-size: 10px;
     }
 
     .history-form-footer-note i {
-        color: #9270dc;
+        color: #0891b2;
     }
 
     .history-form-actions {
@@ -327,7 +327,7 @@
         gap: 8px;
         min-height: 44px;
         padding: 0 19px;
-        border-radius: 10px;
+        border-radius: 9px;
         font-family: inherit;
         font-size: 11px;
         font-weight: 800;
@@ -337,28 +337,28 @@
     }
 
     .btn-console-cancel {
-        border: 1px solid #e8e6ef;
-        background: #f8f7fa;
-        color: #69748a;
+        border: 1px solid #e2e8f0;
+        background: #f8fafc;
+        color: #64748b;
     }
 
     .btn-console-cancel:hover {
-        background: #efedf5;
-        color: #465168;
+        background: #f1f5f9;
+        color: #334155;
     }
 
     .btn-console-save {
         border: none;
-        background: linear-gradient(135deg, #9871ed, #7952d7);
+        background: #0891b2;
         color: #fff;
-        box-shadow: 0 5px 14px rgba(130, 91, 220, .2);
+        box-shadow: 0 4px 12px rgba(8, 145, 178, .16);
     }
 
     .btn-console-save:hover {
         transform: translateY(-2px);
-        background: linear-gradient(135deg, #8961e1, #6e46ca);
+        background: #0e7490;
         color: #fff;
-        box-shadow: 0 8px 18px rgba(130, 91, 220, .25);
+        box-shadow: 0 7px 16px rgba(8, 145, 178, .20);
     }
 
     @media (max-width: 650px) {
@@ -489,7 +489,7 @@
                                 @if ($history->user)
                                     <span>
                                         <i class="fa-solid fa-at"></i>
-                                        {{  $history->user->username }}
+                                        {{ $history->user->username }}
                                     </span>
 
                                     <span>·</span>

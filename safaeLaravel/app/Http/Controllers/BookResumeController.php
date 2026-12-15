@@ -87,17 +87,25 @@ public function store(Request $request, Book $book)
             'has_spoiler' => $request->boolean('has_spoiler'),
         ]);
 
-        // Tambahkan 5 poin
-        $user->increment('points', 5);
+        // Cek apakah user sudah pernah mendapatkan poin dari resume buku ini
+$pointHistory = PointHistory::where('user_id', $user->id)
+    ->where('book_id', $book->id)
+    ->where('type', 'resume')
+    ->first();
 
-        // Catat riwayat poin
-        PointHistory::create([
-            'user_id' => $user->id,
-            'book_id' => $book->id,
-            'points' => 5,
-            'type' => 'resume',
-            'description' => 'Mendapatkan 5 poin dari membuat resume buku: ' . $book->title,
-        ]);
+if (!$pointHistory) {
+    // Tambahkan 5 poin hanya jika belum pernah mendapatkannya
+    $user->increment('points', 5);
+
+    // Catat riwayat poin
+    PointHistory::create([
+        'user_id' => $user->id,
+        'book_id' => $book->id,
+        'points' => 5,
+        'type' => 'resume',
+        'description' => 'Mendapatkan 5 poin dari membuat resume buku: ' . $book->title,
+    ]);
+}
     });
 
     return redirect()

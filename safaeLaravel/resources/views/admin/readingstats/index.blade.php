@@ -7,7 +7,7 @@
 <style>
     .reading-page {
         font-family: 'Plus Jakarta Sans', sans-serif;
-        color: #263247;
+        color: #1e293b;
         padding: 12px 0 35px;
     }
 
@@ -30,8 +30,9 @@
         gap: 8px;
         padding: 7px 12px;
         border-radius: 30px;
-        background: #f1edff;
-        color: #8064d8;
+        background: #ecfeff;
+        border: 1px solid #a5f3fc;
+        color: #0891b2;
         font-size: 10px;
         font-weight: 800;
         letter-spacing: 1px;
@@ -42,12 +43,12 @@
         font-size: 27px;
         font-weight: 800;
         letter-spacing: -.7px;
-        color: #202b40;
+        color: #1e293b;
         margin: 0 0 7px;
     }
 
     .reading-header p {
-        color: #8993a5;
+        color: #64748b;
         font-size: 13px;
         margin: 0;
     }
@@ -59,8 +60,8 @@
         align-items: center;
         justify-content: center;
         border-radius: 17px;
-        background: linear-gradient(135deg, #f0ebff, #e8eaff);
-        color: #8064d8;
+        background: linear-gradient(135deg, #ecfeff, #cffafe);
+        color: #0891b2;
         font-size: 22px;
         flex-shrink: 0;
     }
@@ -68,11 +69,11 @@
     /* PANEL */
     .reading-panel {
         background: #fff;
-        border: 1px solid #edf0f6;
-        border-radius: 17px;
+        border: 1px solid #e8edf3;
+        border-radius: 16px;
         padding: 23px;
         margin-bottom: 22px;
-        box-shadow: 0 5px 20px rgba(35, 45, 75, .035);
+        box-shadow: 0 4px 16px rgba(15, 23, 42, .035);
     }
 
     .reading-panel-header {
@@ -96,28 +97,28 @@
         align-items: center;
         justify-content: center;
         border-radius: 12px;
-        background: #f1edff;
-        color: #8064d8;
+        background: #ecfeff;
+        color: #0891b2;
         font-size: 15px;
         flex-shrink: 0;
     }
 
     .reading-panel-heading h5 {
-        color: #263247;
+        color: #1e293b;
         font-size: 15px;
         font-weight: 800;
         margin: 0;
     }
 
     .reading-panel-heading p {
-        color: #9aa3b2;
+        color: #94a3b8;
         font-size: 11px;
         margin: 4px 0 0;
     }
 
     /* FILTER */
     .reading-filter .form-label {
-        color: #596579;
+        color: #475569;
         font-size: 11px;
         font-weight: 700;
         margin-bottom: 8px;
@@ -125,18 +126,18 @@
 
     .reading-filter .form-control {
         height: 43px;
-        border: 1px solid #e6eaf1;
+        border: 1px solid #e2e8f0;
         border-radius: 10px;
-        background: #fbfcfe;
-        color: #354157;
+        background: #f8fafc;
+        color: #334155;
         font-size: 12px;
         box-shadow: none;
     }
 
     .reading-filter .form-control:focus {
-        border-color: #a995eb;
+        border-color: #67e8f9;
         background: #fff;
-        box-shadow: 0 0 0 3px rgba(128, 100, 216, .10);
+        box-shadow: 0 0 0 3px rgba(8, 145, 178, .10);
     }
 
     .btn-reading-filter {
@@ -144,7 +145,7 @@
         padding: 0 17px;
         border: none;
         border-radius: 10px;
-        background: #8064d8;
+        background: #0891b2;
         color: #fff;
         font-size: 12px;
         font-weight: 700;
@@ -152,7 +153,7 @@
     }
 
     .btn-reading-filter:hover {
-        background: #6e51c5;
+        background: #0e7490;
         color: #fff;
         transform: translateY(-1px);
     }
@@ -163,10 +164,10 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        border: 1px solid #e9edf3;
+        border: 1px solid #e2e8f0;
         border-radius: 10px;
-        background: #f2f4f8;
-        color: #657086;
+        background: #f1f5f9;
+        color: #475569;
         text-decoration: none;
         font-size: 12px;
         font-weight: 700;
@@ -174,8 +175,8 @@
     }
 
     .btn-reading-reset:hover {
-        background: #e8ebf2;
-        color: #354157;
+        background: #e2e8f0;
+        color: #1e293b;
     }
 
     /* STATISTICS */
@@ -183,15 +184,15 @@
         height: 100%;
         padding: 21px;
         background: #fff;
-        border: 1px solid #edf0f6;
-        border-radius: 17px;
-        box-shadow: 0 5px 20px rgba(35, 45, 75, .035);
+        border: 1px solid #e8edf3;
+        border-radius: 16px;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, .035);
         transition: .25s ease;
     }
 
     .reading-stat-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 10px 25px rgba(35, 45, 75, .07);
+        transform: translateY(-3px);
+        box-shadow: 0 9px 22px rgba(15, 23, 42, .07);
     }
 
     .reading-stat-icon {
@@ -205,35 +206,35 @@
         margin-bottom: 17px;
     }
 
-    .stat-purple {
-        background: #f0ebff;
-        color: #8064d8;
+    .stat-cyan {
+        background: #ecfeff;
+        color: #0891b2;
     }
 
     .stat-blue {
-        background: #eaf3ff;
-        color: #4c8de8;
+        background: #eff6ff;
+        color: #2563eb;
     }
 
     .stat-pink {
-        background: #fff0f5;
-        color: #e77ba4;
+        background: #fdf2f8;
+        color: #db2777;
     }
 
     .stat-green {
-        background: #e8f8f0;
-        color: #45ad80;
+        background: #ecfdf5;
+        color: #047857;
     }
 
     .reading-stat-label {
-        color: #8993a5;
+        color: #64748b;
         font-size: 11px;
         font-weight: 700;
         margin-bottom: 6px;
     }
 
     .reading-stat-value {
-        color: #263247;
+        color: #1e293b;
         font-size: 28px;
         line-height: 1.2;
         font-weight: 800;
@@ -241,7 +242,7 @@
     }
 
     .reading-stat-desc {
-        color: #a0a8b6;
+        color: #94a3b8;
         font-size: 10px;
         margin-top: 7px;
     }
@@ -255,11 +256,11 @@
         justify-content: space-between;
         gap: 20px;
         padding: 25px 27px;
-        border-radius: 17px;
-        background: linear-gradient(115deg, #8064d8, #9881e8 55%, #b4a4f0);
+        border-radius: 16px;
+        background: linear-gradient(115deg, #0891b2, #0e7490 55%, #155e75);
         color: #fff;
         margin-bottom: 22px;
-        box-shadow: 0 8px 24px rgba(128, 100, 216, .18);
+        box-shadow: 0 8px 24px rgba(8, 145, 178, .16);
     }
 
     .reading-duration::after {
@@ -326,8 +327,9 @@
         display: inline-flex;
         align-items: center;
         gap: 7px;
-        color: #8064d8;
-        background: #f1edff;
+        color: #0891b2;
+        background: #ecfeff;
+        border: 1px solid #a5f3fc;
         padding: 7px 10px;
         border-radius: 8px;
         font-size: 10px;
@@ -344,15 +346,15 @@
     }
 
     .reading-table thead th {
-        background: #f8f9fc;
-        color: #8791a3;
+        background: #f8fafc;
+        color: #64748b;
         font-size: 10px;
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: .5px;
         padding: 14px 13px;
-        border-top: 1px solid #edf0f5;
-        border-bottom: 1px solid #edf0f5;
+        border-top: 1px solid #e8edf3;
+        border-bottom: 1px solid #e8edf3;
         white-space: nowrap;
     }
 
@@ -366,9 +368,9 @@
 
     .reading-table tbody td {
         padding: 15px 13px;
-        color: #566176;
+        color: #475569;
         font-size: 12px;
-        border-bottom: 1px solid #f0f2f6;
+        border-bottom: 1px solid #edf1f5;
         vertical-align: middle;
     }
 
@@ -381,7 +383,7 @@
     }
 
     .reading-table tbody tr:hover {
-        background: #faf9ff;
+        background: #f8fafc;
     }
 
     .reading-number {
@@ -391,27 +393,27 @@
         align-items: center;
         justify-content: center;
         border-radius: 8px;
-        background: #f2f4f8;
-        color: #778196;
+        background: #f1f5f9;
+        color: #64748b;
         font-size: 11px;
         font-weight: 800;
     }
 
     .reading-book-name {
-        color: #354157;
+        color: #1e293b;
         font-weight: 800;
         line-height: 1.5;
         overflow-wrap: anywhere;
     }
 
     .reading-user-name {
-        color: #354157;
+        color: #334155;
         font-weight: 700;
         line-height: 1.5;
     }
 
     .reading-user-email {
-        color: #929bad;
+        color: #94a3b8;
         font-size: 11px;
         overflow-wrap: anywhere;
     }
@@ -422,8 +424,9 @@
         gap: 7px;
         padding: 6px 10px;
         border-radius: 8px;
-        background: #f1edff;
-        color: #8064d8;
+        background: #ecfeff;
+        color: #0e7490;
+        border: 1px solid #cffafe;
         font-size: 11px;
         font-weight: 800;
         white-space: nowrap;
@@ -432,19 +435,19 @@
     .reading-empty {
         text-align: center;
         padding: 38px 15px !important;
-        color: #a0a8b6 !important;
+        color: #94a3b8 !important;
     }
 
     .reading-empty i {
         display: block;
         font-size: 30px;
-        color: #c8bce9;
+        color: #67e8f9;
         margin-bottom: 12px;
     }
 
     .reading-empty strong {
         display: block;
-        color: #596579;
+        color: #475569;
         font-size: 13px;
         margin-bottom: 5px;
     }
@@ -586,7 +589,7 @@
 
         <div class="col-xl-3 col-md-6">
             <div class="reading-stat-card">
-                <div class="reading-stat-icon stat-purple">
+                <div class="reading-stat-icon stat-cyan">
                     <i class="fas fa-users"></i>
                 </div>
                 <div class="reading-stat-label">Total Pembaca</div>
@@ -835,8 +838,8 @@ document.addEventListener('DOMContentLoaded', function () {
         const ctx = chartElement.getContext('2d');
 
         const gradient = ctx.createLinearGradient(0, 0, 0, 320);
-        gradient.addColorStop(0, 'rgba(128, 100, 216, 0.22)');
-        gradient.addColorStop(1, 'rgba(128, 100, 216, 0.01)');
+        gradient.addColorStop(0, 'rgba(8, 145, 178, 0.22)');
+        gradient.addColorStop(1, 'rgba(8, 145, 178, 0.01)');
 
         new Chart(ctx, {
             type: 'line',
@@ -846,14 +849,14 @@ document.addEventListener('DOMContentLoaded', function () {
                 datasets: [{
                     label: 'Jumlah Riwayat Membaca',
                     data: values,
-                    borderColor: '#8064d8',
+                    borderColor: '#0891b2',
                     backgroundColor: gradient,
                     borderWidth: 3,
                     tension: 0.4,
                     fill: true,
                     pointRadius: 4,
                     pointHoverRadius: 6,
-                    pointBackgroundColor: '#8064d8',
+                    pointBackgroundColor: '#0891b2',
                     pointBorderColor: '#ffffff',
                     pointBorderWidth: 2
                 }]
@@ -874,7 +877,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     },
 
                     tooltip: {
-                        backgroundColor: '#263247',
+                        backgroundColor: '#1e293b',
                         padding: 12,
                         cornerRadius: 9,
                         displayColors: false
@@ -890,7 +893,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             display: false
                         },
                         ticks: {
-                            color: '#929bad',
+                            color: '#64748b',
                             font: {
                                 size: 10
                             }
@@ -903,11 +906,11 @@ document.addEventListener('DOMContentLoaded', function () {
                             display: false
                         },
                         grid: {
-                            color: '#f0f2f6'
+                            color: '#edf1f5'
                         },
                         ticks: {
                             precision: 0,
-                            color: '#929bad',
+                            color: '#64748b',
                             font: {
                                 size: 10
                             },

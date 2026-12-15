@@ -5,11 +5,6 @@
 
 @push('styles')
 <style>
-    /* ==========================================
-       SAFAE ADMIN - KELOLA RIWAYAT BACA
-       LIGHT MODERN UI
-    ========================================== */
-
     .history-page,
     .history-page *,
     .history-page *::before,
@@ -22,7 +17,7 @@
         max-width: 1350px;
         margin: 0 auto;
         padding: 22px 20px 50px;
-        color: #334155;
+        color: #1e293b;
         font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
@@ -45,27 +40,27 @@
     }
 
     .history-breadcrumb a {
-        color: #9299aa;
+        color: #94a3b8;
         text-decoration: none;
         transition: .2s;
     }
 
     .history-breadcrumb a:hover {
-        color: #8b5cf6;
+        color: #0891b2;
     }
 
     .history-breadcrumb .breadcrumb-item.active {
-        color: #8b5cf6;
+        color: #0891b2;
         font-weight: 700;
     }
 
     .history-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
-        color: #c5bfd2;
+        color: #cbd5e1;
     }
 
     .history-title {
         margin: 0;
-        color: #283249;
+        color: #1e293b;
         font-size: 27px;
         font-weight: 800;
         letter-spacing: -.6px;
@@ -73,7 +68,7 @@
 
     .history-subtitle {
         margin: 8px 0 0;
-        color: #9299aa;
+        color: #64748b;
         font-size: 12px;
         line-height: 1.7;
     }
@@ -86,21 +81,22 @@
         gap: 9px;
         min-height: 44px;
         padding: 11px 19px;
-        background: linear-gradient(135deg, #9670dc, #8057c7);
-        border: 1px solid #8057c7;
-        border-radius: 10px;
+        background: #0891b2;
+        border: 1px solid #0891b2;
+        border-radius: 8px;
         color: #ffffff !important;
         font-size: 12px;
         font-weight: 750;
         text-decoration: none !important;
-        box-shadow: 0 5px 13px rgba(139, 92, 246, .16);
+        box-shadow: 0 3px 8px rgba(8, 145, 178, .12);
         transition: .2s ease;
     }
 
     .btn-history-create:hover {
-        background: linear-gradient(135deg, #865fcf, #7148b8);
+        background: #0e7490;
+        border-color: #0e7490;
         transform: translateY(-2px);
-        box-shadow: 0 8px 18px rgba(139, 92, 246, .24);
+        box-shadow: 0 5px 12px rgba(8, 145, 178, .2);
     }
 
     /* ALERT SUKSES */
@@ -110,26 +106,26 @@
         gap: 12px;
         padding: 15px 18px;
         margin-bottom: 24px;
-        background: #edfaf4;
-        border: 1px solid #cceede;
-        border-radius: 11px;
-        color: #27845b;
+        background: #ecfdf5;
+        border: 1px solid #a7f3d0;
+        border-radius: 9px;
+        color: #047857;
         font-size: 12px;
         font-weight: 600;
     }
 
     .history-alert i {
         font-size: 18px;
-        color: #32a875;
+        color: #059669;
     }
 
     /* PANEL DAFTAR */
     .history-main-panel {
         overflow: hidden;
         background: #ffffff;
-        border: 1px solid #ebe7f3;
-        border-radius: 17px;
-        box-shadow: 0 8px 28px rgba(73, 53, 110, .055);
+        border: 1px solid #e8edf3;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, .035);
     }
 
     .history-panel-heading {
@@ -138,8 +134,8 @@
         justify-content: space-between;
         gap: 15px;
         padding: 23px 25px;
-        background: #fdfcff;
-        border-bottom: 1px solid #eeeaf4;
+        background: #ffffff;
+        border-bottom: 1px solid #e8edf3;
     }
 
     .history-panel-title {
@@ -147,7 +143,7 @@
         align-items: center;
         gap: 11px;
         margin: 0;
-        color: #303950;
+        color: #1e293b;
         font-size: 15px;
         font-weight: 800;
     }
@@ -158,15 +154,16 @@
         justify-content: center;
         width: 35px;
         height: 35px;
-        background: #f1ebff;
-        border-radius: 10px;
-        color: #8b5cf6;
+        background: #ecfeff;
+        border: 1px solid #a5f3fc;
+        border-radius: 8px;
+        color: #0891b2;
         font-size: 15px;
     }
 
     .history-panel-description {
         margin: 5px 0 0 46px;
-        color: #969bad;
+        color: #64748b;
         font-size: 11px;
     }
 
@@ -175,10 +172,10 @@
         align-items: center;
         gap: 7px;
         padding: 8px 12px;
-        background: #f3effb;
-        border: 1px solid #e8def7;
-        border-radius: 8px;
-        color: #8059bd;
+        background: #ecfeff;
+        border: 1px solid #a5f3fc;
+        border-radius: 7px;
+        color: #0e7490;
         font-size: 11px;
         font-weight: 750;
         white-space: nowrap;
@@ -189,13 +186,13 @@
         display: flex;
         align-items: center;
         padding: 16px 24px 12px;
-        color: #989caf;
+        color: #64748b;
         font-size: 10px;
         text-transform: uppercase;
         letter-spacing: .8px;
         font-weight: 800;
-        border-bottom: 1px solid #f0edf5;
-        background: #ffffff;
+        border-bottom: 1px solid #e8edf3;
+        background: #f8fafc;
     }
 
     /* CONTAINER LIST */
@@ -213,16 +210,16 @@
         min-width: 0;
         padding: 17px 20px;
         background: #ffffff;
-        border: 1px solid #eeeaf4;
-        border-radius: 12px;
+        border: 1px solid #e8edf3;
+        border-radius: 9px;
         transition: all .2s ease;
     }
 
     .history-row-card:hover {
-        background: #fcfaff;
-        border-color: #dcd0f1;
-        box-shadow: 0 5px 16px rgba(85, 61, 128, .07);
-        transform: translateY(-2px);
+        background: #f8feff;
+        border-color: #a5f3fc;
+        box-shadow: 0 4px 12px rgba(8, 145, 178, .06);
+        transform: translateY(-1px);
     }
 
     /* PEMBAGIAN KOLOM */
@@ -249,13 +246,13 @@
     .col-hist-date {
         flex: 1.2;
         min-width: 0;
-        color: #858da0;
+        color: #64748b;
         font-size: 11px;
         line-height: 1.6;
     }
 
     .col-hist-date i {
-        color: #a18ad0;
+        color: #0891b2;
     }
 
     .col-hist-actions {
@@ -272,7 +269,7 @@
         height: 38px;
         border-radius: 50%;
         object-fit: cover;
-        border: 2px solid #eee8f8;
+        border: 2px solid #e2e8f0;
         flex-shrink: 0;
     }
 
@@ -283,10 +280,10 @@
         width: 38px;
         height: 38px;
         flex-shrink: 0;
-        background: #f1ebff;
-        border: 1px solid #e6dcf5;
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
         border-radius: 50%;
-        color: #9875d1;
+        color: #64748b;
         font-size: 15px;
     }
 
@@ -297,7 +294,7 @@
     .history-user-name {
         display: block;
         margin-bottom: 4px;
-        color: #354057;
+        color: #334155;
         font-size: 12px;
         font-weight: 800;
         line-height: 1.5;
@@ -305,7 +302,7 @@
     }
 
     .history-id {
-        color: #a0a5b5;
+        color: #94a3b8;
         font-size: 10px;
         font-family: monospace;
     }
@@ -316,10 +313,10 @@
         width: 42px;
         height: 57px;
         object-fit: cover;
-        border-radius: 6px;
-        border: 1px solid #e9e3f1;
+        border-radius: 5px;
+        border: 1px solid #e2e8f0;
         flex-shrink: 0;
-        box-shadow: 0 3px 7px rgba(66, 48, 96, .12);
+        box-shadow: 0 2px 5px rgba(15, 23, 42, .08);
     }
 
     .book-icon-fallback {
@@ -329,10 +326,10 @@
         width: 42px;
         height: 57px;
         flex-shrink: 0;
-        background: #f4f0fb;
-        border: 1px dashed #d6c8eb;
-        border-radius: 6px;
-        color: #a18ad0;
+        background: #f1f5f9;
+        border: 1px dashed #cbd5e1;
+        border-radius: 5px;
+        color: #94a3b8;
         font-size: 16px;
     }
 
@@ -343,14 +340,14 @@
     .history-book-title {
         display: block;
         margin-bottom: 5px;
-        color: #354057;
+        color: #334155;
         font-size: 12px;
         font-weight: 750;
         line-height: 1.5;
     }
 
     .history-book-id {
-        color: #a0a5b5;
+        color: #94a3b8;
         font-size: 10px;
         font-family: monospace;
     }
@@ -371,11 +368,11 @@
     }
 
     .progress-label-row .progress-caption {
-        color: #969bad;
+        color: #64748b;
     }
 
     .progress-label-row .progress-number {
-        color: #8059bd;
+        color: #0e7490;
         font-weight: 800;
         font-family: monospace;
     }
@@ -384,14 +381,14 @@
         width: 100%;
         height: 7px;
         overflow: hidden;
-        background: #eeeaf5;
+        background: #e2e8f0;
         border-radius: 10px;
     }
 
     .progress-bar-fill {
         height: 100%;
         max-width: 100%;
-        background: linear-gradient(90deg, #a78bfa, #8b5cf6);
+        background: linear-gradient(90deg, #22b8cf, #0891b2);
         border-radius: 10px;
         transition: width .4s ease;
     }
@@ -403,10 +400,10 @@
         justify-content: center;
         min-width: 58px;
         padding: 7px 12px;
-        background: #fff8e9;
-        border: 1px solid #f5e4bd;
-        border-radius: 8px;
-        color: #c28a2c !important;
+        background: #ecfeff;
+        border: 1px solid #a5f3fc;
+        border-radius: 7px;
+        color: #0e7490 !important;
         font-size: 11px;
         font-weight: 750;
         text-decoration: none !important;
@@ -414,9 +411,9 @@
     }
 
     .btn-action-edit:hover {
-        background: #f5c76d;
-        border-color: #f5c76d;
-        color: #67420c !important;
+        background: #0891b2;
+        border-color: #0891b2;
+        color: #ffffff !important;
         transform: translateY(-1px);
     }
 
@@ -427,10 +424,10 @@
         justify-content: center;
         min-width: 65px;
         padding: 7px 12px;
-        background: #fff1f3;
-        border: 1px solid #f7d9e0;
-        border-radius: 8px;
-        color: #d65c78 !important;
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        border-radius: 7px;
+        color: #dc2626 !important;
         font-size: 11px;
         font-weight: 750;
         cursor: pointer;
@@ -438,9 +435,9 @@
     }
 
     .btn-action-purge:hover {
-        background: #ffe1e8;
-        border-color: #f3bdcb;
-        color: #bd345e !important;
+        background: #dc2626;
+        border-color: #dc2626;
+        color: #ffffff !important;
         transform: translateY(-1px);
     }
 
@@ -462,22 +459,23 @@
         width: 65px;
         height: 65px;
         margin: 0 auto 17px;
-        background: #f3effb;
-        border-radius: 18px;
-        color: #a18ad0;
+        background: #ecfeff;
+        border: 1px solid #a5f3fc;
+        border-radius: 12px;
+        color: #0891b2;
         font-size: 25px;
     }
 
     .history-empty h3 {
         margin: 0 0 7px;
-        color: #354057;
+        color: #334155;
         font-size: 14px;
         font-weight: 800;
     }
 
     .history-empty p {
         margin: 0;
-        color: #969bad;
+        color: #64748b;
         font-size: 11px;
     }
 
@@ -518,7 +516,7 @@
             flex: 1 1 100%;
             justify-content: flex-start;
             padding-top: 12px;
-            border-top: 1px solid #f0edf5;
+            border-top: 1px solid #e8edf3;
         }
 
         .progress-container-tech {
@@ -577,15 +575,15 @@
 
         .col-hist-progress {
             padding: 12px;
-            background: #faf8fe;
-            border: 1px solid #eee8f6;
-            border-radius: 9px;
+            background: #f8fafc;
+            border: 1px solid #e8edf3;
+            border-radius: 8px;
         }
 
         .col-hist-actions {
             justify-content: flex-start;
             padding-top: 13px;
-            border-top: 1px solid #f0edf5;
+            border-top: 1px solid #e8edf3;
         }
 
         .col-hist-date {
@@ -645,12 +643,7 @@
             </p>
         </div>
 
-        <div>
-            <a href="{{ route('admin.kelolariwayat.create') }}" class="btn-history-create">
-                <i class="fas fa-plus"></i>
-                Tambah Riwayat
-            </a>
-        </div>
+        
     </div>
 
     {{-- NOTIFIKASI SUKSES --}}

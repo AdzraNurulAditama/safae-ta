@@ -8,9 +8,10 @@ use App\Models\ReadingSession;
 use App\Models\PremiumBookUser;
 use App\Models\PenukaranPoint;
 use App\Models\ReadingHistory;
+use App\Models\ReadingProgress;
+use App\Models\Notification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Models\ReadingProgress;
 use Illuminate\Support\Facades\DB;
 
 class FullBacaanController extends Controller
@@ -19,12 +20,13 @@ class FullBacaanController extends Controller
     {
         $book = Book::findOrFail($id);
 
-        // AMBIL BAB BUKU
+        // Ambil bab yang sudah dipublikasikan.
         $chapters = $book->chapters()
-        ->where('status', 'published')
-        ->orderBy('chapter_number')
-        ->get();
+            ->where('status', 'published')
+            ->orderBy('chapter_number')
+            ->get();
 
+        // Jumlah bab menjadi jumlah halaman navigasi bacaan.
         $totalHalaman = $chapters->count();
 
         if ($totalHalaman > 0) {
@@ -36,7 +38,7 @@ class FullBacaanController extends Controller
             $totalHalaman = 1;
         }
 
-        // PEMERIKSAAN AKSES PREMIUM
+        // Pemeriksaan akses bab premium.
         $isChapterLocked = false;
 
         if ($book->is_premium && $currentChapter && $currentChapter->is_premium) {
@@ -47,79 +49,101 @@ class FullBacaanController extends Controller
                     ->with('error', 'Silakan login untuk membuka bab premium.');
             }
 
-            // Akses seluruh buku melalui PremiumBookUser
             $hasBookAccess = PremiumBookUser::where('user_id', $userId)
                 ->where('book_id', $book->id)
                 ->exists();
 
-            // Akses seluruh buku dari penukaran sistem lama
             $hasOldAccess = PenukaranPoint::where('user_id', $userId)
                 ->where('book_id', $book->id)
                 ->exists();
 
-            // Akses satu bab menggunakan poin
             $hasChapterAccess = ChapterUnlock::where('user_id', $userId)
                 ->where('chapter_id', $currentChapter->id)
                 ->exists();
 
-            // Kunci bab jika pengguna belum memiliki akses
-            $isChapterLocked = !($hasBookAccess || $hasOldAccess || $hasChapterAccess);
+            $isChapterLocked = !(
+                $hasBookAccess ||
+                $hasOldAccess ||
+                $hasChapterAccess
+            );
         }
 
-        // RIWAYAT MEMBACA DAN JUMLAH PEMBACA
+        // Simpan riwayat membaca untuk pengguna yang sudah login
+        // dan memiliki akses ke bab yang sedang dibuka.
         if (Auth::check() && !$isChapterLocked) {
-            $existingReader = ReadingHistory::where('user_id', Auth::id())
-                ->where('book_id', $book->id)
-                ->exists();
+            DB::transaction(function () use ($book, $page, $totalHalaman) {
+                $userId = Auth::id();
 
-            if (!$existingReader) {
-                $book->increment('reader_count');
+                $history = ReadingHistory::where('user_id', $userId)
+                    ->where('book_id', $book->id)
+                    ->lockForUpdate()
+                    ->first();
+
+                // Periksa apakah buku pernah diselesaikan sebelumnya.
+                $sudahSelesai = $history &&
+                    $history->status === 'Selesai Dibaca';
+
+                $persentase = round(
+                    ($page / max($totalHalaman, 1)) * 100,
+                    2
+                );
+
+                // Jika sudah pernah selesai, status tidak diturunkan
+                // menjadi "Sedang Dibaca" saat pengguna membuka bab sebelumnya.
+                $status = ($page >= $totalHalaman || $sudahSelesai)
+                    ? 'Selesai Dibaca'
+                    : 'Sedang Dibaca';
+
+                if (!$history) {
+                    $history = ReadingHistory::create([
+                        'user_id' => $userId,
+                        'book_id' => $book->id,
+                        'last_page' => $page,
+                        'total_pages' => $totalHalaman,
+                        'progress' => $page,
+                        'progress_percentage' => $persentase,
+                        'status' => $status,
+                        'last_read_at' => now(),
+                    ]);
+                } else {
+                    $history->update([
+                        'last_page' => $page,
+                        'total_pages' => $totalHalaman,
+                        'progress' => $page,
+                        'progress_percentage' => $persentase,
+                        'status' => $status,
+                        'last_read_at' => now(),
+                    ]);
+                }
+
+                // Tambahkan jumlah pembaca hanya saat pertama kali selesai.
+                if ($status === 'Selesai Dibaca' && !$sudahSelesai) {
+                    $book->increment('reader_count');
+                }
+
+                // Periksa apakah buku sudah mencapai 100.000 pembaca.
                 $book->refresh();
 
-                // NOTIFIKASI 100.000 PEMBACA
-                if ($book->reader_count >= 100000 && !$book->premium_notified) {
-                    \App\Models\Notification::create([
+                if (
+                    $book->reader_count >= 100000 &&
+                    !$book->premium_notified
+                ) {
+                    Notification::create([
                         'user_id' => $book->user_id,
                         'title' => 'Buku Siap Premium',
-                        'message' => '🎉 Buku "' . $book->title . '" telah mencapai 100.000 pembaca dan dapat diajukan menjadi Premium.',
+                        'message' => '🎉 Buku "' . $book->title .
+                            '" telah mencapai 100.000 pembaca dan dapat diajukan menjadi Premium.',
                     ]);
 
                     $book->update([
-                        'premium_notified' => true
+                        'premium_notified' => true,
                     ]);
                 }
-            }
-
-            $totalPagesHistory = $totalHalaman;
-
-            $status = ($page >= $totalPagesHistory)
-                ? 'Selesai Dibaca'
-                : 'Sedang Dibaca';
-
-            $percentage = round(
-                ($page / max($totalPagesHistory, 1)) * 100,
-                2
-            );
-
-            ReadingHistory::updateOrCreate(
-                [
-                    'user_id' => Auth::id(),
-                    'book_id' => $book->id
-                ],
-                [
-                    'last_page' => $page,
-                    'total_pages' => $totalPagesHistory,
-                    'progress' => $page,
-                    'progress_percentage' => $percentage,
-                    'status' => $status,
-                    'last_read_at' => now()
-                ]
-            );
+            });
         }
 
-        // TAMPILKAN ISI BUKU
+        // Tentukan konten yang ditampilkan.
         if ($isChapterLocked) {
-            // Konten bab terkunci tidak dikirim ke halaman
             $halamanKonten = null;
         } elseif ($currentChapter) {
             $halamanKonten = $currentChapter->content;
@@ -139,7 +163,7 @@ class FullBacaanController extends Controller
             'chapter' => $currentChapter,
             'page' => $page,
             'totalHalaman' => $totalHalaman,
-            'isChapterLocked' => $isChapterLocked
+            'isChapterLocked' => $isChapterLocked,
         ]);
     }
 
@@ -150,17 +174,15 @@ class FullBacaanController extends Controller
         $reviews = $book->reviews;
         $totalReview = $reviews->count();
 
-        if ($totalReview > 0) {
-            $avgRating = round($reviews->avg('rating'), 1);
-        } else {
-            $avgRating = 0;
-        }
+        $avgRating = $totalReview > 0
+            ? round($reviews->avg('rating'), 1)
+            : 0;
 
         return view('review.index', [
             'book' => $book,
             'reviews' => $reviews,
             'totalReview' => $totalReview,
-            'avgRating' => $avgRating
+            'avgRating' => $avgRating,
         ]);
     }
 
@@ -168,7 +190,7 @@ class FullBacaanController extends Controller
     {
         $request->validate([
             'rating' => 'required|integer|min:1|max:5',
-            'komentar' => 'required|string'
+            'komentar' => 'required|string',
         ]);
 
         $book = Book::findOrFail($id);
@@ -176,58 +198,53 @@ class FullBacaanController extends Controller
         $book->reviews()->create([
             'user_id' => Auth::id(),
             'rating' => $request->rating,
-            'komentar' => $request->komentar
+            'komentar' => $request->komentar,
         ]);
 
         return redirect()->route('ulasan.index', $id)
             ->with('success', 'Ulasan berhasil ditambahkan!');
     }
 
+    public function saveReadingDuration(Request $request)
+    {
+        $request->validate([
+            'book_id' => 'required|exists:books,id',
+            'duration' => 'required|integer|min:1|max:86400',
+        ]);
 
+        $userId = Auth::id();
 
-public function saveReadingDuration(Request $request)
-{
-    $request->validate([
-        'book_id' => 'required|exists:books,id',
-        'duration' => 'required|integer|min:1|max:86400',
-    ]);
+        DB::transaction(function () use ($request, $userId) {
+            // Perbarui akumulasi durasi membaca.
+            $progress = ReadingProgress::where('user_id', $userId)
+                ->where('book_id', $request->book_id)
+                ->lockForUpdate()
+                ->first();
 
-    $userId = Auth::id();
+            if ($progress) {
+                $progress->increment('duration', $request->duration);
+            } else {
+                ReadingProgress::create([
+                    'user_id' => $userId,
+                    'book_id' => $request->book_id,
+                    'duration' => $request->duration,
+                ]);
+            }
 
-    DB::transaction(function () use ($request, $userId) {
-
-        // 1. Perbarui akumulasi durasi membaca
-        $progress = ReadingProgress::where('user_id', $userId)
-            ->where('book_id', $request->book_id)
-            ->lockForUpdate()
-            ->first();
-
-        if ($progress) {
-            $progress->increment('duration', $request->duration);
-        } else {
-            ReadingProgress::create([
+            // Simpan sesi membaca.
+            ReadingSession::create([
                 'user_id' => $userId,
                 'book_id' => $request->book_id,
-                'duration' => $request->duration,
+                'duration_seconds' => $request->duration,
+                'duration_minutes' => intdiv($request->duration, 60),
+                'pages_read' => 0,
+                'read_date' => now()->toDateString(),
             ]);
-        }
+        });
 
-        // 2. Buat satu catatan sesi membaca
-        ReadingSession::create([
-            'user_id' => $userId,
-            'book_id' => $request->book_id,
-            'duration_seconds' => $request->duration,
-            'duration_minutes' => intdiv($request->duration, 60),
-            'pages_read' => 0,
-            'read_date' => now()->toDateString(),
+        return response()->json([
+            'success' => true,
+            'message' => 'Durasi sesi membaca berhasil disimpan.',
         ]);
-    });
-
-    return response()->json([
-        'success' => true,
-        'message' => 'Durasi sesi membaca berhasil disimpan.',
-    ]);
-}
-
-
+    }
 }

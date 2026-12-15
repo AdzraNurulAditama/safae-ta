@@ -840,13 +840,29 @@
             <div class="resume-list">
                 @forelse($resumes as $resume)
 
-                    @php
-                        $history = $histories->get($resume->book_id);
-                        $status = $history->status ?? 'Sedang Dibaca';
-                        $progressPage = $history->progress ?? 1;
-                        $totalPages = $resume->book->jumlah_halaman ?? 100;
-                        $percent = round(($progressPage / max($totalPages, 1)) * 100);
-                    @endphp
+                 @php
+    $history = $histories->get($resume->book_id);
+    $status = $history->status ?? 'Sedang Dibaca';
+    $progressPage = $history->progress ?? 1;
+    $totalPages = $resume->book->jumlah_halaman ?? 100;
+    $percent = round(($progressPage / max($totalPages, 1)) * 100);
+
+    // Menentukan URL cover buku
+    $coverPath = $resume->book->image_path ?? null;
+
+    if (!$coverPath) {
+        $coverUrl = 'https://via.placeholder.com/150';
+    } elseif (Str::startsWith($coverPath, ['http://', 'https://'])) {
+        // Cover dari API
+        $coverUrl = $coverPath;
+    } elseif (Str::startsWith($coverPath, ['/storage/', 'storage/'])) {
+        // Cover yang sudah memiliki prefix storage
+        $coverUrl = asset(ltrim($coverPath, '/'));
+    } else {
+        // Cover lokal dari storage
+        $coverUrl = asset('storage/' . ltrim($coverPath, '/'));
+    }
+@endphp
 
                     <div
                         class="resume-item-card"
@@ -857,7 +873,7 @@
                             'book_title' => $resume->book->title ?? 'Buku',
                             'author' => $resume->book->author ?? '-',
                             'genre' => $resume->book->genre ?? 'Umum',
-                            'cover' => asset($resume->book->image_path ?? 'https://via.placeholder.com/150'),
+                            'cover' => $coverUrl,
                             'created_at' => $resume->created_at->isoFormat('D MMM YYYY'),
                             'updated_at' => $resume->updated_at->isoFormat('D MMM YYYY'),
                             'status' => $status,
@@ -869,12 +885,12 @@
                         ]) }})"
                     >
 
-                        <img
-                            src="{{ asset($resume->book->image_path ?? 'https://via.placeholder.com/150') }}"
-                            class="resume-cover"
-                            alt="Cover"
-                        >
-
+                <img
+    src="{{ $coverUrl }}"
+    class="resume-cover"
+    alt="Cover Buku"
+    onerror="this.onerror=null; this.src='https://via.placeholder.com/150';"
+>
                         <div class="resume-item-content">
                             <div class="resume-item-top">
                                 <div>

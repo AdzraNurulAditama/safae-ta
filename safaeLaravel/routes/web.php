@@ -57,12 +57,16 @@ use App\Http\Controllers\AdminRoyaltyController;
 // Middleware
 use App\Http\Middleware\AdminOnly;
 
+
+
 /*
 |--------------------------------------------------------------------------
 | PUBLIC ROUTES
 |--------------------------------------------------------------------------
 */
-
+Route::get('/', function () {
+    return view('welcome');
+});
 // Auth Public
 Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->name('register.submit');
@@ -123,6 +127,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/bookmarks', [BookmarkController::class, 'index'])->name('bookmark.index');
     Route::post('/bookmark/toggle/{bookId}', [BookmarkController::class, 'toggle'])->name('bookmark.toggle');
     Route::delete('/bookmarks/{id}', [BookmarkController::class, 'destroy'])->name('bookmark.remove');
+    Route::post('/bookmark/tambah', [BookmarkController::class, 'store'])
+    ->middleware('auth')
+    ->name('bookmark.store');
 
     /* REWARD */
     Route::get('/reward', [RewardController::class, 'index'])->name('reward.index');
@@ -322,9 +329,18 @@ Route::middleware(['auth', AdminOnly::class])
     /* BOOKMARKS ADMIN */
     Route::get('/bookmarks', [AdminBookmarkController::class, 'index'])->name('bookmarks.index');
 
-    /* RESUME ADMIN */
+     /* RESUME ADMIN */
     Route::get('/resumes', [AdminResumeController::class, 'index'])
-    ->name('resumes.index');
+        ->name('resumes.index');
+
+    Route::get('/resumes/{id}/edit', [AdminResumeController::class, 'edit'])
+        ->name('resumes.edit');
+
+    Route::put('/resumes/{id}', [AdminResumeController::class, 'update'])
+        ->name('resumes.update');
+
+    Route::delete('/resumes/{id}', [AdminResumeController::class, 'destroy'])
+        ->name('resumes.destroy');
     });
     
 

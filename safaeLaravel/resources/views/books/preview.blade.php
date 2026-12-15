@@ -399,7 +399,7 @@
             <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-4 mb-4 flex-wrap">
                 <span class="stat-badge"><i class="fa-solid fa-eye me-1"></i> {{ number_format($book->reader_count ?? 0) }} dibaca</span>
                 <span class="stat-badge"><i class="fa-solid fa-star text-warning me-1"></i> {{ $avgRating > 0 ? $avgRating : '4.8' }}</span>
-                <span class="stat-badge"><i class="fa-solid fa-list me-1"></i> {{ $book->chapters_count }} bab</span>
+                <span class="stat-badge"><i class="fa-solid fa-list me-1"></i>{{ $book->chapters_count ?? 0 }} Halaman</span>
             </div>
 
             <!-- TOMBOL BACA UTAMA -->

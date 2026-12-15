@@ -36,12 +36,12 @@ class GenreUserController extends Controller
 
         // Ambil buku beserta jumlah likes
        $books_query = (clone $freeBooks)
-        ->withCount([
-            'favorites as likes_count',
-            'chapters as chapters_count' => function ($query) {
-                $query->where('status', 'published');
-            }
-        ]);
+       ->withCount([
+    'favorites as likes_count',
+    'chapters as chapters_count' => function ($query) {
+        $query->where('status', 'published');
+    }
+]);
 
         // Filter genre
         if (!empty($current_genre)) {

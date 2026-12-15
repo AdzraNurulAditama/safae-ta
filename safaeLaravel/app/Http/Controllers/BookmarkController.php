@@ -30,6 +30,32 @@ class BookmarkController extends Controller
     }
 
     /**
+ * Tambahkan buku ke bookmark.
+ */
+public function store(Request $request)
+{
+    $request->validate([
+        'book_id' => 'required|exists:books,id',
+    ]);
+
+    $userId = Auth::id();
+
+    // Cek agar buku tidak tersimpan dua kali.
+    $bookmark = Bookmark::firstOrCreate([
+        'user_id' => $userId,
+        'book_id' => $request->book_id,
+    ]);
+
+    if (!$bookmark->wasRecentlyCreated) {
+        return redirect()->back()
+            ->with('info', 'Buku sudah ada di bookmark.');
+    }
+
+    return redirect()->back()
+        ->with('success', 'Buku berhasil ditambahkan ke bookmark!');
+}
+
+    /**
      * Fitur Toggle Bookmark (Tambah/Hapus langsung dari kartu buku).
      */
     public function toggle($bookId)
