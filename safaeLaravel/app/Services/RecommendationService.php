@@ -18,6 +18,22 @@ class RecommendationService
 
         $memilikiRiwayat = $sudahDibaca->isNotEmpty();
 
+        // Preferensi genre onboarding dan genre dari buku yang pernah dibaca
+        // menjadi batas relevansi rekomendasi personal.
+        $genrePreferensi = DB::table('user_genres')
+            ->where('user_id', $user->id)
+            ->pluck('genre');
+
+        $genreRiwayat = Book::whereIn('id', $sudahDibaca)
+            ->whereNotNull('genre')
+            ->pluck('genre');
+
+        $genreMinat = $genrePreferensi
+            ->merge($genreRiwayat)
+            ->filter(fn ($genre) => is_string($genre) && trim($genre) !== '')
+            ->unique(fn ($genre) => mb_strtolower(trim($genre)))
+            ->values();
+
         // KONDISI 1: Pengguna sudah memiliki riwayat baca
         // Menggunakan hasil prediksi model
         if ($memilikiRiwayat) {
@@ -27,6 +43,11 @@ class RecommendationService
                 $query->where('status', 'approved');
             })
             ->whereNotIn('book_id', $sudahDibaca)
+            ->when($genreMinat->isNotEmpty(), function ($query) use ($genreMinat) {
+                $query->whereHas('book', function ($bookQuery) use ($genreMinat) {
+                    $bookQuery->whereIn('genre', $genreMinat->all());
+                });
+            })
             ->orderBy('urutan')
             ->limit($limit)
             ->get();
@@ -38,6 +59,25 @@ class RecommendationService
                         return $r->book;
                     }),
                     'sumber' => 'model',
+                ];
+            }
+        }
+
+        // Jika model belum punya hasil yang sesuai, cari buku terbit
+        // dari genre yang benar-benar diminati pengguna.
+        if ($genreMinat->isNotEmpty()) {
+            $bukuSesuaiGenre = Book::where('status', 'approved')
+                ->whereIn('genre', $genreMinat->all())
+                ->whereNotIn('id', $sudahDibaca)
+                ->withCount('readingHistories')
+                ->orderByDesc('reading_histories_count')
+                ->limit($limit)
+                ->get();
+
+            if ($bukuSesuaiGenre->isNotEmpty()) {
+                return [
+                    'books' => $bukuSesuaiGenre,
+                    'sumber' => 'genre',
                 ];
             }
         }

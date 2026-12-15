@@ -149,14 +149,51 @@ def normalisasi_id(data, kolom):
 def filter_berdasarkan_waktu(
     data,
     tanggal,
-    kolom_waktu="created_at"
+    kolom_waktu="created_at",
+    inklusif=False
 ):
     """
     Mengambil aktivitas yang terjadi sebelum feedback.
 
-    Menggunakan operator < agar aktivitas yang memiliki
-    waktu sama dengan feedback tidak ikut dihitung.
+    inklusif=False -> memakai < (waktu sama dengan feedback dibuang)
+    inklusif=True  -> memakai <= (waktu sama dengan feedback ikut dihitung)
     """
+
+    if data.empty:
+        return data.copy()
+
+    if kolom_waktu not in data.columns:
+        raise ValueError(
+            f"Kolom waktu '{kolom_waktu}' tidak ditemukan."
+        )
+
+    batas = pd.to_datetime(
+        tanggal,
+        errors="coerce"
+    )
+
+    if pd.isna(batas):
+        raise ValueError(
+            "Tanggal feedback tidak valid."
+        )
+
+    hasil = data.copy()
+
+    hasil[kolom_waktu] = pd.to_datetime(
+        hasil[kolom_waktu],
+        errors="coerce"
+    )
+
+    if inklusif:
+        kondisi_waktu = hasil[kolom_waktu] <= batas
+    else:
+        kondisi_waktu = hasil[kolom_waktu] < batas
+
+    hasil = hasil[
+        hasil[kolom_waktu].notna() & kondisi_waktu
+    ].copy()
+
+    return hasil
 
     if data.empty:
         return data.copy()
@@ -270,7 +307,7 @@ def ambil_data_database():
     validasi_kolom(
         feedback,
         "book_feedbacks",
-        ["user_id", "book_id", "cocok", "created_at"]
+        ["user_id", "book_id", "cocok", "updated_at"]
     )
 
     validasi_kolom(
@@ -538,7 +575,7 @@ def hitung_fitur_pengguna(
     riwayat_user = filter_berdasarkan_waktu(
         riwayat_user,
         tanggal_feedback,
-        kolom_waktu="updated_at"
+        kolom_waktu="created_at"
     )
 
     # Mengecualikan buku target
@@ -604,71 +641,91 @@ def hitung_fitur_pengguna(
         porsi_jenis_dibaca = 0
         rasio_selesai = 0
 
+
+
     # --------------------------------------------------------
     # SESI MEMBACA DAN PERHITUNGAN DURASI
     # --------------------------------------------------------
 
-    # Ambil seluruh sesi milik pengguna
-    sesi_user = sessions[
+    # Ambil SEMUA sesi membaca milik pengguna
+    # Tidak ada filter tanggal feedback
+    semua_sesi_user = sessions[
         sessions["user_id"] == user_id
     ].copy()
 
-    # Hanya mengambil sesi sebelum waktu feedback
-    sesi_user = filter_berdasarkan_waktu(
-        sesi_user,
-        tanggal_feedback,
-        kolom_waktu="created_at"
-    )
-
-    # Mengeluarkan sesi tanpa book_id dan buku target
-    sesi_user = sesi_user[
-        sesi_user["book_id"].notna()
-        & (sesi_user["book_id"] != book_id)
+    # Hilangkan sesi tanpa book_id
+    semua_sesi_user = semua_sesi_user[
+        semua_sesi_user["book_id"].notna()
     ].copy()
 
-    # Durasi disimpan dalam total detik.
-    # Konversi total detik menjadi menit.
-    sesi_user["duration_seconds"] = pd.to_numeric(
-        sesi_user["duration_seconds"],
+    # Pastikan durasi dalam detik berbentuk numerik
+    durasi_detik = pd.to_numeric(
+        semua_sesi_user["duration_seconds"],
         errors="coerce"
     ).fillna(0)
 
-    sesi_user["duration_minutes"] = (
-        sesi_user["duration_seconds"] / 60
-    ).clip(lower=0)
+    # Jika duration_seconds kosong atau 0,
+    # gunakan duration_minutes sebagai alternatif
+    durasi_menit_db = pd.to_numeric(
+        semua_sesi_user["duration_minutes"],
+        errors="coerce"
+    ).fillna(0)
 
-    # Pastikan durasi tidak bernilai negatif
-    sesi_user["duration_minutes"] = (
-        sesi_user["duration_minutes"].clip(lower=0)
+    durasi_detik = durasi_detik.where(
+        durasi_detik > 0,
+        durasi_menit_db * 60
     )
 
-    # Jumlahkan durasi beberapa sesi dari buku yang sama
+    semua_sesi_user["duration_seconds"] = (
+        durasi_detik.clip(lower=0)
+    )
+
+    # Konversi detik ke menit
+    semua_sesi_user["duration_minutes"] = (
+        semua_sesi_user["duration_seconds"] / 60
+    )
+
+    # --------------------------------------------------------
+    # TOTAL DURASI SELURUH BUKU
+    # --------------------------------------------------------
+
+    total_menit_dibaca = (
+        semua_sesi_user["duration_minutes"].sum()
+    )
+
+    # --------------------------------------------------------
+    # DURASI BUKU LAIN (TANPA BUKU TARGET)
+    # --------------------------------------------------------
+
+    sesi_buku_lain = semua_sesi_user[
+        semua_sesi_user["book_id"] != book_id
+    ].copy()
+
+    # Jumlahkan durasi seluruh sesi pada buku yang sama
     durasi_per_buku = (
-        sesi_user
+        sesi_buku_lain
         .groupby("book_id")["duration_minutes"]
         .sum()
     )
 
-    # Total durasi seluruh buku lain
-    total_menit_dibaca = angka_aman(
-        durasi_per_buku.sum()
-    )
-
-    # Rata-rata total durasi per buku lain
+    # Rata-rata durasi per buku lain
     rata_durasi_lain = (
-        angka_aman(durasi_per_buku.mean())
+        durasi_per_buku.mean()
         if not durasi_per_buku.empty
         else 0
     )
 
     # --------------------------------------------------------
-    # RATA-RATA DURASI BERDASARKAN GENRE
+    # RATA-RATA DURASI BUKU LAIN BERDASARKAN GENRE
     # --------------------------------------------------------
 
-    # Mengambil ID buku lain yang memiliki genre sama
+    buku_sesi_lain = books[
+        books["id"].isin(durasi_per_buku.index)
+    ][["id", "genre"]].copy()
+
     buku_genre_sama = set(
-        data_buku_lain.loc[
-            data_buku_lain["genre"].apply(
+        buku_sesi_lain.loc[
+            buku_sesi_lain["genre"].apply(
                 lambda genre: genre_sama(
                     genre,
                     genre_target
@@ -678,17 +735,26 @@ def hitung_fitur_pengguna(
         ].tolist()
     )
 
-    # Memilih durasi buku yang genrenya sama dengan target
     durasi_genre = durasi_per_buku[
         durasi_per_buku.index.isin(buku_genre_sama)
     ]
 
-    # Rata-rata durasi per buku dengan genre yang sama
     rata_durasi_genre_lain = (
-        angka_aman(durasi_genre.mean())
+        durasi_genre.mean()
         if not durasi_genre.empty
         else 0
     )
+
+    # --------------------------------------------------------
+    # PEMERIKSAAN DURASI
+    # --------------------------------------------------------
+
+    print(
+        f"User {user_id} | "
+        f"Jumlah sesi: {len(semua_sesi_user)} | "
+        f"Total durasi: {total_menit_dibaca:.2f} menit"
+    )
+
 
     # --------------------------------------------------------
     # BUKU FAVORIT
@@ -836,7 +902,7 @@ def buat_dataset_asli(data):
         book_id = baris["book_id"]
 
         tanggal_feedback = pd.to_datetime(
-            nilai_aman(baris, "created_at"),
+            nilai_aman(baris, "updated_at"),
             errors="coerce"
         )
 
@@ -1025,7 +1091,7 @@ def buat_fitur_sintetis(
 
         jumlah_buku = random.randint(1, 25)
 
-        rata_durasi = random.uniform(10, 90)
+        rata_durasi = random.uniform(0.2, 10)
 
         rasio_favorit = random.uniform(
             0.05,
@@ -1044,8 +1110,8 @@ def buat_fitur_sintetis(
         )
 
         rata_durasi_genre = random.uniform(
-            10,
-            100
+            0.2,
+            12
         )
 
         rasio_selesai = random.uniform(

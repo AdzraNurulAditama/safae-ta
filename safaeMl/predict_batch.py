@@ -394,7 +394,7 @@ def main():
     # Diagnosis: nilai kategori di DB yang tidak pernah dilihat model saat training
     # (OneHotEncoder handle_unknown="ignore" mengubahnya jadi vektor nol tanpa error).
     try:
-        enc = model.named_steps["prep"].named_transformers_["kat"]
+        enc = model.named_steps["pre"].named_transformers_["kat"]
         for kol in ("kategori_topik", "tipe_konten", "jenis_buku", "jurusan"):
             dikenal = set(enc.categories_[cat_cols.index(kol)])
             sumber = users if kol == "jurusan" else books
